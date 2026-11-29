@@ -1,8 +1,24 @@
 # Roadmap: Airlock
 
-This roadmap has **no dates and no version numbers**. Each phase has an entry condition
+This roadmap has **no dates and no target versions**: a version only records what
+already shipped. Each phase has an entry condition
 and an exit condition. You move to the next one when the previous one is validated by
 real usage, not by the calendar.
+
+**Reading it:** `- [x]` is done, `- [ ]` is not (GitHub shows them as checkboxes). A
+version in backticks, like `2.2.0`, is the release that shipped it. Every phase opens
+with a **Status** line.
+
+| Phase | Status |
+|---|---|
+| 0. Foundations | done |
+| 1. Personal use | validated |
+| 2. Polish before publication | done, except cross-OS testing |
+| 3. Initial publication | live on the Chrome Web Store; outside feedback still to collect |
+| 3.5 / 3.6 / 3.7 | shipped in 2.0.0 |
+| 4. First improvement wave | in progress |
+| 5. Going public | not started (site and contact form already exist) |
+| 6. Structural evolutions | not started |
 
 ---
 
@@ -10,12 +26,12 @@ real usage, not by the calendar.
 
 **Status: done**
 
-- Minimal popup: capture, focus, queue, decision (switch / queue / drop), mark done
-- Passive banner on claude.ai (focus reminder on /new, nudge when no focus is set)
-- `Ctrl+Shift+Q` shortcut
-- 100% local storage (`chrome.storage.local`)
-- Legal documents written (privacy policy EN/FR, French legal notice)
-- Placeholder icons
+- [x] Minimal popup: capture, focus, queue, decision (switch / queue / drop), mark done
+- [x] Passive banner on claude.ai (focus reminder on /new, nudge when no focus is set)
+- [x] `Ctrl+Shift+Q` shortcut
+- [x] 100% local storage (`chrome.storage.local`)
+- [x] Legal documents written (privacy policy EN/FR, French legal notice)
+- [x] Placeholder icons
 
 **Exit condition:** the extension is installable and works locally.
 
@@ -31,10 +47,10 @@ real usage, not by the calendar.
 daily workflow.
 
 **To do:**
-- Install the extension unpacked
-- Use it daily without adding anything to it
-- Keep a short log of the friction encountered (a `.md` file is enough)
-- Note what is genuinely missing versus what would merely be "nice"
+- [x] Install the extension unpacked
+- [x] Use it daily without adding anything to it
+- [x] Keep a short log of the friction encountered (a `.md` file is enough)
+- [x] Note what is genuinely missing versus what would merely be "nice"
 
 **Validation criteria to move on:**
 - Sustained use (near-daily capture) over a period long enough that it isn't just a
@@ -54,39 +70,41 @@ daily workflow.
 
 ## Phase 2: Technical polish before publication
 
+**Status: done, except cross-OS testing**
+
 **Entry condition:** Phase 1 validated by usage.
 
 **To do:**
 
-- **Final icons** (generated from the prepared prompt, validated at 16px)
-- **Minimal Options page**, reachable by right-clicking the icon: *(done)*
+- [x] **Final icons** (generated from the prepared prompt, validated at 16px)
+- [x] **Minimal Options page**, reachable by right-clicking the icon:
   - JSON export of all data (focus, queue, done)
   - JSON import
   - Shortcut reconfiguration via a direct link to `chrome://extensions/shortcuts`
   - Readable list of the full "done" history, beyond the last 5
-- **Privacy policy and legal notice** hosted with a stable URL
-- **Complete the legal notice** (legal status, host, licence)
-- **Clear user README** *(done)*
-- **Screenshots** (3 max, telling: problem → capture → prioritisation) *(done)*
-- **Chrome Store description**, short and long *(done)*
-- **Cross-OS testing**, at minimum on Windows and one other OS
-- **UI localisation** *(done in 1.3.0)*: English and French, switchable live from the
+- [x] **Privacy policy and legal notice** hosted with a stable URL
+- [x] **Complete the legal notice** (legal status, host, licence)
+- [x] **Clear user README**
+- [x] **Screenshots** (3 max, telling: problem → capture → prioritisation)
+- [x] **Chrome Store description**, short and long
+- [ ] **Cross-OS testing**, at minimum on Windows and one other OS
+- [x] **UI localisation** `1.3.0`: English and French, switchable live from the
   Options page through a small dictionary (`js/i18n.js`), since `chrome.i18n` cannot
   change language at runtime; `chrome.i18n` only localises the manifest
-- **Unified visual design** *(done in 1.4.0)*: one palette and one type system for the
+- [x] **Unified visual design** `1.4.0`: one palette and one type system for the
   popup, Options, steps page, reminder card and website, based on the wqqz.dev theme
   (`css/tokens.css`, JetBrains Mono bundled in `fonts/`, no network call). Built for
   ADHD: one focal point per screen (the focus and its next step), fixed colour meanings
   (switch = blue, queue = teal, drop = neutral, never red), no looping animation,
   contrast checked AA in light and dark
-- **20 languages** *(done in 2.0.0)*: English, Simplified Chinese, Hindi, Spanish,
+- [x] **20 languages** `2.0.0`: English, Simplified Chinese, Hindi, Spanish,
   French, Arabic, Bengali, Brazilian Portuguese, Russian, Urdu, Indonesian, German,
   Japanese, Swahili, Marathi, Telugu, Turkish, Tamil, Vietnamese, Korean. Written once
   in `js/locales/<code>.js` (no translation at runtime), one file loaded per page,
   right-to-left layout for Arabic and Urdu, system fonts per script. A flag picker in
   the popup unfolds below the app. The translations are machine-made: the website has a
   page to correct them line by line (`docs/translate.html`), linked from the credits
-- **Credits page** *(done in 2.0.0)*: version, author, the vision, third-party licences
+- [x] **Credits page** `2.0.0`: version, author, the vision, third-party licences
 
 **Exit condition:** all of the above is ready and the extension has been used
 throughout Phase 1 with no blocking bug encountered.
@@ -95,15 +113,17 @@ throughout Phase 1 with no blocking bug encountered.
 
 ## Phase 3: Initial publication
 
+**Status: in progress** (live on the Chrome Web Store since 2.0.0)
+
 **Entry condition:** Phase 2 complete.
 
 **To do:**
 
-- Create a Chrome Web Store developer account (one-off 5 USD)
-- Submit the extension (Google review takes a few days)
-- Publish as **Unlisted** first: direct URL, not visible in search
-- Share the URL with a small circle: friends, colleagues, tech community
-- Collect the first feedback over a meaningful period
+- [x] Create a Chrome Web Store developer account (one-off 5 USD)
+- [x] Submit the extension (Google review takes a few days)
+- [ ] Publish as **Unlisted** first: direct URL, not visible in search
+- [ ] Share the URL with a small circle: friends, colleagues, tech community
+- [ ] Collect the first feedback over a meaningful period
 
 **Exit condition:** at least a few external users have tested it and given
 qualitative feedback.
@@ -112,7 +132,7 @@ qualitative feedback.
 
 ## Phase 3.5: Assisted methodology
 
-**Status: built, unpublished**
+**Status: shipped in 2.0.0**
 
 Inserted out of sequence, at the author's request, while Phase 3 is still blocked on
 its own non-code items. It does not replace Phase 3.
@@ -146,7 +166,7 @@ documents.
 
 ## Phase 3.6: Banner redesign
 
-**Status: built, unpublished**
+**Status: shipped in 2.0.0**
 
 The claude.ai reminder was a strip pinned to the top of the page with everything on
 one line. It got in the way, it could not be moved, and once dismissed it was silent
@@ -177,7 +197,7 @@ focus set, nothing is shown.
 
 ## Phase 3.7: Audit and reliability pass
 
-**Status: built, unpublished**
+**Status: shipped in 2.0.0**
 
 An end-to-end audit (extension loaded in Chromium and driven by script) found bugs that
 hit the core loop, plus gaps between what the README promised for ADHD users and what
@@ -214,6 +234,8 @@ No telemetry, no streak, no score, no time tracking were added; `drop` stays fre
 
 ## Phase 4: First improvement wave (data-driven)
 
+**Status: in progress**
+
 **Entry condition:** Phase 3 complete and user feedback collected.
 
 **Principle:** only code features requested by several different users, OR that solve a
@@ -221,32 +243,32 @@ problem actually experienced during Phase 1.
 
 **Priority candidates**, roughly by likelihood of being asked for:
 
-- **Archive view**: items in a list or masonry layout with a toggle, distinct creation
+- [ ] **Archive view**: items in a list or masonry layout with a toggle, distinct creation
   and completion dates, success emoji on completed items, reduced opacity and
   strikethrough. Belongs on the Options page, not in the popup.
-- **Tags or categories** to group impulses by project
-- **Light stats**: number of impulses captured, switch/queue/drop ratio, oldest items
+- [ ] **Tags or categories** to group impulses by project
+- [ ] **Light stats**: number of impulses captured, switch/queue/drop ratio, oldest items
   in the queue
-- **Editing an existing item** *(done in 2.2.0)*: pencil on the focus and on every queued idea, Enter saves, Esc cancels; the steps follow the new text
-- **Drag-and-drop reordering** of the queue
-- **Search** across captured items
-- ~~**Themes** (light/dark auto, based on `prefers-color-scheme`)~~: done in the popup
-- **Optional notifications**: a reminder when a focus has been idle for a long time
-- **Wide view** *(done in 2.0.0)*: the popup shows the first ten queued ideas, the
+- [x] **Editing an existing item** `2.2.0`: pencil on the focus and on every queued idea, Enter saves, Esc cancels; the steps follow the new text
+- [ ] **Drag-and-drop reordering** of the queue
+- [ ] **Search** across captured items
+- [x] **Themes** (light/dark, following the system, toggle in the popup)
+- [ ] **Optional notifications**: a reminder when a focus has been idle for a long time
+- [x] **Wide view** `2.0.0`: the popup shows the first ten queued ideas, the
   rest opens in a full-screen tab with the whole of Airlock, kept in sync
-- **Focus guard** *(done in 2.0.0)*: switching away from an unfinished focus (switch
+- [x] ~~**Focus guard**~~ `2.0.0`: switching away from an unfinished focus (switch
   answer, or → on a queued idea) first asks whether it is done; "not yet" suggests
   parking the new idea, with a quieter "switch anyway". The question is skipped only
   when the new idea is clearly the same subject, judged on the machine (Chrome's
   local model when available, else word overlap). Never on capture. Can be turned off.
   **Removed in 2.2.0**: in real use the question got in the way. A finished focus is
   marked done with ✓ before; switch now makes the new idea the focus at once
-- **Unanswered capture parked** *(done in 2.1.0)*: with a focus running, a capture
+- [x] **Unanswered capture parked** `2.1.0`: with a focus running, a capture
   left 10 seconds without any sign from the user (key, pointer, scroll; a thin bar
   fills under "queue") goes to the queue, and so does one left behind when the popup
   closes (the service worker sees the last popup or wide view go). 2.2.0: 20 s, and
   the count no longer restarts on keys, pointer or scroll: only an answer stops it
-- **Support page** *(done in 2.2.0)*: a contact form on the website
+- [x] **Support page** `2.2.0`: a contact form on the website
   (`docs/support.html`), sent through Web3Forms so the author's address appears
   nowhere; linked from the popup menu and the Options page
 
@@ -257,16 +279,18 @@ the UI to the point of losing the simplicity of the airlock.
 
 ## Phase 5: Going public
 
+**Status: not started** (the site and the contact form already exist)
+
 **Entry condition:** Phase 4 confirmed that the new features hold up and did not
 degrade the experience.
 
 **To do:**
 
-- Switch from "Unlisted" to "Public" on the Chrome Web Store
-- Communicate on relevant channels (Product Hunt, Hacker News, r/productivity, ADHD
+- [ ] Switch from "Unlisted" to "Public" on the Chrome Web Store
+- [ ] Communicate on relevant channels (Product Hunt, Hacker News, r/productivity, ADHD
   communities, Twitter/X, LinkedIn)
-- Simple presentation page
-- Set up a feedback channel (GitHub issue tracker, contact form)
+- [x] Simple presentation page
+- [x] Set up a feedback channel (GitHub issue tracker, contact form `2.2.0`)
 
 **Exit condition:** a steady flow of installs and user feedback.
 
@@ -274,20 +298,22 @@ degrade the experience.
 
 ## Phase 6: Structural evolutions (if the extension found its audience)
 
+**Status: not started**
+
 **Entry condition:** a significant, engaged user base plus recurring feedback
 justifying heavier work.
 
 **Possible directions**, to be prioritised by actual demand:
 
-- **Optional cloud sync** (strict opt-in) via a self-hosted backend or
+- [ ] **Optional cloud sync** (strict opt-in) via a self-hosted backend or
   Supabase / PocketBase / other. Architecture: end-to-end encryption, to preserve the
   original privacy argument.
-- **Multi-device**: mobile extension (installable PWA or native app), Firefox version,
+- [ ] **Multi-device**: mobile extension (installable PWA or native app), Firefox version,
   Safari version
-- **Integrations**: Notion, Obsidian, Todoist (item import/export)
-- **Team mode**: a shared queue for a pair working on the same project
-- **Public API** to plug in other tools (n8n, Zapier-like)
-- **Business model**: freemium if cloud sync / multi-device / team mode are requested.
+- [ ] **Integrations**: Notion, Obsidian, Todoist (item import/export)
+- [ ] **Team mode**: a shared queue for a pair working on the same project
+- [ ] **Public API** to plug in other tools (n8n, Zapier-like)
+- [ ] **Business model**: freemium if cloud sync / multi-device / team mode are requested.
   The local core stays free forever.
 
 **None of these will be started without explicit, recurring user demand.**
