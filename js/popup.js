@@ -3,7 +3,7 @@
 // Every mutation is saved immediately, including a capture still waiting for its
 // switch/queue/drop answer (`pending`): the popup closes as soon as it loses
 // focus, and an impulse typed then lost is exactly what Airlock exists to prevent.
-// Left unanswered (10 s of silence, or the popup closed), it goes to the queue.
+// Left unanswered (20 s, or the popup closed), it goes to the queue.
 const THEME_KEY = 'airlock_theme';
 // The same script drives the popup and the wide view (pages/wide.html): every
 // popup-only behaviour checks this flag.
@@ -16,9 +16,9 @@ function airlockClosePopup() {
   if (!WIDE) window.close();
 }
 const UNDO_MS = 8000;
-// An unanswered capture goes to the queue after this long without any sign
-// from the user: parking it is the answer that loses nothing and changes nothing.
-const AUTO_QUEUE_MS = 10000;
+// An unanswered capture goes to the queue after this long: parking it is the
+// answer that loses nothing and changes nothing. Only an answer stops the count.
+const AUTO_QUEUE_MS = 20000;
 
 let state = airlockBlank();
 let loaded = false;          // a capture typed before the first read is replayed after it
@@ -30,15 +30,31 @@ let undoTimer = null;
 let shortcut = '';            // the one Chrome really bound, read at startup
 let autoQueueTimer = null;
 let autoQueueFor = null;      // the pending capture the timer runs for
+let editing = null;           // { kind: 'focus'|'queue', i, text, input } while a text is edited
 
 const $ = id => document.getElementById(id);
 
 // Theme is applied synchronously in <head> (see js/theme.js) to avoid a flash;
-// this just wires the toggle button and persists the choice.
+// this wires the toggle and persists the choice in the extension's own storage:
+// only Airlock pages change, never Chrome itself. The new theme grows as a
+// circle from the button until it covers the whole window (once, no loop).
 $('btnTheme').onclick = () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
+  const root = document.documentElement;
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  const apply = () => { root.dataset.theme = next; };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    apply();
+    return;
+  }
+  const r = $('btnTheme').getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(apply).ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 550, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
+  }).catch(() => {});
 };
 
 // ─── language picker ────────────────────────────────────────────────────
@@ -164,6 +180,7 @@ function startOfToday() {
 }
 
 function render() {
+  flushEdit();
   // Focus bar
   const dot = $('dot'), ft = $('focusText'), ns = $('nextStep');
   if (state.focus) {
@@ -176,6 +193,7 @@ function render() {
     ft.textContent = airlockT('focusEmpty');
   }
   $('btnDone').disabled = !state.focus;
+  $('btnEditFocus').hidden = !state.focus;
 
   const next = airlockNextStep(state, state.focus);
   if (next) {
@@ -220,7 +238,8 @@ function render() {
         <span class="qtext"></span>
         <div class="qbtns">
           <button class="btn-x go" data-act="focus" data-i="${i}" title="${airlockT('toFocus')}" aria-label="${airlockT('toFocus')}">→</button>
-          ${i > 0 ? `<button class="btn-x" data-act="up" data-i="${i}" title="${airlockT('moveUp')}" aria-label="${airlockT('moveUp')}">↑</button>` : ''}
+          <button class="btn-x" data-act="up" data-i="${i}" title="${airlockT('moveUp')}" aria-label="${airlockT('moveUp')}"${i === 0 ? ' disabled' : ''}>↑</button>
+          <button class="btn-x" data-act="edit" data-i="${i}" title="${airlockT('edit')}" aria-label="${airlockT('edit')}">${PEN_SVG}</button>
           <button class="btn-x danger" data-act="del" data-i="${i}" title="${airlockT('remove')}" aria-label="${airlockT('remove')}">×</button>
         </div>`;
       div.querySelector('.qtext').textContent = item;
@@ -250,8 +269,7 @@ function render() {
     });
   }
 
-  $('count').textContent = airlockT('queueCount', state.queue.length);
-  renderGuard();
+  syncAutoQueue();
 }
 
 // ─── undo ───────────────────────────────────────────────────────────────
@@ -304,12 +322,10 @@ function capture() {
   // a decision button would let the Enter that just captured "click" it.
 }
 
-function decide(kind, forced) {
+// Switch makes the new idea the focus at once, no question asked: a finished
+// focus is marked done (✓) before, an unfinished one goes back to the front.
+function decide(kind) {
   if (!state.pending) return;
-  if (kind === 'switch' && !forced && guardWanted()) {
-    startGuard({ kind: 'switch', idea: state.pending });
-    return;
-  }
   const val = state.pending;
   state.pending = null;
   if (kind === 'switch') {
@@ -348,135 +364,10 @@ function promote(item) {
   save(); render();
 }
 
-// ─── focus guard ────────────────────────────────────────────────────────
-
-// Switching away from an unfinished focus asks "is it done?" first (js/guard.js
-// only decides when the question can be skipped). Two triggers: the switch
-// answer (1) and the → of a queued idea. Never a capture.
-let guardSettings = airlockGuardSettings();
-let guardPrepared = false;
-let guard = null;               // { kind: 'switch'|'promote', idea, stage: 'checking'|'ask'|'insist' }
-
-function guardWanted() {
-  return guardSettings.enabled && !!state.focus && !airlockFocusFinished(state);
-}
-
-function prepareGuard() {
-  if (guardSettings.enabled && !guardPrepared) { guardPrepared = true; airlockGuardPrepare(); }
-}
-
-async function startGuard(g) {
-  guard = { ...g, stage: 'checking' };
-  renderGuard();
-  const res = await airlockGuardCheck(state.focus, g.idea, guardSettings.sensitivity);
-  window.airlockGuardLast = res;              // read by the end-to-end tests
-  if (!guard || guard.idea !== g.idea || guard.stage !== 'checking') return;   // cancelled meanwhile
-  if (res.skip) {
-    guard = null;
-    renderGuard();
-    if (g.kind === 'switch') decide('switch', true); else promote(g.idea);
-    return;
-  }
-  guard.stage = 'ask';
-  renderGuard();
-}
-
-function renderGuard() {
-  // the capture it was asked for is gone (answered from another surface)
-  if (guard && guard.kind === 'switch' && !state.pending) guard = null;
-  if (guard && guard.kind === 'promote' && !state.queue.includes(guard.idea)) guard = null;
-  syncAutoQueue();
-  $('guard').hidden = !guard;
-  $('decision').classList.toggle('guarded', !!guard && guard.kind === 'switch');
-  if (!guard) return;
-  const focus = { focus: state.focus || '' };
-  $('guard').classList.toggle('checking', guard.stage === 'checking');
-  $('guardQ').textContent = guard.stage === 'checking' ? airlockT('guardChecking')
-    : guard.stage === 'ask' ? airlockT('guardQuestion', focus)
-    : airlockT('guardInsist', focus);
-  $('guardAsk').hidden = guard.stage !== 'ask';
-  $('guardInsist').hidden = guard.stage !== 'insist';
-  $('guardDrop').hidden = guard.kind !== 'switch';
-  $('guardQueueLabel').textContent = airlockT(guard.kind === 'switch' ? 'btnQueue' : 'guardKeep');
-  $('guardHint').textContent = guard.stage === 'ask' ? airlockT('guardHint')
-    : guard.stage === 'insist' && guard.kind === 'switch' ? airlockT('guardInsistHint') : '';
-}
-
-// Yes: the focus is archived as done (undoable) and the new idea takes over.
-function guardYes() {
-  const g = guard;
-  guard = null;
-  const finished = state.focus;
-  withUndo(airlockT('toastDone', { text: finished }), () => {
-    state.done.push({ text: finished, at: Date.now() });
-    if (state.done.length > AIRLOCK_DONE_MAX) state.done = state.done.slice(-AIRLOCK_DONE_MAX);
-    if (g.kind === 'switch') {
-      state.focus = state.pending;
-      state.pending = null;
-    } else {
-      const i = state.queue.indexOf(g.idea);
-      if (i !== -1) state.queue.splice(i, 1);
-      state.focus = g.idea;
-    }
-  });
-  $('input').focus();
-}
-
-function guardNo() {
-  guard.stage = 'insist';
-  renderGuard();
-}
-
-// Park the new idea (switch) or leave it where it is (→ from the queue).
-function guardKeep() {
-  const g = guard;
-  guard = null;
-  if (g.kind === 'switch') decide('queue'); else render();
-}
-
-function guardDrop() {
-  guard = null;
-  decide('drop');
-}
-
-// The quieter way out, counted locally and only ever shown on the Options page.
-function guardAnyway() {
-  const g = guard;
-  guard = null;
-  chrome.storage.local.get([AIRLOCK_GUARD_KEY], r => {
-    const cur = airlockGuardSettings(r[AIRLOCK_GUARD_KEY]);
-    chrome.storage.local.set({ [AIRLOCK_GUARD_KEY]: { ...cur, bypasses: cur.bypasses + 1 } });
-  });
-  if (g.kind === 'switch') decide('switch', true); else promote(g.idea);
-}
-
-function cancelGuard() {
-  guard = null;
-  render();
-  $('input').focus();
-}
-
-$('guardYes').onclick = guardYes;
-$('guardNo').onclick = guardNo;
-$('guardQueue').onclick = guardKeep;
-$('guardDrop').onclick = guardDrop;
-$('guardAnyway').onclick = guardAnyway;
-
-chrome.storage.local.get([AIRLOCK_GUARD_KEY], r => {
-  guardSettings = airlockGuardSettings(r[AIRLOCK_GUARD_KEY]);
-  prepareGuard();
-});
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || !changes[AIRLOCK_GUARD_KEY]) return;
-  guardSettings = airlockGuardSettings(changes[AIRLOCK_GUARD_KEY].newValue);
-  prepareGuard();
-});
-
 // ─── auto-queue ─────────────────────────────────────────────────────────
 
 // Only with a focus running: without one, the capture is the first idea and
-// becomes the focus. The guard's question does not stop it: silence is still
-// no answer, and the idea is parked.
+// becomes the focus.
 function autoQueueWanted() {
   return !!state.pending && !!state.focus;
 }
@@ -499,7 +390,6 @@ function startAutoQueue() {
   autoQueueTimer = setTimeout(() => {
     autoQueueTimer = null;
     if (autoQueueWanted() && state.pending === autoQueueFor) {
-      if (guard && guard.kind === 'switch') guard = null;
       decide('queue');
     } else {
       stopAutoQueue();
@@ -520,10 +410,69 @@ function connectDecider() {
 }
 connectDecider();
 
-// Any sign of the user (key, pointer, scroll) gives them ten more seconds.
-['keydown', 'pointerdown', 'pointermove', 'wheel'].forEach(type =>
-  document.addEventListener(type, () => { if (autoQueueFor !== null) startAutoQueue(); },
-    { capture: true, passive: true }));
+// ─── edit ───────────────────────────────────────────────────────────────
+
+const PEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>';
+
+// The focus or a queued idea turns into a field in place: Enter or leaving the
+// field saves, Esc cancels. An emptied field changes nothing (delete is ×).
+function startEdit(kind, i) {
+  flushEdit();
+  const text = kind === 'focus' ? state.focus : state.queue[i];
+  const host = kind === 'focus' ? $('focusText') : $('queue').children[i]?.querySelector('.qtext');
+  if (text == null || !host) return;
+  const input = document.createElement('input');
+  input.className = 'edit-input';
+  input.value = text;
+  input.maxLength = 500;
+  input.setAttribute('aria-label', airlockT('edit'));
+  host.replaceChildren(input);
+  editing = { kind, i, text, input };
+  input.focus();
+  input.select();
+  input.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter') { e.preventDefault(); endEdit(true); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endEdit(false); }
+  });
+  input.addEventListener('blur', () => { if (editing && editing.input === input) endEdit(true); });
+}
+
+function endEdit(keep) {
+  const ed = editing;
+  if (!ed) return;
+  editing = null;
+  if (keep && applyEdit(ed)) save();
+  render();
+  if (ed.kind === 'focus') $('input').focus();
+}
+
+// Called by render(): a re-render (change from another page, auto-queue) must
+// not throw away what is being typed.
+function flushEdit() {
+  const ed = editing;
+  if (!ed) return;
+  editing = null;
+  if (applyEdit(ed)) save();
+}
+
+// The steps follow the renamed idea, unless the old text is still in use.
+function applyEdit(ed) {
+  const v = ed.input.value.trim();
+  const current = ed.kind === 'focus' ? state.focus : state.queue[ed.i];
+  if (!v || v === ed.text || current !== ed.text) return false;
+  if (ed.kind === 'focus') state.focus = v; else state.queue[ed.i] = v;
+  const m = state.methodologies;
+  const stillUsed = state.focus === ed.text || state.pending === ed.text || state.queue.includes(ed.text);
+  if (m[ed.text] && !m[v]) {
+    m[v] = m[ed.text];
+    if (!stillUsed) delete m[ed.text];
+  }
+  return true;
+}
+
+$('btnEditFocus').onclick = () => startEdit('focus');
+$('btnEditFocus').addEventListener('mousedown', e => { if (editing) e.preventDefault(); });
 
 // ─── event handlers ─────────────────────────────────────────────────────
 
@@ -542,15 +491,8 @@ $('btnUndo').onclick = undo;
 document.addEventListener('keydown', e => {
   // in the wide view, a key typed in any other field is just text
   if (WIDE && e.target !== $('input') && e.target.matches('input, textarea, select, [contenteditable]')) return;
+  if (e.target.classList && e.target.classList.contains('edit-input')) return;
   const typing = e.target === $('input') && $('input').value !== '';
-  if (guard && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    if (e.key === 'Escape') { e.preventDefault(); cancelGuard(); return; }
-    const act = guard.stage === 'ask' ? { '1': guardYes, '2': guardNo }[e.key]
-      : guard.stage === 'insist' ? { '2': guardKeep, '3': guard.kind === 'switch' ? guardDrop : null }[e.key]
-      : null;
-    if (act) { e.preventDefault(); act(); return; }
-    if (/^[123]$/.test(e.key)) { e.preventDefault(); return; }   // no 1/2/3 behind the guard's back
-  }
   if (state.pending && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const kind = { '1': 'switch', '2': 'queue', '3': 'drop' }[e.key];
     if (kind) { e.preventDefault(); decide(kind); return; }
@@ -575,8 +517,10 @@ $('queue').addEventListener('click', e => {
   if (act === 'up' && i > 0) {
     [state.queue[i-1], state.queue[i]] = [state.queue[i], state.queue[i-1]];
   } else if (act === 'focus') {
-    if (guardWanted()) startGuard({ kind: 'promote', idea: state.queue[i] });
-    else promote(state.queue[i]);
+    promote(state.queue[i]);
+    return;
+  } else if (act === 'edit') {
+    startEdit('queue', i);
     return;
   }
   save(); render();
@@ -603,6 +547,7 @@ async function openWide() {
   chrome.tabs.create({ url });
 }
 $('btnAbout').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL('pages/about.html') });
+$('btnSupport').onclick = airlockOpenSupport;
 $('queueMore').onclick = openWide;
 $('btnWide').onclick = openWide;
 

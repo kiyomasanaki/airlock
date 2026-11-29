@@ -2,7 +2,7 @@
 
 Copy to paste into the Store dashboard.
 
-Screenshots for the listing are in `releases/airlock-<version>-screenshots/en/` (1280×800 PNG, `fr/` for French): `1-capture`, `2-decision`, `3-guard`, `4-wide-view`, `5-reminder`. Upload them in that order (the Store takes 5; `6-steps` and `7-languages` are spares). Promo tiles and the 128 px icon are in `store/`.
+Screenshots for the listing are in `releases/airlock-<version>-screenshots/en/` (1280×800 PNG, `fr/` for French): `1-capture`, `2-decision`, `4-wide-view`, `5-reminder`. Upload them in that order (the Store takes 5; `6-steps` and `7-languages` are spares). Promo tiles and the 128 px icon are in `store/`.
 
 ---
 
@@ -55,15 +55,7 @@ Keys 1, 2 and 3 answer without touching the mouse. If you close the popup before
 
 When you finish a focus, one click on ✓ archives it and the first queued item automatically takes its place. Misclicked? Every removal can be undone for a few seconds.
 
-The popup shows the first ten queued ideas. Past that, one click opens the wide view: all of Airlock, full screen in a tab, every idea in sight, kept in sync with the popup.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-FOCUS GUARD
-
-Switching away from a focus that is not done is how the day scatters. So when you choose "switch", Airlock first asks: is your current focus done? Yes: it is archived and the new idea takes over. Not yet: Airlock suggests parking the new idea in the queue, and keeps a quieter "switch anyway" for when you really mean it.
-
-The question is skipped when the new idea is clearly the same subject. That check runs on your machine only: with Chrome's built-in local AI model when your computer supports it (English, Spanish, Japanese, German, French), otherwise by comparing the words of the two ideas. Nothing is sent anywhere. You can turn the guard off or change its sensitivity in the Options page.
+The popup shows the first ten queued ideas. Past that, one click opens the wide view: all of Airlock, full screen in a tab, every idea in sight, kept in sync with the popup. Every idea, including the focus, can also be edited in place: a pencil button, Enter to save, Esc to cancel.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -130,6 +122,8 @@ Ctrl+Shift+E by default (Cmd+Shift+E on Mac), changeable at chrome://extensions/
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 Open source, MIT licence: https://github.com/kiyomasanaki/airlock
+
+Need help, or want to get in touch? https://kiyomasanaki.github.io/airlock/support.html
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -202,15 +196,7 @@ Les touches 1, 2 et 3 répondent sans toucher la souris. Si tu fermes le popup a
 
 Quand tu termines un focus, un clic sur ✓ l'archive et la première idée de la file prend automatiquement sa place. Un clic de travers ? Chaque suppression peut être annulée pendant quelques secondes.
 
-Le popup affiche les dix premières idées de la file. Au-delà, un clic ouvre la vue large : tout Airlock en plein écran dans un onglet, toutes les idées sous les yeux, synchronisées avec le popup.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-GARDE-FOU DU FOCUS
-
-Quitter un focus qui n'est pas terminé, c'est comme ça que la journée s'éparpille. Alors quand tu choisis « je switch », Airlock demande d'abord : ton focus actuel est-il terminé ? Oui : il est archivé et la nouvelle idée prend le relais. Pas encore : Airlock propose de garer la nouvelle idée dans la file, et garde un « changer quand même » plus discret pour quand tu le veux vraiment.
-
-La question est évitée quand la nouvelle idée porte clairement sur le même sujet. Cette vérification se fait uniquement sur ta machine : avec le modèle d'IA local intégré à Chrome quand ton ordinateur le permet (anglais, espagnol, japonais, allemand, français), sinon en comparant les mots des deux idées. Rien n'est envoyé nulle part. Tu peux désactiver le garde-fou ou régler sa sensibilité dans la page Options.
+Le popup affiche les dix premières idées de la file. Au-delà, un clic ouvre la vue large : tout Airlock en plein écran dans un onglet, toutes les idées sous les yeux, synchronisées avec le popup. Chaque idée, y compris le focus, peut aussi être modifiée sur place : un bouton crayon, Entrée pour valider, Échap pour annuler.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -278,6 +264,8 @@ Ctrl+Shift+E par défaut (Cmd+Shift+E sur Mac), modifiable dans chrome://extensi
 
 Open source, licence MIT : https://github.com/kiyomasanaki/airlock
 
+Besoin d'aide ou envie d'écrire ? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 À propos de l'avertissement à l'installation
@@ -317,15 +305,7 @@ Airlock 在冲动和行动之间设置了一个缓冲区。它首先是为 ADHD 
 
 当你完成一个焦点时，点击一下 ✓ 就能把它归档，队列中的第一项会自动接替它的位置。误点了？任何删除操作都可以在几秒内撤销。
 
-弹出窗口会显示队列中的前十个念头。超过这个数量，点击一下即可打开宽屏视图：Airlock 的全部内容，在标签页中全屏显示，所有念头一目了然，并与弹出窗口保持同步。
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-焦点守护
-
-从一个尚未完成的焦点上转移走，正是一天变得七零八落的原因。所以当你选择「切换」时，Airlock 会先问：你当前的焦点完成了吗？是：它会被归档，新的念头取而代之。还没有：Airlock 会建议把新念头先放进队列，并保留一个不那么张扬的「仍然切换」选项，供你真的需要时使用。
-
-当新念头明显是同一个主题时，这个问题会被跳过。这项检查只在你的本机上运行：如果你的电脑支持，会使用 Chrome 内置的本地 AI 模型（支持英语、西班牙语、日语、德语、法语），否则就通过比较两个念头的用词来判断。没有任何内容会被发送到任何地方。你可以在选项页面关闭这个守护功能，或者调整它的灵敏度。
+弹出窗口会显示队列中的前十个念头。超过这个数量，点击一下即可打开宽屏视图：Airlock 的全部内容，在标签页中全屏显示，所有念头一目了然，并与弹出窗口保持同步。 每一个念头，包括焦点，也都可以就地编辑：一个铅笔按钮，按 Enter 保存，按 Esc 取消。
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -393,6 +373,8 @@ Airlock 不会做的事
 
 开源项目，MIT 许可证：https://github.com/kiyomasanaki/airlock
 
+需要帮助，或想联系我们？https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 关于安装警告
@@ -432,15 +414,7 @@ Airlock विचार और काम के बीच एक बफर ज�
 
 जब तुम कोई फोकस पूरा करते हो, तो ✓ पर एक क्लिक उसे आर्काइव कर देता है और कतार में सबसे पहला आइटम खुद-ब-खुद उसकी जगह ले लेता है। गलती से क्लिक हो गया? हर डिलीट को कुछ सेकंड के लिए अनडू किया जा सकता है।
 
-पॉपअप कतार के पहले दस विचार दिखाता है। इससे ज़्यादा होने पर, एक क्लिक वाइड व्यू खोल देता है: पूरा Airlock, टैब में पूरी स्क्रीन पर, हर विचार नज़र में, पॉपअप के साथ सिंक में।
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-फोकस गार्ड
-
-किसी अधूरे फोकस से हट जाना ही दिन के बिखरने की वजह बनता है। इसलिए जब तुम "स्विच" चुनते हो, Airlock पहले पूछता है: क्या तुम्हारा अभी का फोकस पूरा हो गया है? हां: वह आर्काइव हो जाता है और नया विचार उसकी जगह ले लेता है। अभी नहीं: Airlock नए विचार को कतार में रखने का सुझाव देता है, और जब तुम सच में ऐसा चाहते हो, उसके लिए एक शांत "फिर भी स्विच करें" ऑप्शन रखता है।
-
-जब नया विचार साफ़ तौर पर उसी विषय का हो, तो यह सवाल टाल दिया जाता है। यह जांच सिर्फ़ तुम्हारी मशीन पर चलती है: जब तुम्हारा कंप्यूटर सपोर्ट करता है (अंग्रेज़ी, स्पैनिश, जापानी, जर्मन, फ़्रेंच) तो Chrome के बिल्ट-इन लोकल AI मॉडल के साथ, नहीं तो दोनों विचारों के शब्दों की तुलना करके। कुछ भी कहीं नहीं भेजा जाता। तुम गार्ड को Options पेज में बंद कर सकते हो या उसकी संवेदनशीलता बदल सकते हो।
+पॉपअप कतार के पहले दस विचार दिखाता है। इससे ज़्यादा होने पर, एक क्लिक वाइड व्यू खोल देता है: पूरा Airlock, टैब में पूरी स्क्रीन पर, हर विचार नज़र में, पॉपअप के साथ सिंक में। हर विचार, फोकस भी शामिल, वहीं एडिट किया जा सकता है: एक पेंसिल बटन, सेव करने के लिए Enter, कैंसल करने के लिए Esc।
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -508,6 +482,8 @@ Airlock क्या नहीं करता
 
 ओपन सोर्स, MIT लाइसेंस: https://github.com/kiyomasanaki/airlock
 
+मदद चाहिए या संपर्क करना है? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 इंस्टॉल चेतावनी के बारे में
@@ -547,15 +523,7 @@ Las teclas 1, 2 y 3 responden sin tocar el ratón. Si cierras el popup antes de 
 
 Cuando terminas un foco, un clic en ✓ lo archiva y el primero de la cola ocupa automáticamente su lugar. ¿Clic equivocado? Cualquier eliminación se puede deshacer durante unos segundos.
 
-El popup muestra las diez primeras ideas en cola. Más allá, un clic abre la vista amplia: todo Airlock, a pantalla completa en una pestaña, con cada idea a la vista, sincronizada con el popup.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-GUARDIÁN DEL FOCO
-
-Cambiar de un foco que no está terminado es lo que hace que el día se disperse. Por eso, cuando eliges "cambiar", Airlock primero pregunta: ¿tu foco actual está terminado? Sí: se archiva y la nueva idea toma el relevo. Todavía no: Airlock sugiere aparcar la nueva idea en la cola, y guarda un discreto "cambiar de todos modos" para cuando realmente lo necesitas.
-
-La pregunta se salta cuando la nueva idea trata claramente el mismo tema. Esa comprobación se ejecuta solo en tu máquina: con el modelo de IA local integrado en Chrome cuando tu ordenador es compatible (inglés, español, japonés, alemán, francés), o si no, comparando las palabras de las dos ideas. No se envía nada a ningún sitio. Puedes desactivar el guardián o cambiar su sensibilidad en la página de Opciones.
+El popup muestra las diez primeras ideas en cola. Más allá, un clic abre la vista amplia: todo Airlock, a pantalla completa en una pestaña, con cada idea a la vista, sincronizada con el popup. Cada idea, incluido el foco, también se puede editar en el momento: un botón de lápiz, Intro para guardar, Esc para cancelar.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -623,6 +591,8 @@ Ctrl+Shift+E por defecto (Cmd+Shift+E en Mac), modificable en chrome://extension
 
 Código abierto, licencia MIT: https://github.com/kiyomasanaki/airlock
 
+¿Necesitas ayuda o quieres escribirnos? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 Sobre la advertencia de instalación
@@ -662,15 +632,7 @@ Ctrl+Shift+E (أو Cmd+Shift+E على Mac) من أي علامة تبويب. اك
 
 عندما تُنهي تركيزًا، نقرة واحدة على ✓ تؤرشفه، ويأخذ العنصر الأول في الطابور مكانه تلقائيًا. ضغطت بالخطأ؟ يمكن التراجع عن كل حذف لبضع ثوانٍ.
 
-تعرض النافذة المنبثقة أول عشر أفكار في الطابور. وبعد ذلك، نقرة واحدة تفتح العرض الواسع: كل Airlock بملء الشاشة في علامة تبويب، كل فكرة أمامك، متزامنة مع النافذة المنبثقة.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-حارس التركيز
-
-الانتقال من تركيز لم ينتهِ بعد هو ما يبعثر يومك. لذلك عندما تختار "بدّل"، يسأل Airlock أولًا: هل انتهى تركيزك الحالي؟ نعم: يُؤرشَف وتأخذ الفكرة الجديدة مكانه. ليس بعد: يقترح Airlock وضع الفكرة الجديدة في الطابور، ويحتفظ بخيار أكثر هدوءًا وهو "بدّل على أي حال" لمن يريد ذلك بالفعل.
-
-يتم تجاوز السؤال عندما تكون الفكرة الجديدة بوضوح نفس الموضوع. يتم هذا الفحص على جهازك فقط: باستخدام نموذج الذكاء الاصطناعي المحلي المدمج في Chrome إذا كان جهازك يدعمه (الإنجليزية، الإسبانية، اليابانية، الألمانية، الفرنسية)، وإلا فبمقارنة كلمات الفكرتين. لا يُرسَل شيء إلى أي مكان. يمكنك إيقاف الحارس أو تغيير حساسيته من صفحة الخيارات.
+تعرض النافذة المنبثقة أول عشر أفكار في الطابور. وبعد ذلك، نقرة واحدة تفتح العرض الواسع: كل Airlock بملء الشاشة في علامة تبويب، كل فكرة أمامك، متزامنة مع النافذة المنبثقة. يمكن أيضًا تعديل كل فكرة، بما في ذلك التركيز، في مكانها: زر قلم رصاص، Enter للحفظ، Esc للإلغاء.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -738,6 +700,8 @@ Ctrl+Shift+E افتراضيًا (Cmd+Shift+E على Mac)، قابل للتغيي
 
 مفتوح المصدر، ترخيص MIT: https://github.com/kiyomasanaki/airlock
 
+تحتاج إلى مساعدة أو تريد التواصل؟ https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 بخصوص تحذير التثبيت
@@ -777,15 +741,7 @@ Airlock ভাবনা আর কাজের মাঝে একটা বা�
 
 তুমি একটা ফোকাস শেষ করলে, ✓-এ এক ক্লিক সেটা আর্কাইভ করে দেয় আর সারির প্রথম আইটেমটা আপনা-আপনি তার জায়গা নেয়। ভুল করে ক্লিক হয়ে গেল? যেকোনো মুছে ফেলা কয়েক সেকেন্ডের জন্য ফিরিয়ে আনা যায়।
 
-পপআপ সারির প্রথম দশটা ভাবনা দেখায়। তার বেশি হলে, এক ক্লিকে ওয়াইড ভিউ খোলে: পুরো Airlock, ট্যাবে সম্পূর্ণ স্ক্রিনে, প্রতিটা ভাবনা চোখের সামনে, পপআপের সাথে সিঙ্কে।
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-ফোকাস গার্ড
-
-শেষ হয়নি এমন একটা ফোকাস থেকে সরে যাওয়াই দিনটা ছড়িয়ে যাওয়ার কারণ হয়। তাই তুমি "সুইচ" বেছে নিলে, Airlock আগে জিজ্ঞেস করে: তোমার এখনকার ফোকাস কি শেষ হয়েছে? হ্যাঁ: এটা আর্কাইভ হয়ে যায় আর নতুন ভাবনাটা তার জায়গা নেয়। এখনও না: Airlock নতুন ভাবনাটা সারিতে রাখার পরামর্শ দেয়, আর তুমি সত্যিই চাইলে তার জন্য একটা শান্ত "তাও সুইচ করো" অপশন রাখে।
-
-নতুন ভাবনাটা স্পষ্টভাবে একই বিষয়ের হলে, এই প্রশ্নটা এড়িয়ে যায়। এই যাচাই শুধু তোমার মেশিনে চলে: তোমার কম্পিউটার সমর্থন করলে (ইংরেজি, স্প্যানিশ, জাপানি, জার্মান, ফ্রেঞ্চ) Chrome-এর বিল্ট-ইন লোকাল AI মডেল দিয়ে, না হলে দুটো ভাবনার শব্দ তুলনা করে। কিছুই কোথাও পাঠানো হয় না। তুমি Options পেজে গার্ড বন্ধ করতে পারো বা তার সংবেদনশীলতা বদলাতে পারো।
+পপআপ সারির প্রথম দশটা ভাবনা দেখায়। তার বেশি হলে, এক ক্লিকে ওয়াইড ভিউ খোলে: পুরো Airlock, ট্যাবে সম্পূর্ণ স্ক্রিনে, প্রতিটা ভাবনা চোখের সামনে, পপআপের সাথে সিঙ্কে। প্রতিটা ভাবনা, ফোকাসও এর মধ্যে, সেখানেই এডিট করা যায়: একটা পেন্সিল বাটন, সেভ করতে Enter, বাতিল করতে Esc।
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -853,6 +809,8 @@ Airlock যা করে না
 
 ওপেন সোর্স, MIT লাইসেন্স: https://github.com/kiyomasanaki/airlock
 
+সাহায্য লাগবে বা যোগাযোগ করতে চাও? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 ইনস্টল সতর্কবার্তা নিয়ে
@@ -892,15 +850,7 @@ As teclas 1, 2 e 3 respondem sem tocar no mouse. Se você fechar o popup antes d
 
 Quando você termina um foco, um clique no ✓ o arquiva e o primeiro da fila assume automaticamente o lugar. Clicou errado? Qualquer remoção pode ser desfeita por alguns segundos.
 
-O popup mostra as dez primeiras ideias na fila. Além disso, um clique abre a visão ampla: todo o Airlock, em tela cheia em uma aba, com cada ideia à vista, sincronizada com o popup.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-GUARDA DO FOCO
-
-Trocar de um foco que não está concluído é o que faz o dia se dispersar. Por isso, quando você escolhe "trocar", o Airlock primeiro pergunta: seu foco atual está concluído? Sim: ele é arquivado e a nova ideia assume. Ainda não: o Airlock sugere guardar a nova ideia na fila, mantendo um discreto "trocar assim mesmo" para quando você realmente quer isso.
-
-A pergunta é pulada quando a nova ideia é claramente sobre o mesmo assunto. Essa verificação acontece só na sua máquina: com o modelo de IA local do Chrome quando seu computador é compatível (inglês, espanhol, japonês, alemão, francês), ou, caso contrário, comparando as palavras das duas ideias. Nada é enviado a lugar nenhum. Você pode desativar a guarda ou mudar sua sensibilidade na página de Opções.
+O popup mostra as dez primeiras ideias na fila. Além disso, um clique abre a visão ampla: todo o Airlock, em tela cheia em uma aba, com cada ideia à vista, sincronizada com o popup. Toda ideia, incluindo o foco, também pode ser editada no lugar: um botão de lápis, Enter para salvar, Esc para cancelar.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -968,6 +918,8 @@ Ctrl+Shift+E por padrão (Cmd+Shift+E no Mac), alterável em chrome://extensions
 
 Código aberto, licença MIT: https://github.com/kiyomasanaki/airlock
 
+Precisa de ajuda ou quer entrar em contato? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 Sobre o aviso de instalação
@@ -1007,15 +959,7 @@ Ctrl+Shift+E (Cmd+Shift+E на Mac) из любой вкладки. Напиши
 
 Когда ты заканчиваешь фокус, один клик по ✓ отправляет его в архив, и первый пункт очереди автоматически занимает его место. Промахнулся кликом? Любое удаление можно отменить в течение нескольких секунд.
 
-Всплывающее окно показывает первые десять идей из очереди. Дальше один клик открывает широкий вид: весь Airlock, во весь экран в отдельной вкладке, каждая идея на виду, синхронно со всплывающим окном.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-СТРАЖ ФОКУСА
-
-Переключение с незавершённого фокуса - вот как день рассыпается на кусочки. Поэтому, когда ты выбираешь «переключить», Airlock сначала спрашивает: завершён ли твой текущий фокус? Да: он уходит в архив, и новая идея берёт верх. Ещё нет: Airlock предлагает поставить новую идею в очередь и держит в запасе более тихий вариант «всё равно переключить» для случаев, когда ты действительно так решил.
-
-Вопрос пропускается, если новая идея явно о том же самом. Эта проверка выполняется только на твоём компьютере: встроенной локальной моделью ИИ Chrome, если твой компьютер её поддерживает (английский, испанский, японский, немецкий, французский), иначе - сравнением слов двух идей. Никуда ничего не отправляется. Ты можешь отключить стража или изменить его чувствительность на странице настроек.
+Всплывающее окно показывает первые десять идей из очереди. Дальше один клик открывает широкий вид: весь Airlock, во весь экран в отдельной вкладке, каждая идея на виду, синхронно со всплывающим окном. Любую идею, включая фокус, можно редактировать прямо на месте: кнопка-карандаш, Enter сохраняет, Esc отменяет.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1083,6 +1027,8 @@ Airlock живёт внутри Chrome, открывается с клавиат
 
 Открытый исходный код, лицензия MIT: https://github.com/kiyomasanaki/airlock
 
+Нужна помощь или хочешь написать нам? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 О предупреждении при установке
@@ -1122,15 +1068,7 @@ Airlock خیال اور عمل کے درمیان ایک بفر زون رکھتا
 
 جب آپ کسی توجہ کو ختم کرتے ہیں، تو ✓ پر ایک کلک اسے آرکائیو کر دیتا ہے اور قطار میں موجود پہلی چیز خود بخود اس کی جگہ لے لیتی ہے۔ غلطی سے کلک ہو گیا؟ ہر حذف کو چند سیکنڈ کے لیے واپس کیا جا سکتا ہے۔
 
-پاپ اپ قطار کے پہلے دس خیالات دکھاتا ہے۔ اس کے بعد، ایک کلک وائیڈ ویو کھولتا ہے: پورا Airlock، ایک ٹیب میں فل اسکرین پر، ہر خیال نظر میں، پاپ اپ کے ساتھ ہم آہنگ۔
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-توجہ کا محافظ
-
-کسی نامکمل توجہ سے ہٹنا ہی وہ چیز ہے جو دن کو بکھیر دیتی ہے۔ اس لیے جب آپ "بدلیں" چُنتے ہیں، تو Airlock پہلے پوچھتا ہے: کیا آپ کی موجودہ توجہ مکمل ہو گئی؟ ہاں: یہ آرکائیو ہو جاتی ہے اور نیا خیال اس کی جگہ لے لیتا ہے۔ ابھی نہیں: Airlock نئے خیال کو قطار میں رکھنے کی تجویز دیتا ہے، اور جب آپ واقعی ایسا چاہیں تو ایک خاموش "پھر بھی بدلیں" کا آپشن بھی رکھتا ہے۔
-
-اگر نیا خیال واضح طور پر وہی موضوع ہو تو سوال چھوڑ دیا جاتا ہے۔ یہ جانچ صرف آپ کے کمپیوٹر پر ہوتی ہے: اگر آپ کا کمپیوٹر معاونت کرتا ہو تو Chrome کے بلٹ اِن مقامی AI ماڈل کے ساتھ (انگریزی، ہسپانوی، جاپانی، جرمن، فرانسیسی)، ورنہ دونوں خیالوں کے الفاظ موازنہ کر کے۔ کچھ بھی کہیں نہیں بھیجا جاتا۔ آپ آپشنز کے صفحے پر محافظ کو بند کر سکتے ہیں یا اس کی حساسیت بدل سکتے ہیں۔
+پاپ اپ قطار کے پہلے دس خیالات دکھاتا ہے۔ اس کے بعد، ایک کلک وائیڈ ویو کھولتا ہے: پورا Airlock، ایک ٹیب میں فل اسکرین پر، ہر خیال نظر میں، پاپ اپ کے ساتھ ہم آہنگ۔ ہر خیال، بشمول توجہ، اپنی جگہ پر بھی ترمیم کیا جا سکتا ہے: ایک پنسل بٹن، محفوظ کرنے کے لیے Enter، منسوخ کرنے کے لیے Esc۔
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1198,6 +1136,8 @@ Airlock کیا نہیں کرتا
 
 اوپن سورس، MIT لائسنس: https://github.com/kiyomasanaki/airlock
 
+مدد چاہیے یا رابطہ کرنا ہے؟ https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 انسٹال وارننگ کے بارے میں
@@ -1237,15 +1177,7 @@ Tombol 1, 2, dan 3 menjawab tanpa menyentuh mouse. Jika kamu menutup popup sebel
 
 Saat kamu menyelesaikan sebuah fokus, satu klik pada ✓ mengarsipkannya dan item pertama di antrean otomatis mengambil alih. Salah klik? Setiap penghapusan bisa diurungkan selama beberapa detik.
 
-Popup menampilkan sepuluh ide pertama di antrean. Lebih dari itu, satu klik membuka tampilan luas: seluruh Airlock, layar penuh di satu tab, setiap ide terlihat, tetap sinkron dengan popup.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-PENJAGA FOKUS
-
-Beralih dari fokus yang belum selesai adalah cara hari berantakan. Jadi saat kamu memilih "ganti", Airlock bertanya dulu: apakah fokusmu saat ini sudah selesai? Ya: fokus itu diarsipkan dan ide baru mengambil alih. Belum: Airlock menyarankan untuk menyimpan ide baru itu di antrean, sambil tetap menyediakan "tetap ganti" yang lebih diam-diam untuk saat kamu benar-benar menginginkannya.
-
-Pertanyaan ini dilewati jika ide baru jelas membahas topik yang sama. Pemeriksaan ini hanya berjalan di perangkatmu sendiri: dengan model AI lokal bawaan Chrome jika komputermu mendukung (bahasa Inggris, Spanyol, Jepang, Jerman, Prancis), atau jika tidak, dengan membandingkan kata-kata dari kedua ide. Tidak ada yang dikirim ke mana pun. Kamu bisa mematikan penjaga ini atau mengubah sensitivitasnya di halaman Opsi.
+Popup menampilkan sepuluh ide pertama di antrean. Lebih dari itu, satu klik membuka tampilan luas: seluruh Airlock, layar penuh di satu tab, setiap ide terlihat, tetap sinkron dengan popup. Setiap ide, termasuk fokus, juga bisa diedit langsung di tempatnya: tombol pensil, Enter untuk menyimpan, Esc untuk membatalkan.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1313,6 +1245,8 @@ Ctrl+Shift+E secara default (Cmd+Shift+E di Mac), bisa diubah di chrome://extens
 
 Sumber terbuka, lisensi MIT: https://github.com/kiyomasanaki/airlock
 
+Butuh bantuan atau ingin menghubungi kami? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 Tentang peringatan instalasi
@@ -1352,15 +1286,7 @@ Die Tasten 1, 2 und 3 beantworten das ohne die Maus. Schließt du das Popup, bev
 
 Beendest du einen Fokus, archiviert ein Klick auf ✓ ihn, und der erste Eintrag der Warteschlange nimmt automatisch seinen Platz ein. Falsch geklickt? Jede Entfernung lässt sich ein paar Sekunden lang rückgängig machen.
 
-Das Popup zeigt die ersten zehn Ideen der Warteschlange. Darüber hinaus öffnet ein Klick die breite Ansicht: der ganze Airlock, im Vollbild in einem Tab, jede Idee im Blick, synchron mit dem Popup.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-FOKUS-WÄCHTER
-
-Von einem nicht erledigten Fokus wegzuwechseln, ist es, wie der Tag zerfällt. Wählst du also „wechseln“, fragt Airlock zuerst: ist dein aktueller Fokus erledigt? Ja: er wird archiviert, und die neue Idee übernimmt. Noch nicht: Airlock schlägt vor, die neue Idee in der Warteschlange zu parken, und hält ein unauffälligeres „trotzdem wechseln“ für die Fälle bereit, in denen du es wirklich so meinst.
-
-Die Frage wird übersprungen, wenn die neue Idee klar zum gleichen Thema gehört. Diese Prüfung läuft ausschließlich auf deinem Rechner: mit Chromes eingebautem lokalem KI-Modell, wenn dein Computer es unterstützt (Englisch, Spanisch, Japanisch, Deutsch, Französisch), sonst durch Vergleich der Wörter beider Ideen. Nichts wird irgendwohin gesendet. Du kannst den Wächter in den Optionen ausschalten oder seine Empfindlichkeit ändern.
+Das Popup zeigt die ersten zehn Ideen der Warteschlange. Darüber hinaus öffnet ein Klick die breite Ansicht: der ganze Airlock, im Vollbild in einem Tab, jede Idee im Blick, synchron mit dem Popup. Jede Idee, auch der Fokus, lässt sich zudem direkt vor Ort bearbeiten: eine Stift-Schaltfläche, Enter speichert, Esc bricht ab.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1428,6 +1354,8 @@ Standardmäßig Ctrl+Shift+E (Cmd+Shift+E auf dem Mac), änderbar unter chrome:/
 
 Open Source, MIT-Lizenz: https://github.com/kiyomasanaki/airlock
 
+Brauchst du Hilfe oder möchtest du Kontakt aufnehmen? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 Über die Installationswarnung
@@ -1467,15 +1395,7 @@ Airlock は衝動と行動の間にバッファーゾーンを設けます。こ
 
 フォーカスを完了したら、✓ をワンクリックするとアーカイブされ、キューの最初の項目が自動的にその場所を引き継ぎます。間違ってクリックした？どの削除も数秒以内なら元に戻せます。
 
-ポップアップにはキューの最初の10件が表示されます。それを超えると、ワンクリックでワイドビューが開きます：Airlock のすべてがタブで全画面表示され、すべての思いつきが見渡せ、ポップアップと同期されます。
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-フォーカスガード
-
-未完了のフォーカスから離れることが、一日がバラバラになる原因です。そのため「切り替え」を選ぶと、Airlock はまず尋ねます：現在のフォーカスは完了しましたか？はい：アーカイブされ、新しいアイデアが引き継ぎます。まだ：Airlock は新しいアイデアをキューに入れることを提案し、本当にそうしたいときのために控えめな「それでも切り替える」を残しておきます。
-
-新しいアイデアが明らかに同じテーマである場合、この質問はスキップされます。このチェックはあなたのマシン上でのみ実行されます：お使いのコンピューターが対応していれば Chrome 内蔵のローカル AI モデル（英語、スペイン語、日本語、ドイツ語、フランス語に対応）を使い、そうでなければ2つのアイデアの単語を比較します。どこにも何も送信されません。ガードはオプションページでオフにしたり、感度を変更したりできます。
+ポップアップにはキューの最初の10件が表示されます。それを超えると、ワンクリックでワイドビューが開きます：Airlock のすべてがタブで全画面表示され、すべての思いつきが見渡せ、ポップアップと同期されます。 フォーカスを含め、どの思いつきもその場で編集できます：鉛筆アイコンのボタンから、Enter で保存、Esc でキャンセルします。
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1543,6 +1463,8 @@ Airlock がしないこと
 
 オープンソース、MIT ライセンス：https://github.com/kiyomasanaki/airlock
 
+ヘルプが必要ですか、あるいはお問い合わせしたいですか？ https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 インストール時の警告について
@@ -1582,15 +1504,7 @@ Vitufe 1, 2 na 3 hujibu bila kugusa kipanya. Ukifunga dirisha-ibukizi kabla ya k
 
 Unapokamilisha lengo, mbofyo mmoja kwenye ✓ hulihifadhi kwenye kumbukumbu, na kipengele cha kwanza kwenye foleni hukichukua nafasi yake kiotomatiki. Umebonyeza kimakosa? Kila ufutaji unaweza kutenduliwa kwa sekunde chache.
 
-Dirisha-ibukizi linaonyesha mawazo kumi ya kwanza kwenye foleni. Baada ya hapo, mbofyo mmoja hufungua mwonekano mpana: Airlock yote, kwa skrini nzima kwenye kichupo, kila wazo mbele yako, likiwa sawa na dirisha-ibukizi.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-MLINZI WA LENGO
-
-Kubadili kutoka lengo ambalo bado halijakamilika ndiko kunakovuruga siku. Hivyo unapochagua "badili", Airlock huuliza kwanza: je lengo lako la sasa limekamilika? Ndiyo: linahifadhiwa kwenye kumbukumbu na wazo jipya linachukua nafasi. Bado: Airlock inapendekeza kuweka wazo jipya kwenye foleni, na inahifadhi chaguo tulivu zaidi la "badili hata hivyo" kwa wakati unapotaka hilo kwa kweli.
-
-Swali hilo huruhusiwa wakati wazo jipya ni dhahiri mada ile ile. Ukaguzi huo hufanyika kwenye kompyuta yako pekee: kwa kutumia mfano wa AI wa ndani uliojengwa kwenye Chrome kama kompyuta yako inauweza (Kiingereza, Kihispania, Kijapani, Kijerumani, Kifaransa), au kwa kulinganisha maneno ya mawazo mawili kama hapana. Hamna kinachotumwa popote. Unaweza kuzima mlinzi au kubadilisha unyeti wake kwenye ukurasa wa Chaguzi.
+Dirisha-ibukizi linaonyesha mawazo kumi ya kwanza kwenye foleni. Baada ya hapo, mbofyo mmoja hufungua mwonekano mpana: Airlock yote, kwa skrini nzima kwenye kichupo, kila wazo mbele yako, likiwa sawa na dirisha-ibukizi. Kila wazo, likiwemo lengo, linaweza kuhaririwa papo hapo: kitufe cha kalamu, Enter kuhifadhi, Esc kughairi.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1658,6 +1572,8 @@ Ctrl+Shift+E kwa kawaida (Cmd+Shift+E kwenye Mac), unaobadilika kwenye chrome://
 
 Chanzo huria, leseni ya MIT: https://github.com/kiyomasanaki/airlock
 
+Unahitaji msaada au unataka kuwasiliana? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 Kuhusu onyo la usakinishaji
@@ -1697,15 +1613,7 @@ Airlock कल्पना आणि कृती यांच्यामध्
 
 तू एक फोकस पूर्ण करतोस तेव्हा, ✓ वर एक क्लिक तो आर्काइव्ह करतो आणि रांगेतला पहिला आयटम आपोआप त्याची जागा घेतो. चुकून क्लिक झालं? प्रत्येक काढलेली गोष्ट काही सेकंदांसाठी पूर्ववत केली जाऊ शकते.
 
-पॉपअप रांगेतल्या पहिल्या दहा कल्पना दाखवतो. त्यापेक्षा जास्त असतील, तर एक क्लिक वाइड व्ह्यू उघडतो: संपूर्ण Airlock, टॅबमध्ये पूर्ण स्क्रीनवर, प्रत्येक कल्पना नजरेसमोर, पॉपअपसोबत सिंकमध्ये.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-फोकस गार्ड
-
-अपूर्ण फोकसवरून बाजूला जाणे हेच दिवस विस्कळीत होण्याचं कारण असतं. त्यामुळे तू "स्विच" निवडतोस तेव्हा, Airlock आधी विचारतो: तुझा सध्याचा फोकस पूर्ण झाला आहे का? होय: तो आर्काइव्ह होतो आणि नवी कल्पना त्याची जागा घेते. अजून नाही: Airlock नवी कल्पना रांगेत ठेवण्याचा सल्ला देतो, आणि तुला खरंच गरज असेल तेव्हासाठी एक शांत "तरीही स्विच कर" पर्याय ठेवतो.
-
-नवी कल्पना स्पष्टपणे त्याच विषयाची असेल, तेव्हा हा प्रश्न टाळला जातो. ही तपासणी फक्त तुझ्या मशीनवर चालते: तुझा संगणक सपोर्ट करत असेल तर (इंग्रजी, स्पॅनिश, जपानी, जर्मन, फ्रेंच) Chrome च्या बिल्ट-इन लोकल AI मॉडेलने, नाहीतर दोन कल्पनांच्या शब्दांची तुलना करून. काहीही कुठेही पाठवलं जात नाही. तू गार्ड Options पानावरून बंद करू शकतोस किंवा त्याची संवेदनशीलता बदलू शकतोस.
+पॉपअप रांगेतल्या पहिल्या दहा कल्पना दाखवतो. त्यापेक्षा जास्त असतील, तर एक क्लिक वाइड व्ह्यू उघडतो: संपूर्ण Airlock, टॅबमध्ये पूर्ण स्क्रीनवर, प्रत्येक कल्पना नजरेसमोर, पॉपअपसोबत सिंकमध्ये. प्रत्येक कल्पना, फोकससह, तिथेच संपादित करता येते: एक पेन्सिल बटण, सेव्हसाठी Enter, रद्द करण्यासाठी Esc.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1773,6 +1681,8 @@ Airlock काय करत नाही
 
 ओपन सोर्स, MIT परवाना: https://github.com/kiyomasanaki/airlock
 
+मदत हवी आहे किंवा संपर्क करायचा आहे? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 इन्स्टॉल इशाऱ्याबद्दल
@@ -1812,15 +1722,7 @@ Airlock ప్రేరణకు మరియు చర్యకు మధ్య
 
 నువ్వు ఒక ఫోకస్‌ను ముగించినప్పుడు, ✓పై ఒక క్లిక్ దాన్ని ఆర్కైవ్ చేస్తుంది, వరుసలో మొదటిది తనంతట తానే దాని స్థానం తీసుకుంటుంది. పొరపాటున క్లిక్ చేశావా? ప్రతి తొలగింపును కొన్ని సెకన్ల పాటు రద్దు చేయవచ్చు.
 
-పాప్అప్ వరుసలోని మొదటి పది ఆలోచనలను చూపిస్తుంది. దాటితే, ఒక క్లిక్ వైడ్ వీక్షణను తెరుస్తుంది: Airlock మొత్తం, ఒక టాబ్‌లో పూర్తి తెరపై, ప్రతి ఆలోచన కనిపిస్తూ, పాప్అప్‌తో సింక్‌లో ఉంటుంది.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-ఫోకస్ గార్డ్
-
-పూర్తవని ఫోకస్ నుంచి మారడం రోజు చెదిరిపోవడానికి కారణం. అందుకే నువ్వు "మారు" ఎంచుకున్నప్పుడు, Airlock ముందు అడుగుతుంది: నీ ఇప్పటి ఫోకస్ పూర్తయిందా? అవును: అది ఆర్కైవ్ అయి కొత్త ఆలోచన దాని స్థానం తీసుకుంటుంది. ఇంకా లేదు: Airlock కొత్త ఆలోచనను వరుసలో పార్క్ చేయమని సూచిస్తుంది, నువ్వు నిజంగా అలా అనుకున్నప్పుడు ఒక నిశ్శబ్దమైన "అయినా మారు" ఆప్షన్‌ను కూడా ఉంచుతుంది.
-
-కొత్త ఆలోచన స్పష్టంగా అదే విషయమైతే ప్రశ్న దాటవేయబడుతుంది. ఆ చెక్ నీ కంప్యూటర్‌లోనే జరుగుతుంది: నీ కంప్యూటర్ సపోర్ట్ చేస్తే Chrome యొక్క బిల్ట్-ఇన్ లోకల్ AI మోడల్‌తో (ఇంగ్లీష్, స్పానిష్, జపనీస్, జర్మన్, ఫ్రెంచ్), లేకపోతే రెండు ఆలోచనల పదాలను పోల్చడం ద్వారా. ఏమీ ఎక్కడికీ పంపబడదు. ఆప్షన్స్ పేజీలో గార్డ్‌ను ఆఫ్ చేయవచ్చు లేదా దాని సెన్సిటివిటీని మార్చవచ్చు.
+పాప్అప్ వరుసలోని మొదటి పది ఆలోచనలను చూపిస్తుంది. దాటితే, ఒక క్లిక్ వైడ్ వీక్షణను తెరుస్తుంది: Airlock మొత్తం, ఒక టాబ్‌లో పూర్తి తెరపై, ప్రతి ఆలోచన కనిపిస్తూ, పాప్అప్‌తో సింక్‌లో ఉంటుంది. ఫోకస్‌తో సహా ప్రతి ఆలోచనను కూడా దాని స్థానంలోనే ఎడిట్ చేయవచ్చు: ఒక పెన్సిల్ బటన్, సేవ్ చేయడానికి Enter, రద్దు చేయడానికి Esc.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1888,6 +1790,8 @@ Airlock చేయనివి
 
 ఓపెన్ సోర్స్, MIT లైసెన్స్: https://github.com/kiyomasanaki/airlock
 
+సహాయం కావాలా లేదా సంప్రదించాలా? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 ఇన్‌స్టాల్ హెచ్చరిక గురించి
@@ -1927,15 +1831,7 @@ Herhangi bir sekmeden Ctrl+Shift+E (Mac'te Cmd+Shift+E). Dürtüyü yaz. Enter.
 
 Bir odağı bitirdiğinde, ✓ üzerine bir tıklama onu arşivler ve sıradaki ilk öğe otomatik olarak onun yerini alır. Yanlış tıkladın mı? Her silme işlemi birkaç saniye için geri alınabilir.
 
-Popup, sıradaki ilk on fikri gösterir. Bunun ötesinde, bir tıklama geniş görünümü açar: Airlock'un tamamı, bir sekmede tam ekran, her fikir gözünün önünde, popup'la eşzamanlı.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-ODAK KORUMASI
-
-Bitmemiş bir odaktan uzaklaşmak, günün dağılmasına sebep olur. Bu yüzden "geç"i seçtiğinde Airlock önce sorar: şu anki odağın bitti mi? Evet: arşivlenir ve yeni fikir onun yerini alır. Henüz değil: Airlock yeni fikri sıraya park etmeyi önerir ve gerçekten öyle istediğinde kullanabileceğin daha sessiz bir "yine de geç" seçeneğini korur.
-
-Yeni fikir açıkça aynı konu olduğunda bu soru atlanır. Bu kontrol sadece kendi makinende çalışır: bilgisayarın destekliyorsa Chrome'un yerleşik yerel AI modeliyle (İngilizce, İspanyolca, Japonca, Almanca, Fransızca), değilse iki fikrin kelimelerini karşılaştırarak. Hiçbir şey hiçbir yere gönderilmez. Koruma'yı Seçenekler sayfasından kapatabilir veya hassasiyetini değiştirebilirsin.
+Popup, sıradaki ilk on fikri gösterir. Bunun ötesinde, bir tıklama geniş görünümü açar: Airlock'un tamamı, bir sekmede tam ekran, her fikir gözünün önünde, popup'la eşzamanlı. Odak dahil her fikir, yerinde de düzenlenebilir: bir kalem düğmesi, kaydetmek için Enter, iptal için Esc.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -2003,6 +1899,8 @@ Varsayılan olarak Ctrl+Shift+E (Mac'te Cmd+Shift+E), chrome://extensions/shortc
 
 Açık kaynak, MIT lisansı: https://github.com/kiyomasanaki/airlock
 
+Yardıma mı ihtiyacın var, yoksa bize ulaşmak mı istiyorsun? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 Kurulum uyarısı hakkında
@@ -2042,15 +1940,7 @@ Airlock தூண்டுதலுக்கும் செயலுக்க�
 
 நீ ஒரு கவனத்தை முடிக்கும்போது, ✓ மீது ஒரு கிளிக் அதை காப்பகப்படுத்துகிறது, வரிசையில் முதலில் உள்ளது தானாக அதன் இடத்தை எடுக்கும். தவறாக கிளிக் செய்தாயா? ஒவ்வொரு நீக்கமும் சில வினாடிகளுக்கு திரும்பப்பெறப்படலாம்.
 
-பாப்அப் வரிசையிலுள்ள முதல் பத்து எண்ணங்களைக் காட்டுகிறது. அதற்கு மேல், ஒரு கிளிக் விரிவான பார்வையைத் திறக்கிறது: Airlock முழுவதும், ஒரு தாவலில் முழுத்திரையில், ஒவ்வொரு எண்ணமும் கண்ணில் படும்படி, பாப்அப்புடன் ஒத்திசைந்து.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-கவனக் காவலர்
-
-முடியாத ஒரு கவனத்திலிருந்து மாறுவதுதான் நாள் சிதறுவதற்குக் காரணம். எனவே நீ "மாறு" என்பதைத் தேர்ந்தெடுக்கும்போது, Airlock முதலில் கேட்கிறது: உன் இப்போதைய கவனம் முடிந்ததா? ஆம்: அது காப்பகப்படுத்தப்பட்டு புதிய எண்ணம் பொறுப்பேற்கும். இன்னும் இல்லை: Airlock புதிய எண்ணத்தை வரிசையில் நிறுத்தி வைக்க பரிந்துரைக்கிறது, நீ உண்மையில் அதை விரும்பும்போது ஒரு அமைதியான "எப்படியும் மாறு" விருப்பத்தையும் வைத்திருக்கிறது.
-
-புதிய எண்ணம் தெளிவாக அதே விஷயமாக இருந்தால் கேள்வி தவிர்க்கப்படும். அந்த சோதனை உன் கணினியில் மட்டுமே நடக்கும்: உன் கணினி ஆதரித்தால் Chrome-இன் உள்ளமைக்கப்பட்ட உள்ளூர் AI மாடலுடன் (ஆங்கிலம், ஸ்பானிஷ், ஜப்பானியம், ஜெர்மன், பிரெஞ்சு), இல்லையெனில் இரு எண்ணங்களின் சொற்களை ஒப்பிட்டு. எதுவும் எங்கும் அனுப்பப்படாது. காவலரை நிறுத்தவோ அதன் உணர்திறனை மாற்றவோ விருப்பங்கள் பக்கத்தில் செய்யலாம்.
+பாப்அப் வரிசையிலுள்ள முதல் பத்து எண்ணங்களைக் காட்டுகிறது. அதற்கு மேல், ஒரு கிளிக் விரிவான பார்வையைத் திறக்கிறது: Airlock முழுவதும், ஒரு தாவலில் முழுத்திரையில், ஒவ்வொரு எண்ணமும் கண்ணில் படும்படி, பாப்அப்புடன் ஒத்திசைந்து. கவனம் உட்பட ஒவ்வொரு எண்ணத்தையும் அதே இடத்தில் திருத்தலாம்: ஒரு பென்சில் பொத்தான், சேமிக்க Enter, ரத்து செய்ய Esc.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -2118,6 +2008,8 @@ Airlock செய்யாதவை
 
 திறந்த மூலம், MIT உரிமம்: https://github.com/kiyomasanaki/airlock
 
+உதவி தேவையா அல்லது தொடர்பு கொள்ள விரும்புகிறாயா? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 நிறுவல் எச்சரிக்கை பற்றி
@@ -2157,15 +2049,7 @@ Các phím 1, 2 và 3 trả lời mà không cần chạm vào chuột. Nếu b�
 
 Khi bạn hoàn thành một tiêu điểm, một cú nhấp vào ✓ sẽ lưu nó vào lịch sử, và mục đầu tiên trong hàng đợi sẽ tự động thay vào vị trí đó. Nhấp nhầm? Mọi thao tác xoá đều có thể hoàn tác trong vài giây.
 
-Popup hiển thị mười ý tưởng đầu tiên trong hàng đợi. Sau đó, một cú nhấp sẽ mở chế độ xem rộng: toàn bộ Airlock, toàn màn hình trong một tab, mọi ý tưởng đều hiện ra, luôn đồng bộ với popup.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-BẢO VỆ TIÊU ĐIỂM
-
-Chuyển khỏi một tiêu điểm chưa xong chính là cách một ngày bị phân tán. Vì vậy, khi bạn chọn "chuyển", Airlock sẽ hỏi trước: tiêu điểm hiện tại của bạn đã xong chưa? Rồi: nó được lưu vào lịch sử và ý tưởng mới lên thay. Chưa: Airlock gợi ý xếp ý tưởng mới vào hàng đợi, và vẫn giữ một lựa chọn nhẹ nhàng hơn là "vẫn chuyển" cho những lúc bạn thực sự muốn vậy.
-
-Câu hỏi này được bỏ qua khi ý tưởng mới rõ ràng là cùng một chủ đề. Việc kiểm tra này chỉ diễn ra trên máy của bạn: dùng mô hình AI cục bộ có sẵn trong Chrome nếu máy bạn hỗ trợ (tiếng Anh, Tây Ban Nha, Nhật, Đức, Pháp), hoặc nếu không thì bằng cách so sánh các từ của hai ý tưởng. Không có gì được gửi đi bất cứ đâu. Bạn có thể tắt tính năng này hoặc thay đổi độ nhạy của nó trong trang Tuỳ chọn.
+Popup hiển thị mười ý tưởng đầu tiên trong hàng đợi. Sau đó, một cú nhấp sẽ mở chế độ xem rộng: toàn bộ Airlock, toàn màn hình trong một tab, mọi ý tưởng đều hiện ra, luôn đồng bộ với popup. Mọi ý tưởng, kể cả tiêu điểm, cũng có thể chỉnh sửa ngay tại chỗ: một nút bút chì, Enter để lưu, Esc để hủy.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -2233,6 +2117,8 @@ Theo mặc định là Ctrl+Shift+E (Cmd+Shift+E trên Mac), có thể thay đ�
 
 Mã nguồn mở, giấy phép MIT: https://github.com/kiyomasanaki/airlock
 
+Cần hỗ trợ hoặc muốn liên hệ? https://kiyomasanaki.github.io/airlock/support.html
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 Về cảnh báo khi cài đặt
@@ -2272,15 +2158,7 @@ Airlock는 충동과 행동 사이에 완충 구역을 둡니다. 이는 먼저 
 
 포커스를 끝내면, ✓를 한 번 클릭하면 보관되고 대기열의 첫 항목이 자동으로 그 자리를 대신합니다. 잘못 클릭했나요? 모든 삭제는 몇 초 동안 취소할 수 있습니다.
 
-팝업은 대기열의 처음 10개 아이디어를 보여줍니다. 그 이상은 클릭 한 번으로 와이드 뷰가 열립니다: 탭에서 전체 화면으로 보는 Airlock 전체, 모든 아이디어를 한눈에, 팝업과 계속 동기화됩니다.
-
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-포커스 가드
-
-완료되지 않은 포커스에서 벗어나는 것이야말로 하루가 흩어지는 원인입니다. 그래서 "전환"을 선택하면, Airlock는 먼저 묻습니다: 현재 포커스가 완료됐나요? 네: 그것은 보관되고 새 아이디어가 이어받습니다. 아직: Airlock는 새 아이디어를 대기열에 넣자고 제안하며, 정말로 그렇게 하고 싶을 때를 위해 조용한 "그래도 전환" 선택지를 남겨둡니다.
-
-새 아이디어가 분명히 같은 주제일 때는 이 질문을 건너뜁니다. 이 확인은 오직 당신의 컴퓨터에서만 이루어집니다: 컴퓨터가 지원하면 Chrome 내장 로컬 AI 모델(영어, 스페인어, 일본어, 독일어, 프랑스어 지원)을 사용하고, 그렇지 않으면 두 아이디어의 단어를 비교합니다. 어디로도 아무것도 전송되지 않습니다. 옵션 페이지에서 가드를 끄거나 감도를 바꿀 수 있습니다.
+팝업은 대기열의 처음 10개 아이디어를 보여줍니다. 그 이상은 클릭 한 번으로 와이드 뷰가 열립니다: 탭에서 전체 화면으로 보는 Airlock 전체, 모든 아이디어를 한눈에, 팝업과 계속 동기화됩니다. 포커스를 포함한 모든 아이디어는 그 자리에서 바로 수정할 수도 있습니다: 연필 버튼을 누르고, Enter로 저장, Esc로 취소합니다.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -2347,6 +2225,8 @@ Airlock가 하지 않는 것
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
 오픈 소스, MIT 라이선스: https://github.com/kiyomasanaki/airlock
+
+도움이 필요하거나 문의하고 싶으신가요? https://kiyomasanaki.github.io/airlock/support.html
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 

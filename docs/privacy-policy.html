@@ -98,6 +98,37 @@ footer a:hover { color: var(--foreground); }
   border: 1px solid var(--border); border-radius: .5rem; padding: 8px 10px; resize: vertical; }
 .tr-input:focus { outline: 2px solid var(--accent-soft); outline-offset: 0; }
 
+/* support form */
+.sp-form { display: grid; gap: 18px; margin-top: 32px; padding: 24px; background: var(--card);
+  border: 1px solid var(--border); border-radius: .625rem; }
+.sp-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 600px) { .sp-2 { grid-template-columns: 1fr; } .sp-form { padding: 18px; } }
+.sp-fld { display: grid; gap: 6px; min-width: 0; }
+.sp-fld > span { font-size: .75rem; font-weight: 600; color: var(--muted); }
+.sp-fld input, .sp-fld textarea, .sp-fld select { width: 100%; font: inherit; font-size: .9375rem; line-height: 1.5;
+  color: var(--foreground); background: var(--background); border: 1px solid var(--border); border-radius: .5rem;
+  padding: 10px 12px; transition: border-color .15s; }
+.sp-fld select { cursor: pointer; }
+.sp-fld textarea { min-height: 180px; resize: vertical; }
+.sp-fld input:focus, .sp-fld textarea:focus, .sp-fld select:focus { outline: 2px solid var(--accent-soft); outline-offset: 0;
+  border-color: var(--accent); }
+.sp-fld [aria-invalid="true"] { border-color: #c4161c; }
+.sp-check { display: flex; align-items: flex-start; gap: 10px; font-size: .8125rem; color: var(--muted); cursor: pointer; }
+.sp-check input { margin-top: 4px; accent-color: var(--accent); flex-shrink: 0; }
+.sp-note { font-size: .8125rem; color: var(--muted); border-left: 2px solid var(--accent-soft); padding-left: 12px; }
+[dir="rtl"] .sp-note { border-left: none; border-right: 2px solid var(--accent-soft); padding-left: 0; padding-right: 12px; }
+.sp-send { justify-self: start; font: inherit; font-size: .9375rem; font-weight: 600; color: var(--background);
+  background: var(--accent); border: 1px solid var(--accent); border-radius: .625rem; padding: 10px 22px; cursor: pointer; }
+.sp-send:hover:not(:disabled) { filter: brightness(1.08); }
+.sp-send:disabled { opacity: .5; cursor: not-allowed; }
+.sp-trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: -9999px; }
+.status { font-size: .875rem; min-height: 0; }
+.status:empty { display: none; }
+.status.ok { color: #15803d; }
+.status.err { color: #c4161c; }
+@media (prefers-color-scheme: dark) { .status.ok { color: #2ac45c; } .status.err { color: #ff6467; } .sp-fld [aria-invalid="true"] { border-color: #ff6467; } }
+.sp-form, .sp-form input, .sp-form textarea, .sp-form select, h1, .updated { font-family: "JetBrains Mono", var(--script, system-ui), ui-monospace, monospace; }
+
 /* scripts JetBrains Mono does not cover: system fonts, no web font */
 :lang(ja) { --script: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP"; }
 :lang(zh-CN) { --script: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"; }
@@ -120,8 +151,9 @@ option:lang(ur) { font-family: "JetBrains Mono", var(--script), system-ui, sans-
 <li><a href="privacy-policy.html" aria-current="page">Privacy</a></li>
 <li><a href="legal-notice.html">Legal notice</a></li>
 <li><a href="translate.html">Translations</a></li>
+<li><a href="support.html">Support</a></li>
 </ul></nav>
-<main><h1>Privacy Policy</h1><p class="updated"><strong>Last updated: November 13, 2026</strong></p>
+<main><h1>Privacy Policy</h1><p class="updated"><strong>Last updated: November 28, 2026</strong></p>
 <div class="prose">
 <h2>Summary</h2>
 <p>Airlock stores everything locally. <strong>We operate no server, collect nothing, and have no access to your data.</strong> All information you enter (impulses, focus items, completed tasks) is stored exclusively in your browser's local storage on your machine.</p>
@@ -132,8 +164,7 @@ option:lang(ur) { font-family: "JetBrains Mono", var(--script), system-ui, sans-
 <li>Text you type as "impulses", "focus", or queue items</li>
 <li>Timestamps of when items are created and completed</li>
 <li>Generated methodologies and which of their steps you have ticked off</li>
-<li>Your preferences (keyboard shortcut, display options, interface language, focus guard settings)</li>
-<li>How many times you chose "switch anyway" past the focus guard (a plain local count, shown only to you on the Options page)</li>
+<li>Your preferences (keyboard shortcut, display options, interface language)</li>
 </ul>
 <p>This data is stored using the Chrome <code>storage.local</code> API and remains on your computer. It is never transmitted to us or to any server we control: we have none.</p>
 <h2>Methodology generation (optional)</h2>
@@ -152,13 +183,6 @@ option:lang(ur) { font-family: "JetBrains Mono", var(--script), system-ui, sans-
 <li>If you do not install the native host, this feature is inert and no network call is ever made</li>
 </ul>
 <p>If you want the extension to stay strictly local, simply do not install the native host.</p>
-<h2>Focus guard (local only)</h2>
-<p>When you switch away from a focus that is not done, Airlock may first check whether the new idea is the same subject as your focus. That check runs <strong>entirely on your machine</strong>:</p>
-<ul>
-<li>with Chrome's built-in on-device model (Gemini Nano, through Chrome's Prompt API) and its on-device language detector, only if your computer supports them and you downloaded them yourself from the Options page;</li>
-<li>otherwise with a simple word comparison done by the extension.</li>
-</ul>
-<p>Nothing is sent to us, to Google or to anyone else: Chrome runs these models locally, and the extension never makes a network call for this feature. The texts compared are only your current focus and the new idea. You can turn the guard off on the Options page.</p>
 <h2>Translation fixes page (website)</h2>
 <p>The project website has a page where anyone can suggest better translations of the interface: <a href="https://kiyomasanaki.github.io/airlock/translate.html">https://kiyomasanaki.github.io/airlock/translate.html</a>. It is a page of the website, not part of the extension, and the extension never sends anything to it.</p>
 <ul>
@@ -166,13 +190,21 @@ option:lang(ur) { font-family: "JetBrains Mono", var(--script), system-ui, sans-
 <li>Nothing is sent unless you choose to: the "Open a GitHub issue" button opens GitHub with your corrections pre-filled, and you decide whether to submit them from your own GitHub account. "Copy" only puts the text in your clipboard</li>
 <li>Anything you submit on GitHub is public and subject to GitHub's privacy statement: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a></li>
 </ul>
+<h2>Support form (website)</h2>
+<p>The project website has a contact form: <a href="https://kiyomasanaki.github.io/airlock/support.html">https://kiyomasanaki.github.io/airlock/support.html</a>. It is a page of the website; the extension only opens it when you click "support", passing the interface language and the extension version in the address so the page shows in your language.</p>
+<ul>
+<li>Nothing is sent until you click "Send"</li>
+<li>What is sent: the name (optional), the email address you give so you can get an answer, the topic, your message and, if you leave the box ticked, the Airlock version, the Chrome version and the interface language. Never your focus, queue, history or steps</li>
+<li>The message goes through <strong>Web3Forms</strong>, a form delivery service that forwards it by email to the developer. Its privacy policy applies to that transfer: <a href="https://web3forms.com/privacy">https://web3forms.com/privacy</a></li>
+<li>The developer uses your message and address only to answer you, and deletes them when the exchange is over</li>
+</ul>
 <h2>Data we do NOT collect</h2>
 <ul>
 <li>We do not collect personally identifiable information (PII)</li>
 <li>We do not collect IP addresses</li>
 <li>We do not use analytics or telemetry</li>
 <li>We do not use cookies</li>
-<li>We do not share data with third parties</li>
+<li>We do not share data with third parties (the support form above, which you use deliberately, goes through its delivery service)</li>
 <li>We do not sell data (we have no data to sell)</li>
 <li>We do not use advertising networks</li>
 <li>We do not access your browsing history</li>
@@ -194,7 +226,7 @@ option:lang(ur) { font-family: "JetBrains Mono", var(--script), system-ui, sans-
 <p>Because your data stays on your device (barring the optional methodology generation described above):</p>
 <ul>
 <li><strong>Right to access</strong>: All your data is visible in the extension popup and on the options page</li>
-<li><strong>Right to erasure</strong>: Click "Reset all" in the popup, or uninstall the extension to delete all data permanently</li>
+<li><strong>Right to erasure</strong>: Click "reset" in the popup, or uninstall the extension to delete all data permanently</li>
 <li><strong>Right to portability</strong>: The options page lets you export all your data as JSON at any time, and import it back</li>
 <li><strong>Right to rectification</strong>: Edit or delete any item directly in the extension</li>
 </ul>
@@ -215,7 +247,7 @@ option:lang(ur) { font-family: "JetBrains Mono", var(--script), system-ui, sans-
 </ul>
 <h2>GDPR / CCPA compliance</h2>
 <p>Because the extension collects no personal data and the developer operates no server, GDPR (EU) and CCPA (California) obligations on the developer are minimal. You retain full control of your data at all times. The lawful basis for the local processing performed by the extension on your device is your consent, expressed by installing and using the extension.</p>
-<p>Methodology generation is the only transfer of data off your device. It is optional, requires a deliberate installation on your part, and runs under your own Anthropic account: the controller for that processing is Anthropic, not the developer of Airlock. Its lawful basis is your consent, expressed by installing the native host and then by each click on "Generate with Claude".</p>
+<p>Methodology generation is the only transfer of data off your device made by the extension (the support form is a page of the website, used only if you choose to write). It is optional, requires a deliberate installation on your part, and runs under your own Anthropic account: the controller for that processing is Anthropic, not the developer of Airlock. Its lawful basis is your consent, expressed by installing the native host and then by each click on "Generate with Claude".</p>
 </div></main>
 <footer><div><span>Airlock · MIT licence</span>
 <a href="https://github.com/kiyomasanaki/airlock">github.com/kiyomasanaki/airlock</a></div></footer>

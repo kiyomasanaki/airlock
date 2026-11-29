@@ -12,8 +12,8 @@ body[data-view="wide"] {
 .wide { max-width: 1680px; margin: 0 auto; }
 
 .wide .topbar { margin-bottom: 24px; }
-.wide .brand { font-size: 14px; }
-.wide .brand img { width: 24px; height: 24px; border-radius: 6px; }
+.wide .brand { font-size: 24px; }
+.wide .brand img { width: 38px; height: 38px; border-radius: 10px; }
 
 .wide .lang-panel { margin: 0 0 24px; }
 .wide .lang-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
