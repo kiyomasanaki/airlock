@@ -33,7 +33,7 @@ You're working. An idea pops up and it feels **urgent**.
 | <kbd>2</kbd> | **queue** | The idea waits its turn, you keep going |
 | <kbd>3</kbd> | **drop** | Gone. And that's perfectly fine |
 
-No answer after 10 seconds, or the popup closed? The idea goes to the queue.
+No answer after 20 seconds, or the popup closed? The idea goes to the queue.
 
 That's it. The idea is safe, and you didn't dive in. 🎯
 
@@ -88,10 +88,11 @@ thing in the world. By the time you surface, what you were doing is gone.
 
 - ✅ **Done with your focus?** Click ✓. The next item in the queue takes over automatically.
 - ↩️ **Oops?** An **undo** link shows for a few seconds (<kbd>Ctrl</kbd>+<kbd>Z</kbd> works too).
-- ❓ **Closed the popup before answering?** The idea is kept and a `?` waits on the icon.
-- 🪜 **Stuck?** "découper en étapes" splits the focus into steps; the first unticked one
+- ❓ **Closed the popup before answering?** The idea is kept: it goes to the queue.
+- 🪜 **Stuck?** "action plan" splits the focus into steps; the first unticked one
   shows in the popup, the tooltip and the reminder card.
-- 📋 **In the queue:** `→` makes it the focus, `↑` moves it up, `×` deletes it.
+- 📋 **In the queue:** `→` makes it the focus, `↑` moves it up, the pencil edits it (the focus too), `×` deletes it.
+- 💬 **A bug, an idea?** "support" in the popup menu opens the [contact form](https://kiyomasanaki.github.io/airlock/support.html).
 
 ---
 
@@ -186,7 +187,7 @@ Each rule is a constraint, not a preference: it's what keeps the tool usable on 
 | Next item auto-promoted on ✓ | Finishing shouldn't require deciding what's next |
 | Keys 1, 2, 3 | The whole loop works without the mouse |
 | Undo instead of confirmation dialogs | A misclick never costs an idea |
-| Nothing captured is ever lost | An unanswered capture goes to the queue after 10 s of silence or when the popup closes |
+| Nothing captured is ever lost | An unanswered capture goes to the queue after 20 s or when the popup closes |
 
 </details>
 

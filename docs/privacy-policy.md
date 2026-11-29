@@ -1,6 +1,6 @@
 # Privacy Policy - Airlock Extension
 
-**Last updated: November 13, 2026**
+**Last updated: November 28, 2026**
 
 ## Summary
 
@@ -15,8 +15,7 @@ We do NOT collect any data. The extension stores the following information local
 - Text you type as "impulses", "focus", or queue items
 - Timestamps of when items are created and completed
 - Generated methodologies and which of their steps you have ticked off
-- Your preferences (keyboard shortcut, display options, interface language, focus guard settings)
-- How many times you chose "switch anyway" past the focus guard (a plain local count, shown only to you on the Options page)
+- Your preferences (keyboard shortcut, display options, interface language)
 
 This data is stored using the Chrome `storage.local` API and remains on your computer. It is never transmitted to us or to any server we control: we have none.
 
@@ -39,15 +38,6 @@ What this means concretely:
 
 If you want the extension to stay strictly local, simply do not install the native host.
 
-## Focus guard (local only)
-
-When you switch away from a focus that is not done, Airlock may first check whether the new idea is the same subject as your focus. That check runs **entirely on your machine**:
-
-- with Chrome's built-in on-device model (Gemini Nano, through Chrome's Prompt API) and its on-device language detector, only if your computer supports them and you downloaded them yourself from the Options page;
-- otherwise with a simple word comparison done by the extension.
-
-Nothing is sent to us, to Google or to anyone else: Chrome runs these models locally, and the extension never makes a network call for this feature. The texts compared are only your current focus and the new idea. You can turn the guard off on the Options page.
-
 ## Translation fixes page (website)
 
 The project website has a page where anyone can suggest better translations of the interface: <https://kiyomasanaki.github.io/airlock/translate.html>. It is a page of the website, not part of the extension, and the extension never sends anything to it.
@@ -56,13 +46,22 @@ The project website has a page where anyone can suggest better translations of t
 - Nothing is sent unless you choose to: the "Open a GitHub issue" button opens GitHub with your corrections pre-filled, and you decide whether to submit them from your own GitHub account. "Copy" only puts the text in your clipboard
 - Anything you submit on GitHub is public and subject to GitHub's privacy statement: <https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement>
 
+## Support form (website)
+
+The project website has a contact form: <https://kiyomasanaki.github.io/airlock/support.html>. It is a page of the website; the extension only opens it when you click "support", passing the interface language and the extension version in the address so the page shows in your language.
+
+- Nothing is sent until you click "Send"
+- What is sent: the name (optional), the email address you give so you can get an answer, the topic, your message and, if you leave the box ticked, the Airlock version, the Chrome version and the interface language. Never your focus, queue, history or steps
+- The message goes through **Web3Forms**, a form delivery service that forwards it by email to the developer. Its privacy policy applies to that transfer: <https://web3forms.com/privacy>
+- The developer uses your message and address only to answer you, and deletes them when the exchange is over
+
 ## Data we do NOT collect
 
 - We do not collect personally identifiable information (PII)
 - We do not collect IP addresses
 - We do not use analytics or telemetry
 - We do not use cookies
-- We do not share data with third parties
+- We do not share data with third parties (the support form above, which you use deliberately, goes through its delivery service)
 - We do not sell data (we have no data to sell)
 - We do not use advertising networks
 - We do not access your browsing history
@@ -86,7 +85,7 @@ And these **optional** permissions, which Chrome only asks you for when you use 
 Because your data stays on your device (barring the optional methodology generation described above):
 
 - **Right to access**: All your data is visible in the extension popup and on the options page
-- **Right to erasure**: Click "Reset all" in the popup, or uninstall the extension to delete all data permanently
+- **Right to erasure**: Click "reset" in the popup, or uninstall the extension to delete all data permanently
 - **Right to portability**: The options page lets you export all your data as JSON at any time, and import it back
 - **Right to rectification**: Edit or delete any item directly in the extension
 
@@ -117,4 +116,4 @@ For privacy questions or concerns:
 
 Because the extension collects no personal data and the developer operates no server, GDPR (EU) and CCPA (California) obligations on the developer are minimal. You retain full control of your data at all times. The lawful basis for the local processing performed by the extension on your device is your consent, expressed by installing and using the extension.
 
-Methodology generation is the only transfer of data off your device. It is optional, requires a deliberate installation on your part, and runs under your own Anthropic account: the controller for that processing is Anthropic, not the developer of Airlock. Its lawful basis is your consent, expressed by installing the native host and then by each click on "Generate with Claude".
+Methodology generation is the only transfer of data off your device made by the extension (the support form is a page of the website, used only if you choose to write). It is optional, requires a deliberate installation on your part, and runs under your own Anthropic account: the controller for that processing is Anthropic, not the developer of Airlock. Its lawful basis is your consent, expressed by installing the native host and then by each click on "Generate with Claude".

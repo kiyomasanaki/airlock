@@ -14,6 +14,10 @@ Also builds translate.html, where anyone can correct the interface strings line
 by line: it reads the extension's own string files, copied here (i18n.js,
 locales/<code>.js) plus locales.js for the manifest strings of _locales/.
 
+And support.html, the contact form: it posts to Web3Forms, which forwards the
+message to the author's inbox, so the address is in no file here (docs/support.js).
+It uses the same string files, in the language passed by the extension (?lang=).
+
 Run from anywhere: python3 docs/build.py
 """
 import html
@@ -125,6 +129,37 @@ footer a:hover { color: var(--foreground); }
   border: 1px solid var(--border); border-radius: .5rem; padding: 8px 10px; resize: vertical; }
 .tr-input:focus { outline: 2px solid var(--accent-soft); outline-offset: 0; }
 
+/* support form */
+.sp-form { display: grid; gap: 18px; margin-top: 32px; padding: 24px; background: var(--card);
+  border: 1px solid var(--border); border-radius: .625rem; }
+.sp-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 600px) { .sp-2 { grid-template-columns: 1fr; } .sp-form { padding: 18px; } }
+.sp-fld { display: grid; gap: 6px; min-width: 0; }
+.sp-fld > span { font-size: .75rem; font-weight: 600; color: var(--muted); }
+.sp-fld input, .sp-fld textarea, .sp-fld select { width: 100%; font: inherit; font-size: .9375rem; line-height: 1.5;
+  color: var(--foreground); background: var(--background); border: 1px solid var(--border); border-radius: .5rem;
+  padding: 10px 12px; transition: border-color .15s; }
+.sp-fld select { cursor: pointer; }
+.sp-fld textarea { min-height: 180px; resize: vertical; }
+.sp-fld input:focus, .sp-fld textarea:focus, .sp-fld select:focus { outline: 2px solid var(--accent-soft); outline-offset: 0;
+  border-color: var(--accent); }
+.sp-fld [aria-invalid="true"] { border-color: #c4161c; }
+.sp-check { display: flex; align-items: flex-start; gap: 10px; font-size: .8125rem; color: var(--muted); cursor: pointer; }
+.sp-check input { margin-top: 4px; accent-color: var(--accent); flex-shrink: 0; }
+.sp-note { font-size: .8125rem; color: var(--muted); border-left: 2px solid var(--accent-soft); padding-left: 12px; }
+[dir="rtl"] .sp-note { border-left: none; border-right: 2px solid var(--accent-soft); padding-left: 0; padding-right: 12px; }
+.sp-send { justify-self: start; font: inherit; font-size: .9375rem; font-weight: 600; color: var(--background);
+  background: var(--accent); border: 1px solid var(--accent); border-radius: .625rem; padding: 10px 22px; cursor: pointer; }
+.sp-send:hover:not(:disabled) { filter: brightness(1.08); }
+.sp-send:disabled { opacity: .5; cursor: not-allowed; }
+.sp-trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: -9999px; }
+.status { font-size: .875rem; min-height: 0; }
+.status:empty { display: none; }
+.status.ok { color: #15803d; }
+.status.err { color: #c4161c; }
+@media (prefers-color-scheme: dark) { .status.ok { color: #2ac45c; } .status.err { color: #ff6467; } .sp-fld [aria-invalid="true"] { border-color: #ff6467; } }
+.sp-form, .sp-form input, .sp-form textarea, .sp-form select, h1, .updated { font-family: "JetBrains Mono", var(--script, system-ui), ui-monospace, monospace; }
+
 /* scripts JetBrains Mono does not cover: system fonts, no web font */
 :lang(ja) { --script: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP"; }
 :lang(zh-CN) { --script: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"; }
@@ -213,7 +248,7 @@ def to_html(md):
 
 def page(title, lang, current, body, scripts=()):
     items = ([("index.html", "Home")] + [(dest, label) for dest, _, label in PAGES.values()]
-             + [("translate.html", "Translations")])
+             + [("translate.html", "Translations"), ("support.html", "Support")])
     links = "\n".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a></li>'
         for href, label in items
@@ -253,6 +288,7 @@ shortcut instead of diving into it, then decide: switch, queue or drop.</p>
 <li><a href="privacy-policy.html"><span class="t">Privacy policy</span><span class="d">What Airlock stores, and what never leaves your machine.</span></a></li>
 <li><a href="legal-notice.html"><span class="t">Legal notice</span><span class="d">Publisher, hosting, licence.</span></a></li>
 <li><a href="translate.html"><span class="t">Translations</span><span class="d">Correct the interface in your language, line by line.</span></a></li>
+<li><a href="support.html"><span class="t">Support</span><span class="d">A bug, an idea, a question: write to the author.</span></a></li>
 </ul>
 </main>"""
 
@@ -280,6 +316,40 @@ wherever you like.</p>
 <p class="tr-note" id="tooLong" hidden>Too many lines for a link: use Copy, then paste the text in a
 <a href="{REPO}/issues/new">new issue</a>.</p>
 <ol class="tr-list" id="rows"></ol>
+</main>"""
+
+
+# The English text is there for a first paint; docs/support.js translates it.
+SUPPORT = """<main>
+<h1 data-i18n="supportHeading">Support</h1>
+<p class="updated" data-i18n="supportIntro">A bug, an idea, a question about Airlock? Write it here: the message goes
+straight to the author, who answers at the email address you give.</p>
+<form class="sp-form" id="form" novalidate>
+<div class="sp-2">
+<label class="sp-fld"><span data-i18n="supportName">Name (optional)</span>
+<input type="text" id="fName" maxlength="100" autocomplete="name"></label>
+<label class="sp-fld"><span data-i18n="supportEmail">Your email, for the answer</span>
+<input type="email" id="fEmail" maxlength="200" autocomplete="email" required></label>
+</div>
+<label class="sp-fld"><span data-i18n="supportTopic">Topic</span>
+<select id="fTopic">
+<option value="bug" data-i18n="supportTopicBug">Something does not work</option>
+<option value="idea" data-i18n="supportTopicIdea">An idea or a suggestion</option>
+<option value="question" data-i18n="supportTopicQuestion">A question</option>
+<option value="translation" data-i18n="supportTopicTranslation">A translation to fix</option>
+<option value="other" data-i18n="supportTopicOther">Something else</option>
+</select></label>
+<label class="sp-fld"><span data-i18n="supportMessage">Message</span>
+<textarea id="fMessage" rows="8" maxlength="5000" required data-i18n-placeholder="supportMessagePh"
+placeholder="What happened, what you expected, how to see it again…"></textarea></label>
+<input type="checkbox" id="fBot" class="sp-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="sp-check"><input type="checkbox" id="fDiag" checked>
+<span data-i18n="supportDiag">Add the Airlock version, the Chrome version and the interface language (helps to fix a bug)</span></label>
+<p class="sp-note" data-i18n="supportPrivacy">Only what you write in this form is sent, through the Web3Forms service
+that delivers the email. Your focus, queue and history never leave your browser.</p>
+<button type="submit" class="sp-send" id="btnSend" data-i18n="supportSend">Send</button>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</form>
 </main>"""
 
 
@@ -313,6 +383,9 @@ def main():
     (DOCS / "translate.html").write_text(
         page("Translations - Airlock", "en", "translate.html", TRANSLATE, scripts), encoding="utf-8")
     print("docs/translate.html")
+    (DOCS / "support.html").write_text(
+        page("Support - Airlock", "en", "support.html", SUPPORT, ["i18n.js", "support.js"]), encoding="utf-8")
+    print("docs/support.html")
     # serve the files as they are, without Jekyll processing
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     print("docs/index.html")

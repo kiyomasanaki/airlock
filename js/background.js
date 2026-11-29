@@ -170,6 +170,7 @@ chrome.runtime.onInstalled.addListener(details => {
   refreshFromStorage();
   syncEverywhere();
   flushPending();        // a capture left pending by an older version or a crash
+  chrome.storage.local.remove('airlock_guard');   // settings of the focus guard, removed in 2.2.0
   // Chrome only binds the suggested key at install, and skips it on conflict.
   // Say so once, right away; later, only the badge remains.
   if (details.reason === chrome.runtime.OnInstalledReason.INSTALL) {

@@ -26,10 +26,7 @@ body { overflow: hidden; }
 /* line length capped: past ~80 characters reading drops off */
 .pane-right > #detail { max-width: 760px; }
 
-.pane::-webkit-scrollbar { width: 10px; }
-.pane::-webkit-scrollbar-thumb {
-  background: var(--line-strong); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box;
-}
+/* scrollbars: the thin shared one of css/tokens.css */
 
 /* ─── header ─────────────────────────────────────────────────────────── */
 

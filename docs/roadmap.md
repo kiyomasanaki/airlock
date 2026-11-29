@@ -227,7 +227,7 @@ problem actually experienced during Phase 1.
 - **Tags or categories** to group impulses by project
 - **Light stats**: number of impulses captured, switch/queue/drop ratio, oldest items
   in the queue
-- **Editing an existing item** (currently you must delete and recapture)
+- **Editing an existing item** *(done in 2.2.0)*: pencil on the focus and on every queued idea, Enter saves, Esc cancels; the steps follow the new text
 - **Drag-and-drop reordering** of the queue
 - **Search** across captured items
 - ~~**Themes** (light/dark auto, based on `prefers-color-scheme`)~~: done in the popup
@@ -238,11 +238,17 @@ problem actually experienced during Phase 1.
   answer, or → on a queued idea) first asks whether it is done; "not yet" suggests
   parking the new idea, with a quieter "switch anyway". The question is skipped only
   when the new idea is clearly the same subject, judged on the machine (Chrome's
-  local model when available, else word overlap). Never on capture. Can be turned off
+  local model when available, else word overlap). Never on capture. Can be turned off.
+  **Removed in 2.2.0**: in real use the question got in the way. A finished focus is
+  marked done with ✓ before; switch now makes the new idea the focus at once
 - **Unanswered capture parked** *(done in 2.1.0)*: with a focus running, a capture
   left 10 seconds without any sign from the user (key, pointer, scroll; a thin bar
   fills under "queue") goes to the queue, and so does one left behind when the popup
-  closes (the service worker sees the last popup or wide view go)
+  closes (the service worker sees the last popup or wide view go). 2.2.0: 20 s, and
+  the count no longer restarts on keys, pointer or scroll: only an answer stops it
+- **Support page** *(done in 2.2.0)*: a contact form on the website
+  (`docs/support.html`), sent through Web3Forms so the author's address appears
+  nowhere; linked from the popup menu and the Options page
 
 **Exit condition:** one or two features added, validated by usage, without inflating
 the UI to the point of losing the simplicity of the airlock.

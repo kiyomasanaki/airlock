@@ -17,7 +17,8 @@
 
 <div class="wide">
   <div class="topbar">
-    <div class="brand"><img src="../icons/icon32.png" alt="">Airlock</div>
+    <span class="topbar-side" aria-hidden="true"></span>
+    <div class="brand"><img src="../icons/icon48.png" alt="">Airlock</div>
     <div class="topbar-btns">
     <button class="theme-toggle lang-toggle" id="btnLang" aria-expanded="false" aria-controls="langPanel">
       <img class="flag" id="langFlag" src="../icons/flags/gb.svg" alt="">
@@ -43,7 +44,10 @@
           <div class="focus-text empty" id="focusText"></div>
           <div class="next-step" id="nextStep" hidden></div>
         </div>
-        <button class="btn-x" id="btnDone" title="done" aria-label="mark the focus as done" data-i18n-title="doneTitle" data-i18n-aria-label="doneAria">✓</button>
+        <div class="focus-btns">
+          <button class="btn-x" id="btnDone" title="done" aria-label="mark the focus as done" data-i18n-title="doneTitle" data-i18n-aria-label="doneAria">✓</button>
+          <button class="btn-x" id="btnEditFocus" title="edit" aria-label="edit" data-i18n-title="edit" data-i18n-aria-label="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg></button>
+        </div>
       </div>
 
       <div class="capture-row">
@@ -73,20 +77,6 @@
         </div>
       </div>
 
-      <!-- focus guard: replaces the decision while it asks (js/guard.js) -->
-      <div class="guard card" id="guard" hidden role="group" aria-labelledby="guardQ" aria-live="polite">
-        <div class="decision-q" id="guardQ"></div>
-        <div class="decision-btns" id="guardAsk">
-          <button class="btn-d yes" id="guardYes"><span data-i18n="guardYes">yes, done</span><span class="key" aria-hidden="true">1</span></button>
-          <button class="btn-d drop" id="guardNo"><span data-i18n="guardNo">not yet</span><span class="key" aria-hidden="true">2</span></button>
-        </div>
-        <div class="decision-btns" id="guardInsist" hidden>
-          <button class="btn-d queue" id="guardQueue"><span id="guardQueueLabel"></span><span class="key" aria-hidden="true">2</span></button>
-          <button class="btn-d drop" id="guardDrop"><span data-i18n="btnDrop">drop</span><span class="key" aria-hidden="true">3</span></button>
-          <button class="guard-anyway" id="guardAnyway" data-i18n="guardAnyway">switch anyway</button>
-        </div>
-        <div class="hint" id="guardHint"></div>
-      </div>
 
       <div id="doneSection" style="display:none">
         <div class="section-title" data-i18n="doneToday">done today</div>
@@ -94,16 +84,11 @@
       </div>
 
       <div class="footer">
-        <span id="count"></span>
-        <span>
-          <button id="btnMethod" title="break the focus into small concrete steps" data-i18n="methodBtn" data-i18n-title="methodTitle">steps</button>
-          <span class="sep wide-only-hide"> · </span>
-          <button id="btnWide" class="wide-only-hide" data-i18n="wideBtn" data-i18n-title="wideBtnTitle">wide view</button>
-          <span class="sep"> · </span>
-          <button id="btnAbout" data-i18n="aboutBtn">credits</button>
-          <span class="sep"> · </span>
-          <button id="btnReset" data-i18n="resetBtn">clear all</button>
-        </span>
+        <button id="btnMethod" title="break the focus into small concrete steps" data-i18n-title="methodTitle"><span class="emo" aria-hidden="true">🪜</span><span data-i18n="methodBtn">action plan</span></button>
+        <button id="btnWide" class="wide-only-hide" data-i18n-title="wideBtnTitle"><span class="emo" aria-hidden="true">🖥️</span><span data-i18n="wideBtn">wide view</span></button>
+        <button id="btnSupport"><span class="emo" aria-hidden="true">💬</span><span data-i18n="supportBtn">support</span></button>
+        <button id="btnAbout"><span class="emo" aria-hidden="true">✨</span><span data-i18n="aboutBtn">credits</span></button>
+        <button id="btnReset"><span class="emo" aria-hidden="true">🔄</span><span data-i18n="resetBtn">reset</span></button>
       </div>
     </div>
 
@@ -120,7 +105,6 @@
   </div>
 </div>
 
-<script src="../js/guard.js"></script>
 <script src="../js/popup.js"></script>
 </body>
 </html>

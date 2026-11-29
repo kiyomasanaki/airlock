@@ -169,6 +169,18 @@ button:disabled { cursor: not-allowed; }
 
 ::selection { background: var(--brand); color: var(--brand-ink); }
 
+/* one very thin scrollbar on every page, a quarter of the text colour. Only
+   ::-webkit-scrollbar: setting scrollbar-width / scrollbar-color would make
+   Chrome ignore these rules and draw its wider native one. */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: color-mix(in srgb, var(--text) 25%, transparent); }
+::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+
+/* theme switch (js/popup.js): the new theme is revealed by a growing circle,
+   so the default cross-fade of the view transition is turned off */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 /* ─── typography ─────────────────────────────────────────────────────── */
 
 .eyebrow {
