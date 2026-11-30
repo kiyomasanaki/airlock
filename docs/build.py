@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Build the GitHub Pages site in docs/ from the legal Markdown next to it.
+"""Build the GitHub Pages site in docs/ from the Markdown next to it (legal
+pages and roadmap).
 
 Standard library only, like the rest of the project. Handles the subset of
-Markdown the legal documents use: headings, paragraphs, "-" lists, bold,
-italics, inline code, [links](url), <autolinks> and bare URLs.
+Markdown these documents use: headings, paragraphs, "-" lists (one nested
+level, "[x]" / "[ ]" task boxes), tables, "---" rules, bold, italics,
+~~strikethrough~~, inline code, [links](url), <autolinks> and bare URLs.
+
+Everything in docs/ is served as is: working files that are not for visitors
+(Store copy, publishing guide, screenshots) live in notes/ instead.
 
 Look: the wqqz.dev Astro theme (MIT, github.com/imwqqz/wqqz.dev), the same one
 the extension uses: zinc greys, JetBrains Mono for all text, one blue accent,
@@ -34,6 +39,7 @@ REPO = "https://github.com/kiyomasanaki/airlock"
 PAGES = {
     "privacy-policy.md": ("privacy-policy.html", "en", "Privacy"),
     "legal-notice.md": ("legal-notice.html", "en", "Legal notice"),
+    "roadmap.md": ("roadmap.html", "en", "Roadmap"),
 }
 
 CSS = """
@@ -110,6 +116,21 @@ footer a:hover { color: var(--foreground); }
   main { padding-top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* roadmap: tables, task boxes, rules */
+.prose hr { border: none; border-top: 1px solid var(--border); margin: 40px 0 0; }
+.prose del { color: var(--muted); }
+.prose .table { overflow-x: auto; margin-bottom: 16px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.prose th, .prose td { text-align: start; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose th { color: var(--foreground); font-weight: 600; }
+.prose ul ul { margin: 6px 0 0; }
+.prose ul.tasks > li { padding-left: 28px; }
+.prose ul.tasks > li::before { content: none; }
+.prose .box { position: absolute; left: 0; top: .3em; width: 16px; height: 16px; display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: 4px; font-size: 11px; line-height: 1; color: var(--background); }
+.prose .task.done .box { background: var(--accent); border-color: var(--accent); }
+.prose .task:not(.done) { color: var(--foreground); }
 
 /* translation fixes page */
 .tr-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0 8px; }
@@ -191,6 +212,7 @@ def inline(text):
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
     # bare URLs, skipping those already inside a link
     text = re.sub(r'(?<!["=>])(https?://[^\s<]*[^\s<.,;:)])', r'<a href="\1">\1</a>', text)
+    text = re.sub(r"~~(.+?)~~", r"<del>\1</del>", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
     return re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{codes[int(m.group(1))]}</code>", text)
@@ -198,9 +220,30 @@ def inline(text):
 
 def to_html(md):
     """Hero from the title and lead lines, then one template section per "##"."""
-    out, para, items = [], [], []
+    out, para, items, rows = [], [], [], []
     lead, title = [], ""
     count = 0
+
+    def item(text):
+        """One <li>; "[x] " / "[ ] " at the start becomes a read-only task box."""
+        box = re.match(r"\[([ xX])\]\s+(.*)", text)
+        if not box:
+            return f"<li>{inline(text)}</li>"
+        done = box.group(1) != " "
+        mark = "&#x2713;" if done else ""
+        label = "done" if done else "not done"
+        return (f'<li class="task{" done" if done else ""}"><span class="box" role="img" '
+                f'aria-label="{label}">{mark}</span>{inline(box.group(2))}</li>')
+
+    def ul(entries):
+        html_items = []
+        for text, sub in entries:
+            li = item(text)
+            if sub:
+                li = li[:-5] + "\n<ul>\n" + "\n".join(item(s) for s in sub) + "\n</ul></li>"
+            html_items.append(li)
+        tasks = " class=\"tasks\"" if any(re.match(r"\[[ xX]\]\s", e[0]) for e in entries) else ""
+        return f"<ul{tasks}>\n" + "\n".join(html_items) + "\n</ul>"
 
     def flush():
         if para:
@@ -208,14 +251,31 @@ def to_html(md):
             (lead if not count else out).append(text if not count else f"<p>{text}</p>")
             para.clear()
         if items:
-            out.append("<ul>\n" + "\n".join(f"<li>{inline(i)}</li>" for i in items) + "\n</ul>")
+            out.append(ul(items))
             items.clear()
+        if rows:
+            cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows
+                     if not re.fullmatch(r"\|?[\s:|-]+\|?", r.strip())]
+            head, body = cells[0], cells[1:]
+            out.append('<div class="table"><table>\n<thead><tr>'
+                       + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead>\n<tbody>\n"
+                       + "\n".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
+                       + "\n</tbody></table></div>")
+            rows.clear()
 
     for line in md.splitlines():
         stripped = line.strip()
         heading = re.match(r"(#{1,3})\s+(.*)", stripped)
         if not stripped:
             flush()
+        elif stripped.startswith("|"):
+            if para or items:
+                flush()
+            rows.append(stripped)
+        elif re.fullmatch(r"-{3,}", stripped):
+            flush()
+            if count:
+                out.append("<hr>")
         elif heading:
             flush()
             level = len(heading.group(1))
@@ -227,12 +287,17 @@ def to_html(md):
                 out.append(f"<h2>{inline(heading.group(2))}</h2>")
             else:
                 out.append(f"<h4>{inline(heading.group(2))}</h4>")
+        elif items and line.startswith((" ", "\t")) and re.match(r"[-*]\s+", stripped):
+            items[-1][1].append(re.sub(r"^[-*]\s+", "", stripped))   # nested item
         elif re.match(r"[-*]\s+", stripped):
-            if para:
+            if para or rows:
                 flush()
-            items.append(re.sub(r"^[-*]\s+", "", stripped))
+            items.append([re.sub(r"^[-*]\s+", "", stripped), []])
         elif items and line.startswith((" ", "\t")):
-            items[-1] += " " + stripped     # wrapped list item
+            if items[-1][1]:
+                items[-1][1][-1] += " " + stripped     # wrapped nested item
+            else:
+                items[-1][0] += " " + stripped         # wrapped list item
         else:
             if items:
                 flush()
@@ -287,6 +352,7 @@ shortcut instead of diving into it, then decide: switch, queue or drop.</p>
 <ul class="list">
 <li><a href="privacy-policy.html"><span class="t">Privacy policy</span><span class="d">What Airlock stores, and what never leaves your machine.</span></a></li>
 <li><a href="legal-notice.html"><span class="t">Legal notice</span><span class="d">Publisher, hosting, licence.</span></a></li>
+<li><a href="roadmap.html"><span class="t">Roadmap</span><span class="d">What is done, what comes next, and the rules that keep Airlock small.</span></a></li>
 <li><a href="translate.html"><span class="t">Translations</span><span class="d">Correct the interface in your language, line by line.</span></a></li>
 <li><a href="support.html"><span class="t">Support</span><span class="d">A bug, an idea, a question: write to the author.</span></a></li>
 </ul>

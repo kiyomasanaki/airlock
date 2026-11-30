@@ -146,7 +146,7 @@ If Chrome's Enhanced Safe Browsing is turned on, you may see "This extension is 
 | **Optional host access (`https://*/*`, `http://*/*`) justification** | Requested at runtime only when the user turns on "reminder on every site"; used solely to display the focus reminder card. Removed when the option is turned off. |
 | **Optional `nativeMessaging` justification** | Requested at runtime only when the user clicks "Generate with Claude", to reach a local host the user installed themselves. Inert otherwise. |
 | **Data usage** | Tick "This extension does not collect or use user data". |
-| **Privacy policy URL** | `https://kiyomasanaki.github.io/airlock/privacy-policy.html` (once GitHub Pages is on, see `publishing.md`) |
+| **Privacy policy URL** | `https://kiyomasanaki.github.io/airlock/privacy-policy.html` (once GitHub Pages is on, see `notes/publishing.md`) |
 
 ---
 

@@ -1,6 +1,6 @@
 # Privacy Policy - Airlock Extension
 
-**Last updated: November 28, 2026**
+**Last updated: November 30, 2026**
 
 ## Summary
 
@@ -53,7 +53,7 @@ The project website has a contact form: <https://kiyomasanaki.github.io/airlock/
 - Nothing is sent until you click "Send"
 - What is sent: the name (optional), the email address you give so you can get an answer, the topic, your message and, if you leave the box ticked, the Airlock version, the Chrome version and the interface language. Never your focus, queue, history or steps
 - The message goes through **Web3Forms**, a form delivery service that forwards it by email to the developer. Its privacy policy applies to that transfer: <https://web3forms.com/privacy>
-- The developer uses your message and address only to answer you, and deletes them when the exchange is over
+- The developer uses your message and address only to answer you, never for anything else, and never shares them. The message stays in the developer's mailbox; you can ask for it to be deleted at any time, through the same form
 
 ## Data we do NOT collect
 
