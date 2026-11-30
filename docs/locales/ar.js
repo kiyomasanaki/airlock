@@ -18,7 +18,7 @@ airlockAddStrings('ar', {
   "focusEmpty": "لا يوجد، اكتب أدناه",
   "doneTitle": "منتهٍ: التالي في الطابور يأخذ مكانه",
   "doneAria": "وضع علامة على التركيز كمنتهٍ",
-  "capturePlaceholder": "سجّل الفكرة...",
+  "capturePlaceholder": "سجّل الفكرة... #tag",
   "captureAria": "تسجيل فكرة",
   "captureBtn": "تسجيل",
   "hintEnter": "Enter للتأكيد",
@@ -40,6 +40,16 @@ airlockAddStrings('ar', {
     "many": "شاهد {n} عنصرًا إضافيًا في العرض الواسع",
     "other": "شاهد {n} عنصرًا إضافيًا في العرض الواسع"
   },
+  "tagFilter": {
+    "zero": "{tag}: لا أفكار",
+    "one": "{tag}: فكرة واحدة",
+    "two": "{tag}: فكرتان",
+    "few": "{tag}: {n} أفكار",
+    "many": "{tag}: {n} فكرةً",
+    "other": "{tag}: {n} فكرة"
+  },
+  "tagFilterClear": "شاهد الكل",
+  "tagFilterAria": "عرض الأفكار الموسومة بـ {tag} فقط",
   "toFocus": "اجعلها التركيز",
   "moveUp": "تحريك للأعلى",
   "remove": "حذف",

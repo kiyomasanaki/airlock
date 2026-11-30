@@ -14,7 +14,7 @@ airlockAddStrings('hi', {
   "focusEmpty": "कोई नहीं, नीचे टाइप करें",
   "doneTitle": "पूरा: कतार में अगला इसकी जगह लेगा",
   "doneAria": "फोकस को पूरा के रूप में चिह्नित करें",
-  "capturePlaceholder": "विचार को कैद करें...",
+  "capturePlaceholder": "विचार को कैद करें... #tag",
   "captureAria": "एक विचार कैद करें",
   "captureBtn": "कैद करें",
   "hintEnter": "पुष्टि के लिए Enter",
@@ -32,6 +32,12 @@ airlockAddStrings('hi', {
     "one": "वाइड व्यू में 1 और देखें",
     "other": "वाइड व्यू में {n} और देखें"
   },
+  "tagFilter": {
+    "one": "{tag}: 1 आइडिया",
+    "other": "{tag}: {n} आइडिया"
+  },
+  "tagFilterClear": "सभी देखें",
+  "tagFilterAria": "सिर्फ {tag} टैग वाले आइडिया दिखाएं",
   "toFocus": "इसे फोकस बनाएं",
   "moveUp": "ऊपर ले जाएं",
   "remove": "हटाएं",

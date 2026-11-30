@@ -31,6 +31,34 @@ function airlockOpenSupport() {
   chrome.tabs.create({ url: `${AIRLOCK_SUPPORT_URL}?${q}` });
 }
 
+// Tags are plain #words in the text: no extra field, nothing new in storage,
+// export and import unchanged. A tag needs at least one letter ("#1" is not
+// one); letters, digits, combining marks, "_" and "-" from any script.
+const AIRLOCK_TAG_RE = /(^|\s)#([\p{L}\p{N}\p{M}_-]+)/gu;
+
+function airlockTagKey(tag) {
+  return tag.toLocaleLowerCase();
+}
+
+// [{ text } | { tag }] pieces, in order, to render a text with its tags.
+function airlockTagParts(text) {
+  const parts = [];
+  let last = 0;
+  for (const m of text.matchAll(AIRLOCK_TAG_RE)) {
+    if (!/\p{L}/u.test(m[2])) continue;
+    const start = m.index + m[1].length;
+    if (start > last) parts.push({ text: text.slice(last, start) });
+    parts.push({ tag: m[2] });
+    last = start + 1 + m[2].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) });
+  return parts;
+}
+
+function airlockHasTag(text, key) {
+  return airlockTagParts(text).some(p => p.tag && airlockTagKey(p.tag) === key);
+}
+
 function airlockBlank() {
   return { focus: null, queue: [], done: [], pending: null, methodologies: {} };
 }

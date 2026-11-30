@@ -13,7 +13,7 @@ airlockAddStrings('id', {
   "focusEmpty": "belum ada, ketik di bawah",
   "doneTitle": "selesai: yang berikutnya di antrean mengambil alih",
   "doneAria": "tandai fokus sebagai selesai",
-  "capturePlaceholder": "catat idenya...",
+  "capturePlaceholder": "catat idenya... #tag",
   "captureAria": "catat sebuah ide",
   "captureBtn": "catat",
   "hintEnter": "Enter untuk konfirmasi",
@@ -30,6 +30,11 @@ airlockAddStrings('id', {
   "queueMore": {
     "other": "Lihat {n} lagi di tampilan luas"
   },
+  "tagFilter": {
+    "other": "{tag}: {n} ide"
+  },
+  "tagFilterClear": "lihat semua",
+  "tagFilterAria": "tampilkan hanya ide dengan tag {tag}",
   "toFocus": "jadikan fokus",
   "moveUp": "naikkan",
   "remove": "hapus",

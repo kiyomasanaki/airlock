@@ -14,7 +14,7 @@ airlockAddStrings('es', {
   "focusEmpty": "ninguno, escribe abajo",
   "doneTitle": "hecho: el siguiente de la cola ocupa su lugar",
   "doneAria": "marcar el foco como hecho",
-  "capturePlaceholder": "captura la idea...",
+  "capturePlaceholder": "captura la idea... #tag",
   "captureAria": "capturar una idea",
   "captureBtn": "capturar",
   "hintEnter": "Intro para confirmar",
@@ -32,6 +32,12 @@ airlockAddStrings('es', {
     "one": "Ver 1 más en la vista amplia",
     "other": "Ver {n} más en la vista amplia"
   },
+  "tagFilter": {
+    "one": "{tag}: 1 idea",
+    "other": "{tag}: {n} ideas"
+  },
+  "tagFilterClear": "ver todas",
+  "tagFilterAria": "mostrar solo las ideas etiquetadas {tag}",
   "toFocus": "convertir en el foco",
   "moveUp": "subir",
   "remove": "eliminar",

@@ -14,7 +14,7 @@ airlockAddStrings('ur', {
   "focusEmpty": "کوئی نہیں، نیچے لکھیں",
   "doneTitle": "مکمل: قطار میں موجود اگلی چیز اس کی جگہ لے لے گی",
   "doneAria": "توجہ کو مکمل نشان زد کریں",
-  "capturePlaceholder": "خیال کو پکڑیں...",
+  "capturePlaceholder": "خیال کو پکڑیں... #tag",
   "captureAria": "ایک خیال پکڑیں",
   "captureBtn": "پکڑیں",
   "hintEnter": "تصدیق کے لیے Enter",
@@ -32,6 +32,12 @@ airlockAddStrings('ur', {
     "one": "وائیڈ ویو میں 1 مزید دیکھیں",
     "other": "وائیڈ ویو میں {n} مزید دیکھیں"
   },
+  "tagFilter": {
+    "one": "{tag}: 1 خیال",
+    "other": "{tag}: {n} خیالات"
+  },
+  "tagFilterClear": "سب دیکھیں",
+  "tagFilterAria": "صرف {tag} ٹیگ والے خیالات دکھائیں",
   "toFocus": "اسے توجہ بنائیں",
   "moveUp": "اوپر لے جائیں",
   "remove": "حذف کریں",

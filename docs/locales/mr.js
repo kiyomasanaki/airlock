@@ -14,7 +14,7 @@ airlockAddStrings('mr', {
   "focusEmpty": "काहीच नाही, खाली टाइप करा",
   "doneTitle": "पूर्ण: रांगेतील पुढचा त्याची जागा घेईल",
   "doneAria": "फोकस पूर्ण झाला असे चिन्हांकित करा",
-  "capturePlaceholder": "कल्पना टिपा...",
+  "capturePlaceholder": "कल्पना टिपा... #tag",
   "captureAria": "एक कल्पना टिपा",
   "captureBtn": "टिपा",
   "hintEnter": "पुष्टीसाठी Enter",
@@ -32,6 +32,12 @@ airlockAddStrings('mr', {
     "one": "वाइड व्ह्यूमध्ये 1 आणखी पहा",
     "other": "वाइड व्ह्यूमध्ये {n} आणखी पहा"
   },
+  "tagFilter": {
+    "one": "{tag}: 1 कल्पना",
+    "other": "{tag}: {n} कल्पना"
+  },
+  "tagFilterClear": "सर्व पहा",
+  "tagFilterAria": "फक्त {tag} टॅग केलेल्या कल्पना दाखवा",
   "toFocus": "फोकस बनवा",
   "moveUp": "वर हलवा",
   "remove": "काढा",

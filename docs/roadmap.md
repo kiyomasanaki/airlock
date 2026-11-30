@@ -245,7 +245,9 @@ problem actually experienced during Phase 1.
 - [ ] **Archive view**: items in a list or masonry layout with a toggle, distinct creation
   and completion dates, success emoji on completed items, reduced opacity and
   strikethrough. Belongs on the Options page, not in the popup.
-- [ ] **Tags or categories** to group impulses by project
+- [x] **Tags or categories** `2.3.0` to group impulses by project: a tag is a `#word`
+  typed in the text (no extra field, nothing new in storage); clicking it filters the
+  queue, numbers and actions stay the real ones
 - [ ] **Light stats**: number of impulses captured, switch/queue/drop ratio, oldest items
   in the queue
 - [x] **Editing an existing item** `2.2.0`: pencil on the focus and on every queued idea, Enter saves, Esc cancels; the steps follow the new text

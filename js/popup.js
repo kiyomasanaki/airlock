@@ -30,6 +30,7 @@ let undoTimer = null;
 let shortcut = '';            // the one Chrome really bound, read at startup
 let autoQueueTimer = null;
 let autoQueueFor = null;      // the pending capture the timer runs for
+let tagFilter = null;          // tag key the queue is filtered on (this page only)
 let editing = null;           // { kind: 'focus'|'queue', i, text, input } while a text is edited
 
 const $ = id => document.getElementById(id);
@@ -186,7 +187,7 @@ function render() {
   if (state.focus) {
     dot.className = 'dot';
     ft.className = 'focus-text';
-    ft.textContent = state.focus;
+    renderTagged(ft, state.focus);
   } else {
     dot.className = 'dot idle';
     ft.className = 'focus-text empty';
@@ -224,30 +225,35 @@ function render() {
 
   // Queue
   const q = $('queue');
+  // a filter on a tag no queued idea carries any more is dropped
+  if (tagFilter && !state.queue.some(t => airlockHasTag(t, tagFilter))) tagFilter = null;
+  const entries = visibleQueue();
+  renderTagFilter(entries.length);
   if (state.queue.length === 0) {
     q.innerHTML = '<div class="empty"></div>';
     q.firstChild.textContent = airlockT('queueEmptyPopup');
   } else {
     q.innerHTML = '';
-    const shown = WIDE ? state.queue : state.queue.slice(0, POPUP_QUEUE_MAX);
-    shown.forEach((item, i) => {
+    const shown = WIDE ? entries : entries.slice(0, POPUP_QUEUE_MAX);
+    shown.forEach(({ text: item, i }, pos) => {
       const div = document.createElement('div');
       div.className = 'queue-item' + (i === 0 ? ' top' : '');
+      div.dataset.i = i;
       div.innerHTML = `
         <span class="qnum">${i+1}</span>
         <span class="qtext"></span>
         <div class="qbtns">
           <button class="btn-x go" data-act="focus" data-i="${i}" title="${airlockT('toFocus')}" aria-label="${airlockT('toFocus')}">→</button>
-          <button class="btn-x" data-act="up" data-i="${i}" title="${airlockT('moveUp')}" aria-label="${airlockT('moveUp')}"${i === 0 ? ' disabled' : ''}>↑</button>
+          <button class="btn-x" data-act="up" data-i="${i}" title="${airlockT('moveUp')}" aria-label="${airlockT('moveUp')}"${pos === 0 ? ' disabled' : ''}>↑</button>
           <button class="btn-x" data-act="edit" data-i="${i}" title="${airlockT('edit')}" aria-label="${airlockT('edit')}">${PEN_SVG}</button>
           <button class="btn-x danger" data-act="del" data-i="${i}" title="${airlockT('remove')}" aria-label="${airlockT('remove')}">×</button>
         </div>`;
-      div.querySelector('.qtext').textContent = item;
+      renderTagged(div.querySelector('.qtext'), item);
       q.appendChild(div);
     });
   }
 
-  const hiddenCount = state.queue.length - POPUP_QUEUE_MAX;
+  const hiddenCount = entries.length - POPUP_QUEUE_MAX;
   $('queueMore').hidden = WIDE || hiddenCount <= 0;
   if (hiddenCount > 0) $('queueMore').textContent = airlockT('queueMore', hiddenCount);
 
@@ -410,6 +416,49 @@ function connectDecider() {
 }
 connectDecider();
 
+// ─── tags ───────────────────────────────────────────────────────────────
+
+// The queue as shown: every idea, or only those carrying the filtered tag.
+// `i` stays the index in state.queue, so the numbers and actions are the real ones.
+function visibleQueue() {
+  const all = state.queue.map((text, i) => ({ text, i }));
+  return tagFilter ? all.filter(e => airlockHasTag(e.text, tagFilter)) : all;
+}
+
+// Text with each #tag as a small button that filters the queue on it.
+function renderTagged(el, text) {
+  el.replaceChildren();
+  for (const part of airlockTagParts(text)) {
+    if (part.text) { el.append(part.text); continue; }
+    const b = document.createElement('button');
+    const key = airlockTagKey(part.tag);
+    b.className = 'tag' + (key === tagFilter ? ' on' : '');
+    b.dataset.tag = key;
+    b.textContent = '#' + part.tag;
+    b.title = airlockT('tagFilterAria', { tag: '#' + part.tag });
+    b.setAttribute('aria-pressed', String(key === tagFilter));
+    el.append(b);
+  }
+}
+
+function renderTagFilter(count) {
+  $('tagFilter').hidden = !tagFilter;
+  if (tagFilter) $('tagFilterText').textContent = airlockT('tagFilter', { tag: '#' + tagFilter, n: count });
+}
+
+function setTagFilter(key) {
+  tagFilter = key === tagFilter ? null : key;
+  render();
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.tag');
+  if (!b || editing) return;
+  e.preventDefault();
+  setTagFilter(b.dataset.tag);
+});
+$('tagFilterClear').onclick = () => setTagFilter(null);
+
 // ─── edit ───────────────────────────────────────────────────────────────
 
 const PEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>';
@@ -419,7 +468,7 @@ const PEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function startEdit(kind, i) {
   flushEdit();
   const text = kind === 'focus' ? state.focus : state.queue[i];
-  const host = kind === 'focus' ? $('focusText') : $('queue').children[i]?.querySelector('.qtext');
+  const host = kind === 'focus' ? $('focusText') : $('queue').querySelector(`.queue-item[data-i="${i}"] .qtext`);
   if (text == null || !host) return;
   const input = document.createElement('input');
   input.className = 'edit-input';
@@ -514,8 +563,13 @@ $('queue').addEventListener('click', e => {
     withUndo(airlockT('toastRemoved', { text: item }), () => { state.queue.splice(i, 1); });
     return;
   }
-  if (act === 'up' && i > 0) {
-    [state.queue[i-1], state.queue[i]] = [state.queue[i], state.queue[i-1]];
+  if (act === 'up') {
+    // above the previous idea on screen (the previous one with the tag when filtered)
+    const shown = visibleQueue().map(e => e.i);
+    const j = shown[shown.indexOf(i) - 1];
+    if (j === undefined) return;
+    const [moved] = state.queue.splice(i, 1);
+    state.queue.splice(j, 0, moved);
   } else if (act === 'focus') {
     promote(state.queue[i]);
     return;

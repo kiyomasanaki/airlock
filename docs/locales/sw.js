@@ -14,7 +14,7 @@ airlockAddStrings('sw', {
   "focusEmpty": "hamna, andika chini",
   "doneTitle": "imekamilika: inayofuata kwenye foleni inachukua nafasi yake",
   "doneAria": "weka alama lengo kama limekamilika",
-  "capturePlaceholder": "nasa wazo...",
+  "capturePlaceholder": "nasa wazo... #tag",
   "captureAria": "nasa wazo",
   "captureBtn": "nasa",
   "hintEnter": "Enter kuthibitisha",
@@ -32,6 +32,12 @@ airlockAddStrings('sw', {
     "one": "Tazama 1 zaidi kwenye mwonekano mpana",
     "other": "Tazama {n} zaidi kwenye mwonekano mpana"
   },
+  "tagFilter": {
+    "one": "{tag}: 1 wazo",
+    "other": "{tag}: {n} mawazo"
+  },
+  "tagFilterClear": "tazama yote",
+  "tagFilterAria": "onyesha tu mawazo yenye tagi {tag}",
   "toFocus": "fanya iwe lengo",
   "moveUp": "panda juu",
   "remove": "futa",
