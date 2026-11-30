@@ -13,7 +13,7 @@ airlockAddStrings('ja', {
   "focusEmpty": "なし。下に入力してください",
   "doneTitle": "完了：キューの次の項目がその場所を引き継ぎます",
   "doneAria": "フォーカスを完了としてマーク",
-  "capturePlaceholder": "思いつきを記録…",
+  "capturePlaceholder": "思いつきを記録… #tag",
   "captureAria": "思いつきを記録する",
   "captureBtn": "記録",
   "hintEnter": "Enter で確定",
@@ -30,6 +30,11 @@ airlockAddStrings('ja', {
   "queueMore": {
     "other": "ワイドビューで他 {n} 件を見る"
   },
+  "tagFilter": {
+    "other": "{tag}：アイデア {n} 件"
+  },
+  "tagFilterClear": "すべて表示",
+  "tagFilterAria": "{tag} のタグがついたアイデアだけを表示",
   "toFocus": "これをフォーカスにする",
   "moveUp": "上へ移動",
   "remove": "削除",

@@ -14,7 +14,7 @@ airlockAddStrings('tr', {
   "focusEmpty": "yok, aşağıya yaz",
   "doneTitle": "tamamlandı: sıradaki bir sonraki onun yerini alır",
   "doneAria": "odağı tamamlandı olarak işaretle",
-  "capturePlaceholder": "dürtüyü yakala...",
+  "capturePlaceholder": "dürtüyü yakala... #tag",
   "captureAria": "bir dürtüyü yakala",
   "captureBtn": "yakala",
   "hintEnter": "Onaylamak için Enter",
@@ -32,6 +32,12 @@ airlockAddStrings('tr', {
     "one": "Geniş görünümde 1 tane daha gör",
     "other": "Geniş görünümde {n} tane daha gör"
   },
+  "tagFilter": {
+    "one": "{tag}: {n} fikir",
+    "other": "{tag}: {n} fikir"
+  },
+  "tagFilterClear": "tümünü gör",
+  "tagFilterAria": "yalnızca {tag} etiketli fikirleri göster",
   "toFocus": "odağa al",
   "moveUp": "yukarı taşı",
   "remove": "sil",

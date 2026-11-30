@@ -13,7 +13,7 @@ airlockAddStrings('zh-CN', {
   "focusEmpty": "无，在下方输入",
   "doneTitle": "完成：队列中的下一项会接替它",
   "doneAria": "将焦点标记为完成",
-  "capturePlaceholder": "捕捉这个念头…",
+  "capturePlaceholder": "捕捉这个念头… #tag",
   "captureAria": "捕捉一个念头",
   "captureBtn": "捕捉",
   "hintEnter": "按 Enter 确认",
@@ -30,6 +30,11 @@ airlockAddStrings('zh-CN', {
   "queueMore": {
     "other": "在宽屏视图中查看另外 {n} 项"
   },
+  "tagFilter": {
+    "other": "{tag}：{n} 个想法"
+  },
+  "tagFilterClear": "查看全部",
+  "tagFilterAria": "只显示带有标签 {tag} 的想法",
   "toFocus": "设为焦点",
   "moveUp": "上移",
   "remove": "删除",

@@ -14,7 +14,7 @@ airlockAddStrings('bn', {
   "focusEmpty": "কিছু নেই, নিচে টাইপ করো",
   "doneTitle": "শেষ: সারির পরেরটা এর জায়গা নিবে",
   "doneAria": "ফোকাসটা শেষ হয়েছে বলে চিহ্নিত করো",
-  "capturePlaceholder": "ভাবনাটা ধরে রাখো...",
+  "capturePlaceholder": "ভাবনাটা ধরে রাখো... #tag",
   "captureAria": "একটা ভাবনা ধরে রাখো",
   "captureBtn": "ধরে রাখো",
   "hintEnter": "নিশ্চিত করতে Enter",
@@ -32,6 +32,12 @@ airlockAddStrings('bn', {
     "one": "ওয়াইড ভিউতে আরও 1টা দেখো",
     "other": "ওয়াইড ভিউতে আরও {n}টা দেখো"
   },
+  "tagFilter": {
+    "one": "{tag}: 1টা আইডিয়া",
+    "other": "{tag}: {n}টা আইডিয়া"
+  },
+  "tagFilterClear": "সবগুলো দেখো",
+  "tagFilterAria": "শুধু {tag} ট্যাগ করা আইডিয়াগুলো দেখাও",
   "toFocus": "এটাকে ফোকাস বানাও",
   "moveUp": "উপরে তোলো",
   "remove": "মুছে ফেলো",

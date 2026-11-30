@@ -392,3 +392,33 @@ body[data-view="wide"] .wide-only-hide { display: none; }
 
 /* right-to-left languages: arrows point the other way */
 [dir="rtl"] .btn-x.go { transform: scaleX(-1); }
+
+/* ─── tags ───────────────────────────────────────────────────────────── */
+
+/* a #word in an idea: neutral (colours keep their one meaning), a button that
+   filters the queue on it */
+.tag {
+  display: inline; padding: 0 4px; margin: 0 1px;
+  border: 1px solid var(--line-strong); border-radius: 4px;
+  background: var(--sunk); color: var(--text-2);
+  font: inherit; font-size: .88em; font-weight: 600; line-height: 1.35;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: color .16s, border-color .16s;
+}
+.tag:hover { color: var(--text); border-color: var(--text-3); }
+.tag.on { color: var(--text); border-color: var(--text-2); }
+.focus-text .tag { font-size: .7em; vertical-align: .12em; }
+
+.tag-filter {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: -2px 2px 8px;
+  font-size: 11.5px; color: var(--text-2);
+}
+.tag-filter[hidden] { display: none; }
+.tag-filter button {
+  border: none; background: none; padding: 0;
+  font-family: var(--ff-body); font-size: 11.5px; font-weight: 600; color: var(--text-2);
+  text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
+}
+.tag-filter button:hover { color: var(--text); }

@@ -13,7 +13,7 @@ airlockAddStrings('vi', {
   "focusEmpty": "chưa có, nhập bên dưới",
   "doneTitle": "xong: mục tiếp theo trong hàng đợi sẽ thay vào",
   "doneAria": "đánh dấu tiêu điểm là đã xong",
-  "capturePlaceholder": "ghi lại ý tưởng...",
+  "capturePlaceholder": "ghi lại ý tưởng... #tag",
   "captureAria": "ghi lại một ý tưởng",
   "captureBtn": "ghi lại",
   "hintEnter": "Enter để xác nhận",
@@ -30,6 +30,11 @@ airlockAddStrings('vi', {
   "queueMore": {
     "other": "Xem thêm {n} mục trong chế độ xem rộng"
   },
+  "tagFilter": {
+    "other": "{tag}: {n} ý tưởng"
+  },
+  "tagFilterClear": "xem tất cả",
+  "tagFilterAria": "chỉ hiện các ý tưởng có thẻ {tag}",
   "toFocus": "đặt làm tiêu điểm",
   "moveUp": "đưa lên",
   "remove": "xoá",

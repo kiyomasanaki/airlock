@@ -92,6 +92,7 @@ thing in the world. By the time you surface, what you were doing is gone.
 - 🪜 **Stuck?** "action plan" splits the focus into steps; the first unticked one
   shows in the popup, the tooltip and the reminder card.
 - 📋 **In the queue:** `→` makes it the focus, `↑` moves it up, the pencil edits it (the focus too), `×` deletes it.
+- 🏷️ **Group without filing:** type a `#word` in an idea (`call the bank #admin`). Click a tag to show only those ideas, "show all" to go back. No extra field.
 - 💬 **A bug, an idea?** "support" in the popup menu opens the [contact form](https://kiyomasanaki.github.io/airlock/support.html).
 
 ---
@@ -112,7 +113,7 @@ act on is sent. Details in the [privacy policy](https://kiyomasanaki.github.io/a
 
 ## 🙅 What it is *not*
 
-Not a task manager. No projects, no due dates, no tags, no priorities, no account, no
+Not a task manager. No projects, no due dates, no tag fields (a `#word` is enough), no priorities, no account, no
 notifications, no AI reshuffling your work. **One focus, one queue, today's wins.**
 
 ---
@@ -181,7 +182,7 @@ Each rule is a constraint, not a preference: it's what keeps the tool usable on 
 | Exactly one active focus | The decision is always binary against a single incumbent |
 | Three answers: switch, queue, drop | A bounded choice, not a planning session |
 | `drop` is legitimate | Discarding is a valid outcome, not a failure |
-| No dates, projects, tags or account | Every extra field is a place to stall |
+| No dates, projects or account; tags are only `#words` in the text | Every extra field is a place to stall |
 | No notifications, streaks, score or time tracking | Nothing that becomes another source of pressure |
 | Heavy things live on the Options page | The popup stays usable without thinking |
 | Next item auto-promoted on ✓ | Finishing shouldn't require deciding what's next |

@@ -14,7 +14,7 @@ airlockAddStrings('te', {
   "focusEmpty": "ఏదీ లేదు, కింద టైప్ చేయి",
   "doneTitle": "పూర్తి: వరుసలో తదుపరిది దాని స్థానం తీసుకుంటుంది",
   "doneAria": "ఫోకస్‌ను పూర్తయినట్లు గుర్తించు",
-  "capturePlaceholder": "ప్రేరణను పట్టుకో...",
+  "capturePlaceholder": "ప్రేరణను పట్టుకో... #tag",
   "captureAria": "ఒక ప్రేరణను పట్టుకో",
   "captureBtn": "పట్టుకో",
   "hintEnter": "నిర్ధారించడానికి Enter",
@@ -32,6 +32,12 @@ airlockAddStrings('te', {
     "one": "వైడ్ వీక్షణలో 1 మరింత చూడు",
     "other": "వైడ్ వీక్షణలో {n} మరింత చూడు"
   },
+  "tagFilter": {
+    "one": "{tag}: 1 ఆలోచన",
+    "other": "{tag}: {n} ఆలోచనలు"
+  },
+  "tagFilterClear": "అన్నీ చూడు",
+  "tagFilterAria": "{tag} ట్యాగ్ ఉన్న ఆలోచనలను మాత్రమే చూపించు",
   "toFocus": "దీన్ని ఫోకస్‌గా చేయి",
   "moveUp": "పైకి జరుపు",
   "remove": "తొలగించు",

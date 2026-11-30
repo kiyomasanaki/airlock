@@ -16,7 +16,7 @@ airlockAddStrings('ru', {
   "focusEmpty": "нет, напиши ниже",
   "doneTitle": "готово: следующий в очереди займёт его место",
   "doneAria": "отметить фокус как выполненный",
-  "capturePlaceholder": "захвати импульс...",
+  "capturePlaceholder": "захвати импульс... #tag",
   "captureAria": "захватить импульс",
   "captureBtn": "захватить",
   "hintEnter": "Enter, чтобы подтвердить",
@@ -36,6 +36,14 @@ airlockAddStrings('ru', {
     "many": "Показать ещё {n} в широком виде",
     "other": "Показать ещё {n} в широком виде"
   },
+  "tagFilter": {
+    "one": "{tag}: 1 идея",
+    "few": "{tag}: {n} идеи",
+    "many": "{tag}: {n} идей",
+    "other": "{tag}: {n} идеи"
+  },
+  "tagFilterClear": "показать все",
+  "tagFilterAria": "показать только идеи с тегом {tag}",
   "toFocus": "сделать фокусом",
   "moveUp": "сдвинуть вверх",
   "remove": "удалить",

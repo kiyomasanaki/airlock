@@ -55,7 +55,7 @@ Keys 1, 2 and 3 answer without touching the mouse. If you close the popup before
 
 When you finish a focus, one click on ✓ archives it and the first queued item automatically takes its place. Misclicked? Every removal can be undone for a few seconds.
 
-The popup shows the first ten queued ideas. Past that, one click opens the wide view: all of Airlock, full screen in a tab, every idea in sight, kept in sync with the popup. Every idea, including the focus, can also be edited in place: a pencil button, Enter to save, Esc to cancel.
+The popup shows the first ten queued ideas. Past that, one click opens the wide view: all of Airlock, full screen in a tab, every idea in sight, kept in sync with the popup. Every idea, including the focus, can also be edited in place: a pencil button, Enter to save, Esc to cancel. A #word anywhere in an idea's text becomes a tag, like "#admin": clicking it shows only that tag's ideas, and "show all" brings everything back.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -196,7 +196,7 @@ Les touches 1, 2 et 3 répondent sans toucher la souris. Si tu fermes le popup a
 
 Quand tu termines un focus, un clic sur ✓ l'archive et la première idée de la file prend automatiquement sa place. Un clic de travers ? Chaque suppression peut être annulée pendant quelques secondes.
 
-Le popup affiche les dix premières idées de la file. Au-delà, un clic ouvre la vue large : tout Airlock en plein écran dans un onglet, toutes les idées sous les yeux, synchronisées avec le popup. Chaque idée, y compris le focus, peut aussi être modifiée sur place : un bouton crayon, Entrée pour valider, Échap pour annuler.
+Le popup affiche les dix premières idées de la file. Au-delà, un clic ouvre la vue large : tout Airlock en plein écran dans un onglet, toutes les idées sous les yeux, synchronisées avec le popup. Chaque idée, y compris le focus, peut aussi être modifiée sur place : un bouton crayon, Entrée pour valider, Échap pour annuler. Un mot avec # dans le texte d'une idée devient un tag, comme « #admin » : cliquer dessus n'affiche plus que les idées de ce tag, et « tout afficher » remet tout.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -305,7 +305,7 @@ Airlock 在冲动和行动之间设置了一个缓冲区。它首先是为 ADHD 
 
 当你完成一个焦点时，点击一下 ✓ 就能把它归档，队列中的第一项会自动接替它的位置。误点了？任何删除操作都可以在几秒内撤销。
 
-弹出窗口会显示队列中的前十个念头。超过这个数量，点击一下即可打开宽屏视图：Airlock 的全部内容，在标签页中全屏显示，所有念头一目了然，并与弹出窗口保持同步。 每一个念头，包括焦点，也都可以就地编辑：一个铅笔按钮，按 Enter 保存，按 Esc 取消。
+弹出窗口会显示队列中的前十个念头。超过这个数量，点击一下即可打开宽屏视图：Airlock 的全部内容，在标签页中全屏显示，所有念头一目了然，并与弹出窗口保持同步。 每一个念头，包括焦点，也都可以就地编辑：一个铅笔按钮，按 Enter 保存，按 Esc 取消。念头文字中的任意一个 #词都会变成标签，例如 #admin：点击它只显示带有该标签的念头，"显示全部"可以恢复全部。
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -414,7 +414,7 @@ Airlock विचार और काम के बीच एक बफर ज�
 
 जब तुम कोई फोकस पूरा करते हो, तो ✓ पर एक क्लिक उसे आर्काइव कर देता है और कतार में सबसे पहला आइटम खुद-ब-खुद उसकी जगह ले लेता है। गलती से क्लिक हो गया? हर डिलीट को कुछ सेकंड के लिए अनडू किया जा सकता है।
 
-पॉपअप कतार के पहले दस विचार दिखाता है। इससे ज़्यादा होने पर, एक क्लिक वाइड व्यू खोल देता है: पूरा Airlock, टैब में पूरी स्क्रीन पर, हर विचार नज़र में, पॉपअप के साथ सिंक में। हर विचार, फोकस भी शामिल, वहीं एडिट किया जा सकता है: एक पेंसिल बटन, सेव करने के लिए Enter, कैंसल करने के लिए Esc।
+पॉपअप कतार के पहले दस विचार दिखाता है। इससे ज़्यादा होने पर, एक क्लिक वाइड व्यू खोल देता है: पूरा Airlock, टैब में पूरी स्क्रीन पर, हर विचार नज़र में, पॉपअप के साथ सिंक में। हर विचार, फोकस भी शामिल, वहीं एडिट किया जा सकता है: एक पेंसिल बटन, सेव करने के लिए Enter, कैंसल करने के लिए Esc। किसी भी विचार के टेक्स्ट में एक #word टैग बन जाता है, जैसे "#admin": उस पर क्लिक करने से सिर्फ़ उस टैग के विचार दिखते हैं, और "सभी दिखाएं" सबको वापस ला देता है।
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -523,7 +523,7 @@ Las teclas 1, 2 y 3 responden sin tocar el ratón. Si cierras el popup antes de 
 
 Cuando terminas un foco, un clic en ✓ lo archiva y el primero de la cola ocupa automáticamente su lugar. ¿Clic equivocado? Cualquier eliminación se puede deshacer durante unos segundos.
 
-El popup muestra las diez primeras ideas en cola. Más allá, un clic abre la vista amplia: todo Airlock, a pantalla completa en una pestaña, con cada idea a la vista, sincronizada con el popup. Cada idea, incluido el foco, también se puede editar en el momento: un botón de lápiz, Intro para guardar, Esc para cancelar.
+El popup muestra las diez primeras ideas en cola. Más allá, un clic abre la vista amplia: todo Airlock, a pantalla completa en una pestaña, con cada idea a la vista, sincronizada con el popup. Cada idea, incluido el foco, también se puede editar en el momento: un botón de lápiz, Intro para guardar, Esc para cancelar. Una #palabra en cualquier parte del texto de una idea se convierte en una etiqueta, como "#admin": al hacer clic en ella solo se muestran las ideas con esa etiqueta, y "mostrar todo" las devuelve todas.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -632,7 +632,7 @@ Ctrl+Shift+E (أو Cmd+Shift+E على Mac) من أي علامة تبويب. اك
 
 عندما تُنهي تركيزًا، نقرة واحدة على ✓ تؤرشفه، ويأخذ العنصر الأول في الطابور مكانه تلقائيًا. ضغطت بالخطأ؟ يمكن التراجع عن كل حذف لبضع ثوانٍ.
 
-تعرض النافذة المنبثقة أول عشر أفكار في الطابور. وبعد ذلك، نقرة واحدة تفتح العرض الواسع: كل Airlock بملء الشاشة في علامة تبويب، كل فكرة أمامك، متزامنة مع النافذة المنبثقة. يمكن أيضًا تعديل كل فكرة، بما في ذلك التركيز، في مكانها: زر قلم رصاص، Enter للحفظ، Esc للإلغاء.
+تعرض النافذة المنبثقة أول عشر أفكار في الطابور. وبعد ذلك، نقرة واحدة تفتح العرض الواسع: كل Airlock بملء الشاشة في علامة تبويب، كل فكرة أمامك، متزامنة مع النافذة المنبثقة. يمكن أيضًا تعديل كل فكرة، بما في ذلك التركيز، في مكانها: زر قلم رصاص، Enter للحفظ، Esc للإلغاء. أي #كلمة داخل نص الفكرة تتحول إلى وسم، مثل "#admin": النقر عليه يعرض فقط الأفكار التي تحمل هذا الوسم، و"عرض الكل" يُرجع كل شيء.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -741,7 +741,7 @@ Airlock ভাবনা আর কাজের মাঝে একটা বা�
 
 তুমি একটা ফোকাস শেষ করলে, ✓-এ এক ক্লিক সেটা আর্কাইভ করে দেয় আর সারির প্রথম আইটেমটা আপনা-আপনি তার জায়গা নেয়। ভুল করে ক্লিক হয়ে গেল? যেকোনো মুছে ফেলা কয়েক সেকেন্ডের জন্য ফিরিয়ে আনা যায়।
 
-পপআপ সারির প্রথম দশটা ভাবনা দেখায়। তার বেশি হলে, এক ক্লিকে ওয়াইড ভিউ খোলে: পুরো Airlock, ট্যাবে সম্পূর্ণ স্ক্রিনে, প্রতিটা ভাবনা চোখের সামনে, পপআপের সাথে সিঙ্কে। প্রতিটা ভাবনা, ফোকাসও এর মধ্যে, সেখানেই এডিট করা যায়: একটা পেন্সিল বাটন, সেভ করতে Enter, বাতিল করতে Esc।
+পপআপ সারির প্রথম দশটা ভাবনা দেখায়। তার বেশি হলে, এক ক্লিকে ওয়াইড ভিউ খোলে: পুরো Airlock, ট্যাবে সম্পূর্ণ স্ক্রিনে, প্রতিটা ভাবনা চোখের সামনে, পপআপের সাথে সিঙ্কে। প্রতিটা ভাবনা, ফোকাসও এর মধ্যে, সেখানেই এডিট করা যায়: একটা পেন্সিল বাটন, সেভ করতে Enter, বাতিল করতে Esc। ভাবনার লেখায় যেকোনো #শব্দ একটা ট্যাগ হয়ে যায়, যেমন "#admin": এটায় ক্লিক করলে শুধু সেই ট্যাগের ভাবনাগুলো দেখা যায়, আর "সব দেখাও" সবকিছু ফিরিয়ে আনে।
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -850,7 +850,7 @@ As teclas 1, 2 e 3 respondem sem tocar no mouse. Se você fechar o popup antes d
 
 Quando você termina um foco, um clique no ✓ o arquiva e o primeiro da fila assume automaticamente o lugar. Clicou errado? Qualquer remoção pode ser desfeita por alguns segundos.
 
-O popup mostra as dez primeiras ideias na fila. Além disso, um clique abre a visão ampla: todo o Airlock, em tela cheia em uma aba, com cada ideia à vista, sincronizada com o popup. Toda ideia, incluindo o foco, também pode ser editada no lugar: um botão de lápis, Enter para salvar, Esc para cancelar.
+O popup mostra as dez primeiras ideias na fila. Além disso, um clique abre a visão ampla: todo o Airlock, em tela cheia em uma aba, com cada ideia à vista, sincronizada com o popup. Toda ideia, incluindo o foco, também pode ser editada no lugar: um botão de lápis, Enter para salvar, Esc para cancelar. Uma #palavra em qualquer lugar do texto de uma ideia se torna uma tag, como "#admin": clicar nela mostra só as ideias com essa tag, e "mostrar tudo" traz todas de volta.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -959,7 +959,7 @@ Ctrl+Shift+E (Cmd+Shift+E на Mac) из любой вкладки. Напиши
 
 Когда ты заканчиваешь фокус, один клик по ✓ отправляет его в архив, и первый пункт очереди автоматически занимает его место. Промахнулся кликом? Любое удаление можно отменить в течение нескольких секунд.
 
-Всплывающее окно показывает первые десять идей из очереди. Дальше один клик открывает широкий вид: весь Airlock, во весь экран в отдельной вкладке, каждая идея на виду, синхронно со всплывающим окном. Любую идею, включая фокус, можно редактировать прямо на месте: кнопка-карандаш, Enter сохраняет, Esc отменяет.
+Всплывающее окно показывает первые десять идей из очереди. Дальше один клик открывает широкий вид: весь Airlock, во весь экран в отдельной вкладке, каждая идея на виду, синхронно со всплывающим окном. Любую идею, включая фокус, можно редактировать прямо на месте: кнопка-карандаш, Enter сохраняет, Esc отменяет. Любое #слово в тексте идеи становится тегом, например "#admin": клик по нему показывает только идеи с этим тегом, а "показать все" возвращает все обратно.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1068,7 +1068,7 @@ Airlock خیال اور عمل کے درمیان ایک بفر زون رکھتا
 
 جب آپ کسی توجہ کو ختم کرتے ہیں، تو ✓ پر ایک کلک اسے آرکائیو کر دیتا ہے اور قطار میں موجود پہلی چیز خود بخود اس کی جگہ لے لیتی ہے۔ غلطی سے کلک ہو گیا؟ ہر حذف کو چند سیکنڈ کے لیے واپس کیا جا سکتا ہے۔
 
-پاپ اپ قطار کے پہلے دس خیالات دکھاتا ہے۔ اس کے بعد، ایک کلک وائیڈ ویو کھولتا ہے: پورا Airlock، ایک ٹیب میں فل اسکرین پر، ہر خیال نظر میں، پاپ اپ کے ساتھ ہم آہنگ۔ ہر خیال، بشمول توجہ، اپنی جگہ پر بھی ترمیم کیا جا سکتا ہے: ایک پنسل بٹن، محفوظ کرنے کے لیے Enter، منسوخ کرنے کے لیے Esc۔
+پاپ اپ قطار کے پہلے دس خیالات دکھاتا ہے۔ اس کے بعد، ایک کلک وائیڈ ویو کھولتا ہے: پورا Airlock، ایک ٹیب میں فل اسکرین پر، ہر خیال نظر میں، پاپ اپ کے ساتھ ہم آہنگ۔ ہر خیال، بشمول توجہ، اپنی جگہ پر بھی ترمیم کیا جا سکتا ہے: ایک پنسل بٹن، محفوظ کرنے کے لیے Enter، منسوخ کرنے کے لیے Esc۔ خیال کے متن میں کوئی بھی #لفظ ایک ٹیگ بن جاتا ہے، جیسے "#admin": اس پر کلک کرنے سے صرف اس ٹیگ کے خیالات دکھائی دیتے ہیں، اور "سب دکھائیں" سب کچھ واپس لے آتا ہے۔
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1177,7 +1177,7 @@ Tombol 1, 2, dan 3 menjawab tanpa menyentuh mouse. Jika kamu menutup popup sebel
 
 Saat kamu menyelesaikan sebuah fokus, satu klik pada ✓ mengarsipkannya dan item pertama di antrean otomatis mengambil alih. Salah klik? Setiap penghapusan bisa diurungkan selama beberapa detik.
 
-Popup menampilkan sepuluh ide pertama di antrean. Lebih dari itu, satu klik membuka tampilan luas: seluruh Airlock, layar penuh di satu tab, setiap ide terlihat, tetap sinkron dengan popup. Setiap ide, termasuk fokus, juga bisa diedit langsung di tempatnya: tombol pensil, Enter untuk menyimpan, Esc untuk membatalkan.
+Popup menampilkan sepuluh ide pertama di antrean. Lebih dari itu, satu klik membuka tampilan luas: seluruh Airlock, layar penuh di satu tab, setiap ide terlihat, tetap sinkron dengan popup. Setiap ide, termasuk fokus, juga bisa diedit langsung di tempatnya: tombol pensil, Enter untuk menyimpan, Esc untuk membatalkan. Kata apa pun yang diawali # di dalam teks sebuah ide menjadi tag, seperti "#admin": mengkliknya hanya menampilkan ide dengan tag itu, dan "tampilkan semua" mengembalikan semuanya.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1286,7 +1286,7 @@ Die Tasten 1, 2 und 3 beantworten das ohne die Maus. Schließt du das Popup, bev
 
 Beendest du einen Fokus, archiviert ein Klick auf ✓ ihn, und der erste Eintrag der Warteschlange nimmt automatisch seinen Platz ein. Falsch geklickt? Jede Entfernung lässt sich ein paar Sekunden lang rückgängig machen.
 
-Das Popup zeigt die ersten zehn Ideen der Warteschlange. Darüber hinaus öffnet ein Klick die breite Ansicht: der ganze Airlock, im Vollbild in einem Tab, jede Idee im Blick, synchron mit dem Popup. Jede Idee, auch der Fokus, lässt sich zudem direkt vor Ort bearbeiten: eine Stift-Schaltfläche, Enter speichert, Esc bricht ab.
+Das Popup zeigt die ersten zehn Ideen der Warteschlange. Darüber hinaus öffnet ein Klick die breite Ansicht: der ganze Airlock, im Vollbild in einem Tab, jede Idee im Blick, synchron mit dem Popup. Jede Idee, auch der Fokus, lässt sich zudem direkt vor Ort bearbeiten: eine Stift-Schaltfläche, Enter speichert, Esc bricht ab. Ein #Wort irgendwo im Text einer Idee wird zum Tag, etwa "#admin": ein Klick darauf zeigt nur die Ideen mit diesem Tag, und "alles anzeigen" bringt wieder alle zurück.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1395,7 +1395,7 @@ Airlock は衝動と行動の間にバッファーゾーンを設けます。こ
 
 フォーカスを完了したら、✓ をワンクリックするとアーカイブされ、キューの最初の項目が自動的にその場所を引き継ぎます。間違ってクリックした？どの削除も数秒以内なら元に戻せます。
 
-ポップアップにはキューの最初の10件が表示されます。それを超えると、ワンクリックでワイドビューが開きます：Airlock のすべてがタブで全画面表示され、すべての思いつきが見渡せ、ポップアップと同期されます。 フォーカスを含め、どの思いつきもその場で編集できます：鉛筆アイコンのボタンから、Enter で保存、Esc でキャンセルします。
+ポップアップにはキューの最初の10件が表示されます。それを超えると、ワンクリックでワイドビューが開きます：Airlock のすべてがタブで全画面表示され、すべての思いつきが見渡せ、ポップアップと同期されます。 フォーカスを含め、どの思いつきもその場で編集できます：鉛筆アイコンのボタンから、Enter で保存、Esc でキャンセルします。思いつきの文中の任意の #語 がタグになります（例：「#admin」）。クリックするとそのタグの思いつきだけが表示され、「すべて表示」で元に戻ります。
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1504,7 +1504,7 @@ Vitufe 1, 2 na 3 hujibu bila kugusa kipanya. Ukifunga dirisha-ibukizi kabla ya k
 
 Unapokamilisha lengo, mbofyo mmoja kwenye ✓ hulihifadhi kwenye kumbukumbu, na kipengele cha kwanza kwenye foleni hukichukua nafasi yake kiotomatiki. Umebonyeza kimakosa? Kila ufutaji unaweza kutenduliwa kwa sekunde chache.
 
-Dirisha-ibukizi linaonyesha mawazo kumi ya kwanza kwenye foleni. Baada ya hapo, mbofyo mmoja hufungua mwonekano mpana: Airlock yote, kwa skrini nzima kwenye kichupo, kila wazo mbele yako, likiwa sawa na dirisha-ibukizi. Kila wazo, likiwemo lengo, linaweza kuhaririwa papo hapo: kitufe cha kalamu, Enter kuhifadhi, Esc kughairi.
+Dirisha-ibukizi linaonyesha mawazo kumi ya kwanza kwenye foleni. Baada ya hapo, mbofyo mmoja hufungua mwonekano mpana: Airlock yote, kwa skrini nzima kwenye kichupo, kila wazo mbele yako, likiwa sawa na dirisha-ibukizi. Kila wazo, likiwemo lengo, linaweza kuhaririwa papo hapo: kitufe cha kalamu, Enter kuhifadhi, Esc kughairi. Neno lolote lenye # ndani ya maandishi ya wazo linakuwa tagi, kama "#admin": kubofya hilo huonyesha tu mawazo ya tagi hiyo, na "onyesha zote" hurudisha yote.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1613,7 +1613,7 @@ Airlock कल्पना आणि कृती यांच्यामध्
 
 तू एक फोकस पूर्ण करतोस तेव्हा, ✓ वर एक क्लिक तो आर्काइव्ह करतो आणि रांगेतला पहिला आयटम आपोआप त्याची जागा घेतो. चुकून क्लिक झालं? प्रत्येक काढलेली गोष्ट काही सेकंदांसाठी पूर्ववत केली जाऊ शकते.
 
-पॉपअप रांगेतल्या पहिल्या दहा कल्पना दाखवतो. त्यापेक्षा जास्त असतील, तर एक क्लिक वाइड व्ह्यू उघडतो: संपूर्ण Airlock, टॅबमध्ये पूर्ण स्क्रीनवर, प्रत्येक कल्पना नजरेसमोर, पॉपअपसोबत सिंकमध्ये. प्रत्येक कल्पना, फोकससह, तिथेच संपादित करता येते: एक पेन्सिल बटण, सेव्हसाठी Enter, रद्द करण्यासाठी Esc.
+पॉपअप रांगेतल्या पहिल्या दहा कल्पना दाखवतो. त्यापेक्षा जास्त असतील, तर एक क्लिक वाइड व्ह्यू उघडतो: संपूर्ण Airlock, टॅबमध्ये पूर्ण स्क्रीनवर, प्रत्येक कल्पना नजरेसमोर, पॉपअपसोबत सिंकमध्ये. प्रत्येक कल्पना, फोकससह, तिथेच संपादित करता येते: एक पेन्सिल बटण, सेव्हसाठी Enter, रद्द करण्यासाठी Esc. कल्पनेच्या मजकुरात कुठलाही #शब्द टॅग बनतो, जसं "#admin": त्यावर क्लिक केलं की फक्त त्या टॅगच्या कल्पना दिसतात, आणि "सर्व दाखवा" सगळं परत आणतं.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1722,7 +1722,7 @@ Airlock ప్రేరణకు మరియు చర్యకు మధ్య
 
 నువ్వు ఒక ఫోకస్‌ను ముగించినప్పుడు, ✓పై ఒక క్లిక్ దాన్ని ఆర్కైవ్ చేస్తుంది, వరుసలో మొదటిది తనంతట తానే దాని స్థానం తీసుకుంటుంది. పొరపాటున క్లిక్ చేశావా? ప్రతి తొలగింపును కొన్ని సెకన్ల పాటు రద్దు చేయవచ్చు.
 
-పాప్అప్ వరుసలోని మొదటి పది ఆలోచనలను చూపిస్తుంది. దాటితే, ఒక క్లిక్ వైడ్ వీక్షణను తెరుస్తుంది: Airlock మొత్తం, ఒక టాబ్‌లో పూర్తి తెరపై, ప్రతి ఆలోచన కనిపిస్తూ, పాప్అప్‌తో సింక్‌లో ఉంటుంది. ఫోకస్‌తో సహా ప్రతి ఆలోచనను కూడా దాని స్థానంలోనే ఎడిట్ చేయవచ్చు: ఒక పెన్సిల్ బటన్, సేవ్ చేయడానికి Enter, రద్దు చేయడానికి Esc.
+పాప్అప్ వరుసలోని మొదటి పది ఆలోచనలను చూపిస్తుంది. దాటితే, ఒక క్లిక్ వైడ్ వీక్షణను తెరుస్తుంది: Airlock మొత్తం, ఒక టాబ్‌లో పూర్తి తెరపై, ప్రతి ఆలోచన కనిపిస్తూ, పాప్అప్‌తో సింక్‌లో ఉంటుంది. ఫోకస్‌తో సహా ప్రతి ఆలోచనను కూడా దాని స్థానంలోనే ఎడిట్ చేయవచ్చు: ఒక పెన్సిల్ బటన్, సేవ్ చేయడానికి Enter, రద్దు చేయడానికి Esc. ఆలోచన వచనంలో ఏదైనా #పదం ఒక టాగ్‌గా మారుతుంది, ఉదాహరణకు "#admin": దానిపై క్లిక్ చేస్తే ఆ టాగ్ ఉన్న ఆలోచనలు మాత్రమే కనిపిస్తాయి, మరియు "అన్నీ చూపించు" అన్నింటినీ తిరిగి తెస్తుంది.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1831,7 +1831,7 @@ Herhangi bir sekmeden Ctrl+Shift+E (Mac'te Cmd+Shift+E). Dürtüyü yaz. Enter.
 
 Bir odağı bitirdiğinde, ✓ üzerine bir tıklama onu arşivler ve sıradaki ilk öğe otomatik olarak onun yerini alır. Yanlış tıkladın mı? Her silme işlemi birkaç saniye için geri alınabilir.
 
-Popup, sıradaki ilk on fikri gösterir. Bunun ötesinde, bir tıklama geniş görünümü açar: Airlock'un tamamı, bir sekmede tam ekran, her fikir gözünün önünde, popup'la eşzamanlı. Odak dahil her fikir, yerinde de düzenlenebilir: bir kalem düğmesi, kaydetmek için Enter, iptal için Esc.
+Popup, sıradaki ilk on fikri gösterir. Bunun ötesinde, bir tıklama geniş görünümü açar: Airlock'un tamamı, bir sekmede tam ekran, her fikir gözünün önünde, popup'la eşzamanlı. Odak dahil her fikir, yerinde de düzenlenebilir: bir kalem düğmesi, kaydetmek için Enter, iptal için Esc. Bir fikrin metninde herhangi bir #kelime etikete dönüşür, mesela "#admin": üzerine tıklamak sadece o etikete sahip fikirleri gösterir, "tümünü göster" ise hepsini geri getirir.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1940,7 +1940,7 @@ Airlock தூண்டுதலுக்கும் செயலுக்க�
 
 நீ ஒரு கவனத்தை முடிக்கும்போது, ✓ மீது ஒரு கிளிக் அதை காப்பகப்படுத்துகிறது, வரிசையில் முதலில் உள்ளது தானாக அதன் இடத்தை எடுக்கும். தவறாக கிளிக் செய்தாயா? ஒவ்வொரு நீக்கமும் சில வினாடிகளுக்கு திரும்பப்பெறப்படலாம்.
 
-பாப்அப் வரிசையிலுள்ள முதல் பத்து எண்ணங்களைக் காட்டுகிறது. அதற்கு மேல், ஒரு கிளிக் விரிவான பார்வையைத் திறக்கிறது: Airlock முழுவதும், ஒரு தாவலில் முழுத்திரையில், ஒவ்வொரு எண்ணமும் கண்ணில் படும்படி, பாப்அப்புடன் ஒத்திசைந்து. கவனம் உட்பட ஒவ்வொரு எண்ணத்தையும் அதே இடத்தில் திருத்தலாம்: ஒரு பென்சில் பொத்தான், சேமிக்க Enter, ரத்து செய்ய Esc.
+பாப்அப் வரிசையிலுள்ள முதல் பத்து எண்ணங்களைக் காட்டுகிறது. அதற்கு மேல், ஒரு கிளிக் விரிவான பார்வையைத் திறக்கிறது: Airlock முழுவதும், ஒரு தாவலில் முழுத்திரையில், ஒவ்வொரு எண்ணமும் கண்ணில் படும்படி, பாப்அப்புடன் ஒத்திசைந்து. கவனம் உட்பட ஒவ்வொரு எண்ணத்தையும் அதே இடத்தில் திருத்தலாம்: ஒரு பென்சில் பொத்தான், சேமிக்க Enter, ரத்து செய்ய Esc. ஒரு எண்ணத்தின் உரையில் உள்ள எந்த #சொல்லும் ஒரு குறிச்சொல்லாக மாறும், எடுத்துக்காட்டாக "#admin": அதை கிளிக் செய்தால் அந்த குறிச்சொல் உள்ள எண்ணங்கள் மட்டும் காட்டப்படும், "அனைத்தையும் காட்டு" எல்லாவற்றையும் மீண்டும் காட்டும்.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -2049,7 +2049,7 @@ Các phím 1, 2 và 3 trả lời mà không cần chạm vào chuột. Nếu b�
 
 Khi bạn hoàn thành một tiêu điểm, một cú nhấp vào ✓ sẽ lưu nó vào lịch sử, và mục đầu tiên trong hàng đợi sẽ tự động thay vào vị trí đó. Nhấp nhầm? Mọi thao tác xoá đều có thể hoàn tác trong vài giây.
 
-Popup hiển thị mười ý tưởng đầu tiên trong hàng đợi. Sau đó, một cú nhấp sẽ mở chế độ xem rộng: toàn bộ Airlock, toàn màn hình trong một tab, mọi ý tưởng đều hiện ra, luôn đồng bộ với popup. Mọi ý tưởng, kể cả tiêu điểm, cũng có thể chỉnh sửa ngay tại chỗ: một nút bút chì, Enter để lưu, Esc để hủy.
+Popup hiển thị mười ý tưởng đầu tiên trong hàng đợi. Sau đó, một cú nhấp sẽ mở chế độ xem rộng: toàn bộ Airlock, toàn màn hình trong một tab, mọi ý tưởng đều hiện ra, luôn đồng bộ với popup. Mọi ý tưởng, kể cả tiêu điểm, cũng có thể chỉnh sửa ngay tại chỗ: một nút bút chì, Enter để lưu, Esc để hủy. Bất kỳ #từ nào trong nội dung một ý tưởng sẽ trở thành thẻ, ví dụ "#admin": nhấp vào đó chỉ hiện các ý tưởng có thẻ đó, và "hiển thị tất cả" sẽ đưa mọi thứ trở lại.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -2158,7 +2158,7 @@ Airlock는 충동과 행동 사이에 완충 구역을 둡니다. 이는 먼저 
 
 포커스를 끝내면, ✓를 한 번 클릭하면 보관되고 대기열의 첫 항목이 자동으로 그 자리를 대신합니다. 잘못 클릭했나요? 모든 삭제는 몇 초 동안 취소할 수 있습니다.
 
-팝업은 대기열의 처음 10개 아이디어를 보여줍니다. 그 이상은 클릭 한 번으로 와이드 뷰가 열립니다: 탭에서 전체 화면으로 보는 Airlock 전체, 모든 아이디어를 한눈에, 팝업과 계속 동기화됩니다. 포커스를 포함한 모든 아이디어는 그 자리에서 바로 수정할 수도 있습니다: 연필 버튼을 누르고, Enter로 저장, Esc로 취소합니다.
+팝업은 대기열의 처음 10개 아이디어를 보여줍니다. 그 이상은 클릭 한 번으로 와이드 뷰가 열립니다: 탭에서 전체 화면으로 보는 Airlock 전체, 모든 아이디어를 한눈에, 팝업과 계속 동기화됩니다. 포커스를 포함한 모든 아이디어는 그 자리에서 바로 수정할 수도 있습니다: 연필 버튼을 누르고, Enter로 저장, Esc로 취소합니다. 아이디어 텍스트 속 #단어는 태그가 됩니다(예: "#admin"). 클릭하면 그 태그의 아이디어만 보이고, "모두 보기"로 다시 전체를 볼 수 있습니다.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 

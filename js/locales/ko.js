@@ -13,7 +13,7 @@ airlockAddStrings('ko', {
   "focusEmpty": "없음, 아래에 입력하세요",
   "doneTitle": "완료: 대기열의 다음 항목이 그 자리를 대신합니다",
   "doneAria": "포커스를 완료로 표시",
-  "capturePlaceholder": "충동을 기록하세요…",
+  "capturePlaceholder": "충동을 기록하세요… #tag",
   "captureAria": "충동 기록하기",
   "captureBtn": "기록",
   "hintEnter": "Enter로 확인",
@@ -30,6 +30,11 @@ airlockAddStrings('ko', {
   "queueMore": {
     "other": "와이드 뷰에서 {n}개 더 보기"
   },
+  "tagFilter": {
+    "other": "{tag}: 아이디어 {n}개"
+  },
+  "tagFilterClear": "전체 보기",
+  "tagFilterAria": "{tag} 태그가 붙은 아이디어만 보기",
   "toFocus": "포커스로 설정",
   "moveUp": "위로 이동",
   "remove": "삭제",

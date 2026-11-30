@@ -14,7 +14,7 @@ airlockAddStrings('de', {
   "focusEmpty": "keiner, tippe unten",
   "doneTitle": "erledigt: der nächste in der Warteschlange rückt auf",
   "doneAria": "Fokus als erledigt markieren",
-  "capturePlaceholder": "Impuls erfassen...",
+  "capturePlaceholder": "Impuls erfassen... #tag",
   "captureAria": "einen Impuls erfassen",
   "captureBtn": "erfassen",
   "hintEnter": "Enter zum Bestätigen",
@@ -32,6 +32,12 @@ airlockAddStrings('de', {
     "one": "Noch 1 weiteres in der breiten Ansicht",
     "other": "Noch {n} weitere in der breiten Ansicht"
   },
+  "tagFilter": {
+    "one": "{tag}: 1 Idee",
+    "other": "{tag}: {n} Ideen"
+  },
+  "tagFilterClear": "Alle anzeigen",
+  "tagFilterAria": "Nur die mit {tag} markierten Ideen anzeigen",
   "toFocus": "zum Fokus machen",
   "moveUp": "nach oben",
   "remove": "löschen",

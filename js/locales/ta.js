@@ -14,7 +14,7 @@ airlockAddStrings('ta', {
   "focusEmpty": "ஏதும் இல்லை, கீழே தட்டச்சு செய்",
   "doneTitle": "முடிந்தது: வரிசையில் உள்ள அடுத்தது இடத்தை எடுக்கும்",
   "doneAria": "கவனத்தை முடிந்ததாக குறி",
-  "capturePlaceholder": "தூண்டுதலைப் பிடி...",
+  "capturePlaceholder": "தூண்டுதலைப் பிடி... #tag",
   "captureAria": "ஒரு தூண்டுதலைப் பிடி",
   "captureBtn": "பிடி",
   "hintEnter": "உறுதிசெய்ய Enter",
@@ -32,6 +32,12 @@ airlockAddStrings('ta', {
     "one": "விரிவான பார்வையில் 1 மேலும் பார்",
     "other": "விரிவான பார்வையில் {n} மேலும் பார்"
   },
+  "tagFilter": {
+    "one": "{tag}: 1 யோசனை",
+    "other": "{tag}: {n} யோசனைகள்"
+  },
+  "tagFilterClear": "எல்லாவற்றையும் பார்",
+  "tagFilterAria": "{tag} குறிச்சொல் உள்ள யோசனைகளை மட்டும் காட்டு",
   "toFocus": "இதைக் கவனமாக்கு",
   "moveUp": "மேலே நகர்த்து",
   "remove": "நீக்கு",
