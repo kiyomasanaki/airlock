@@ -5,9 +5,8 @@ already shipped. Each phase has an entry condition
 and an exit condition. You move to the next one when the previous one is validated by
 real usage, not by the calendar.
 
-**Reading it:** `- [x]` is done, `- [ ]` is not (GitHub shows them as checkboxes). A
-version in backticks, like `2.2.0`, is the release that shipped it. Every phase opens
-with a **Status** line.
+**Reading it:** a ticked box is done, an empty one is not. A version like `2.2.0` is
+the release that shipped it. Every phase opens with a **Status** line.
 
 | Phase | Status |
 |---|---|

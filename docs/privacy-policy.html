@@ -80,6 +80,21 @@ footer a:hover { color: var(--foreground); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+/* roadmap: tables, task boxes, rules */
+.prose hr { border: none; border-top: 1px solid var(--border); margin: 40px 0 0; }
+.prose del { color: var(--muted); }
+.prose .table { overflow-x: auto; margin-bottom: 16px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.prose th, .prose td { text-align: start; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose th { color: var(--foreground); font-weight: 600; }
+.prose ul ul { margin: 6px 0 0; }
+.prose ul.tasks > li { padding-left: 28px; }
+.prose ul.tasks > li::before { content: none; }
+.prose .box { position: absolute; left: 0; top: .3em; width: 16px; height: 16px; display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: 4px; font-size: 11px; line-height: 1; color: var(--background); }
+.prose .task.done .box { background: var(--accent); border-color: var(--accent); }
+.prose .task:not(.done) { color: var(--foreground); }
+
 /* translation fixes page */
 .tr-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0 8px; }
 .tr-tools select, .tr-tools button { font: inherit; font-size: .875rem; color: var(--foreground); background: var(--card);
@@ -150,10 +165,11 @@ option:lang(ur) { font-family: "JetBrains Mono", var(--script), system-ui, sans-
 <li><a href="index.html">Home</a></li>
 <li><a href="privacy-policy.html" aria-current="page">Privacy</a></li>
 <li><a href="legal-notice.html">Legal notice</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
 <li><a href="translate.html">Translations</a></li>
 <li><a href="support.html">Support</a></li>
 </ul></nav>
-<main><h1>Privacy Policy</h1><p class="updated"><strong>Last updated: November 28, 2026</strong></p>
+<main><h1>Privacy Policy</h1><p class="updated"><strong>Last updated: November 30, 2026</strong></p>
 <div class="prose">
 <h2>Summary</h2>
 <p>Airlock stores everything locally. <strong>We operate no server, collect nothing, and have no access to your data.</strong> All information you enter (impulses, focus items, completed tasks) is stored exclusively in your browser's local storage on your machine.</p>
@@ -196,7 +212,7 @@ option:lang(ur) { font-family: "JetBrains Mono", var(--script), system-ui, sans-
 <li>Nothing is sent until you click "Send"</li>
 <li>What is sent: the name (optional), the email address you give so you can get an answer, the topic, your message and, if you leave the box ticked, the Airlock version, the Chrome version and the interface language. Never your focus, queue, history or steps</li>
 <li>The message goes through <strong>Web3Forms</strong>, a form delivery service that forwards it by email to the developer. Its privacy policy applies to that transfer: <a href="https://web3forms.com/privacy">https://web3forms.com/privacy</a></li>
-<li>The developer uses your message and address only to answer you, and deletes them when the exchange is over</li>
+<li>The developer uses your message and address only to answer you, never for anything else, and never shares them. The message stays in the developer's mailbox; you can ask for it to be deleted at any time, through the same form</li>
 </ul>
 <h2>Data we do NOT collect</h2>
 <ul>

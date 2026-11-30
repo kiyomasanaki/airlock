@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap: Airlock</title>
+<link rel="preload" href="fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800;
+  font-display: swap; src: url(fonts/jetbrains-mono-latin-wght.woff2) format("woff2"); }
+:root { --background: #fbfcfd; --foreground: #18181b; --muted: #606067; --card: #ffffff;
+  --border: #e4e4e7; --accent: #1d6cb3; --accent-soft: rgba(29, 108, 179, .5); color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --background: #0a0a0c; --foreground: #e4e4e7; --muted: #8e8e96; --card: #121215;
+    --border: #262629; --accent: #4497da; --accent-soft: rgba(68, 151, 218, .5); color-scheme: dark; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--background); color: var(--foreground);
+  font: 15px/1.7 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--background); }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* sticky centred text nav, as in the theme */
+nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--background) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+nav ul { list-style: none; display: flex; justify-content: center; align-items: center; gap: 24px; height: 64px;
+  padding: 0 24px; flex-wrap: wrap; }
+nav a { font-size: .875rem; color: var(--muted); transition: color .15s; }
+nav a:hover { color: var(--foreground); }
+nav a[aria-current="page"] { color: var(--foreground); font-weight: 500; }
+
+main { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 48rem; margin: 0 auto; padding: 48px 24px 64px; }
+main.home { justify-content: center; }
+
+h1 { font-size: 2.25rem; line-height: 1.15; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; margin-bottom: 8px; }
+.role { font-size: 1.125rem; color: var(--muted); margin-bottom: 16px; }
+.lead { color: color-mix(in srgb, var(--foreground) 85%, transparent); text-wrap: pretty; margin-bottom: 16px; }
+
+/* [label: link] rows */
+.contacts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: .875rem; }
+.contacts a, .prose a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: var(--accent-soft); overflow-wrap: anywhere; transition: color .15s, text-decoration-color .15s; }
+.contacts a:hover, .prose a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+.list { list-style: none; margin-top: 40px; border-top: 1px solid var(--border); }
+.list li { border-bottom: 1px solid var(--border); }
+.list a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 16px 0; transition: color .15s; }
+.list a:hover .t { color: var(--accent); }
+.list .t { font-weight: 600; }
+.list .d { color: var(--muted); font-size: .875rem; }
+
+/* document pages */
+.updated { font-size: .875rem; color: var(--muted); margin-bottom: 8px; }
+.prose { color: color-mix(in srgb, var(--foreground) 85%, transparent); }
+.prose h2 { margin: 40px 0 12px; font-size: 1.25rem; line-height: 1.4; font-weight: 700; letter-spacing: -.01em;
+  color: var(--foreground); }
+.prose h2::before { content: "## "; color: var(--accent); font-weight: 500; }
+.prose h4 { margin: 24px 0 8px; font-size: 1rem; font-weight: 600; color: var(--foreground); }
+.prose p, .prose ul { margin-bottom: 16px; }
+.prose ul { list-style: none; }
+.prose li { position: relative; padding-left: 20px; margin-bottom: 6px; }
+.prose li::before { content: "-"; position: absolute; left: 0; color: var(--muted); }
+.prose strong { color: var(--foreground); font-weight: 600; }
+.prose code { font-family: inherit; font-size: .875em; color: var(--foreground); background: var(--card);
+  border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+
+footer { border-top: 1px solid var(--border); }
+footer div { max-width: 48rem; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px;
+  justify-content: space-between; font-size: .8125rem; color: var(--muted); }
+footer a:hover { color: var(--foreground); }
+
+@media (min-width: 768px) {
+  body { font-size: 16px; }
+  h1 { font-size: 3rem; }
+  .role { font-size: 1.25rem; }
+  main { padding-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* roadmap: tables, task boxes, rules */
+.prose hr { border: none; border-top: 1px solid var(--border); margin: 40px 0 0; }
+.prose del { color: var(--muted); }
+.prose .table { overflow-x: auto; margin-bottom: 16px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.prose th, .prose td { text-align: start; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose th { color: var(--foreground); font-weight: 600; }
+.prose ul ul { margin: 6px 0 0; }
+.prose ul.tasks > li { padding-left: 28px; }
+.prose ul.tasks > li::before { content: none; }
+.prose .box { position: absolute; left: 0; top: .3em; width: 16px; height: 16px; display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: 4px; font-size: 11px; line-height: 1; color: var(--background); }
+.prose .task.done .box { background: var(--accent); border-color: var(--accent); }
+.prose .task:not(.done) { color: var(--foreground); }
+
+/* translation fixes page */
+.tr-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0 8px; }
+.tr-tools select, .tr-tools button { font: inherit; font-size: .875rem; color: var(--foreground); background: var(--card);
+  border: 1px solid var(--border); border-radius: .625rem; padding: 8px 12px; cursor: pointer; }
+.tr-tools button.primary { background: var(--accent); border-color: var(--accent); color: var(--background); font-weight: 600; }
+.tr-tools button:disabled { opacity: .45; cursor: not-allowed; }
+.tr-count { font-size: .875rem; color: var(--muted); }
+.tr-note { font-size: .8125rem; color: var(--muted); min-height: 1.2em; }
+.tr-list { list-style: none; margin-top: 16px; border-top: 1px solid var(--border); }
+.tr-row { padding: 14px 0; border-bottom: 1px solid var(--border); display: grid; gap: 6px; }
+.tr-row.changed .tr-input { border-color: var(--accent); }
+.tr-row.changed .tr-key::after { content: " · edited"; color: var(--accent); }
+.tr-key { font-size: .75rem; color: var(--muted); overflow-wrap: anywhere; }
+.tr-en { font-size: .875rem; color: color-mix(in srgb, var(--foreground) 70%, transparent); white-space: pre-wrap; overflow-wrap: anywhere; }
+.tr-input { width: 100%; font: inherit; font-size: .9375rem; line-height: 1.5; color: var(--foreground); background: var(--card);
+  border: 1px solid var(--border); border-radius: .5rem; padding: 8px 10px; resize: vertical; }
+.tr-input:focus { outline: 2px solid var(--accent-soft); outline-offset: 0; }
+
+/* support form */
+.sp-form { display: grid; gap: 18px; margin-top: 32px; padding: 24px; background: var(--card);
+  border: 1px solid var(--border); border-radius: .625rem; }
+.sp-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 600px) { .sp-2 { grid-template-columns: 1fr; } .sp-form { padding: 18px; } }
+.sp-fld { display: grid; gap: 6px; min-width: 0; }
+.sp-fld > span { font-size: .75rem; font-weight: 600; color: var(--muted); }
+.sp-fld input, .sp-fld textarea, .sp-fld select { width: 100%; font: inherit; font-size: .9375rem; line-height: 1.5;
+  color: var(--foreground); background: var(--background); border: 1px solid var(--border); border-radius: .5rem;
+  padding: 10px 12px; transition: border-color .15s; }
+.sp-fld select { cursor: pointer; }
+.sp-fld textarea { min-height: 180px; resize: vertical; }
+.sp-fld input:focus, .sp-fld textarea:focus, .sp-fld select:focus { outline: 2px solid var(--accent-soft); outline-offset: 0;
+  border-color: var(--accent); }
+.sp-fld [aria-invalid="true"] { border-color: #c4161c; }
+.sp-check { display: flex; align-items: flex-start; gap: 10px; font-size: .8125rem; color: var(--muted); cursor: pointer; }
+.sp-check input { margin-top: 4px; accent-color: var(--accent); flex-shrink: 0; }
+.sp-note { font-size: .8125rem; color: var(--muted); border-left: 2px solid var(--accent-soft); padding-left: 12px; }
+[dir="rtl"] .sp-note { border-left: none; border-right: 2px solid var(--accent-soft); padding-left: 0; padding-right: 12px; }
+.sp-send { justify-self: start; font: inherit; font-size: .9375rem; font-weight: 600; color: var(--background);
+  background: var(--accent); border: 1px solid var(--accent); border-radius: .625rem; padding: 10px 22px; cursor: pointer; }
+.sp-send:hover:not(:disabled) { filter: brightness(1.08); }
+.sp-send:disabled { opacity: .5; cursor: not-allowed; }
+.sp-trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: -9999px; }
+.status { font-size: .875rem; min-height: 0; }
+.status:empty { display: none; }
+.status.ok { color: #15803d; }
+.status.err { color: #c4161c; }
+@media (prefers-color-scheme: dark) { .status.ok { color: #2ac45c; } .status.err { color: #ff6467; } .sp-fld [aria-invalid="true"] { border-color: #ff6467; } }
+.sp-form, .sp-form input, .sp-form textarea, .sp-form select, h1, .updated { font-family: "JetBrains Mono", var(--script, system-ui), ui-monospace, monospace; }
+
+/* scripts JetBrains Mono does not cover: system fonts, no web font */
+:lang(ja) { --script: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP"; }
+:lang(zh-CN) { --script: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"; }
+:lang(ko) { --script: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR"; }
+:lang(hi), :lang(mr) { --script: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari"; }
+:lang(bn) { --script: "Nirmala UI", "Kohinoor Bangla", "Noto Sans Bengali"; }
+:lang(ta) { --script: "Nirmala UI", "Tamil Sangam MN", "Noto Sans Tamil"; }
+:lang(te) { --script: "Nirmala UI", "Kohinoor Telugu", "Noto Sans Telugu"; }
+:lang(ar) { --script: "Segoe UI", "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic"; }
+:lang(ur) { --script: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", "Noto Naskh Arabic"; }
+.tr-input:lang(ja), .tr-input:lang(zh-CN), .tr-input:lang(ko), .tr-input:lang(hi), .tr-input:lang(mr), .tr-input:lang(bn),
+.tr-input:lang(ta), .tr-input:lang(te), .tr-input:lang(ar), .tr-input:lang(ur), option:lang(ja), option:lang(zh-CN),
+option:lang(ko), option:lang(hi), option:lang(mr), option:lang(bn), option:lang(ta), option:lang(te), option:lang(ar),
+option:lang(ur) { font-family: "JetBrains Mono", var(--script), system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<nav><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="privacy-policy.html">Privacy</a></li>
+<li><a href="legal-notice.html">Legal notice</a></li>
+<li><a href="roadmap.html" aria-current="page">Roadmap</a></li>
+<li><a href="translate.html">Translations</a></li>
+<li><a href="support.html">Support</a></li>
+</ul></nav>
+<main><h1>Roadmap: Airlock</h1><p class="updated">This roadmap has <strong>no dates and no target versions</strong>: a version only records what already shipped. Each phase has an entry condition and an exit condition. You move to the next one when the previous one is validated by real usage, not by the calendar.<br><strong>Reading it:</strong> a ticked box is done, an empty one is not. A version like <code>2.2.0</code> is the release that shipped it. Every phase opens with a <strong>Status</strong> line.</p>
+<div class="prose">
+<div class="table"><table>
+<thead><tr><th>Phase</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>0. Foundations</td><td>done</td></tr>
+<tr><td>1. Personal use</td><td>validated</td></tr>
+<tr><td>2. Polish before publication</td><td>done, except cross-OS testing</td></tr>
+<tr><td>3. Initial publication</td><td>live on the Chrome Web Store; outside feedback still to collect</td></tr>
+<tr><td>3.5 / 3.6 / 3.7</td><td>shipped in 2.0.0</td></tr>
+<tr><td>4. First improvement wave</td><td>in progress</td></tr>
+<tr><td>5. Going public</td><td>not started (site and contact form already exist)</td></tr>
+<tr><td>6. Structural evolutions</td><td>not started</td></tr>
+</tbody></table></div>
+<h2>Phase 0: Foundations</h2>
+<p><strong>Status: done</strong></p>
+<ul class="tasks">
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Minimal popup: capture, focus, queue, decision (switch / queue / drop), mark done</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Passive banner on claude.ai (focus reminder on /new, nudge when no focus is set)</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><code>Ctrl+Shift+Q</code> shortcut</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>100% local storage (<code>chrome.storage.local</code>)</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Legal documents written (privacy policy EN/FR, French legal notice)</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Placeholder icons</li>
+</ul>
+<p><strong>Exit condition:</strong> the extension is installable and works locally.</p>
+<hr>
+<h2>Phase 1: Personal use and concept validation</h2>
+<p><strong>Status: validated</strong></p>
+<p><strong>Entry condition:</strong> Phase 0 complete.</p>
+<p><strong>Single objective:</strong> verify that the author actually uses the extension in their own daily workflow.</p>
+<p><strong>To do:</strong></p>
+<ul class="tasks">
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Install the extension unpacked</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Use it daily without adding anything to it</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Keep a short log of the friction encountered (a <code>.md</code> file is enough)</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Note what is genuinely missing versus what would merely be "nice"</li>
+</ul>
+<p><strong>Validation criteria to move on:</strong></p>
+<ul>
+<li>Sustained use (near-daily capture) over a period long enough that it isn't just a novelty effect</li>
+<li>At least one concrete case where it prevented a context switch: an impulse captured instead of dived into</li>
+<li>Not uninstalled out of weariness</li>
+</ul>
+<p><strong>Failure criteria:</strong></p>
+<ul>
+<li>Use stops after a few days → back to the drawing board, the airlock concept does not work as it stands</li>
+<li>It gets used but does not reduce context switching → same conclusion</li>
+</ul>
+<p><strong>No additional feature is added until this phase is validated.</strong></p>
+<hr>
+<h2>Phase 2: Technical polish before publication</h2>
+<p><strong>Status: done, except cross-OS testing</strong></p>
+<p><strong>Entry condition:</strong> Phase 1 validated by usage.</p>
+<p><strong>To do:</strong></p>
+<ul class="tasks">
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Final icons</strong> (generated from the prepared prompt, validated at 16px)</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Minimal Options page</strong>, reachable by right-clicking the icon:
+<ul>
+<li>JSON export of all data (focus, queue, done)</li>
+<li>JSON import</li>
+<li>Shortcut reconfiguration via a direct link to <code>chrome://extensions/shortcuts</code></li>
+<li>Readable list of the full "done" history, beyond the last 5</li>
+</ul></li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Privacy policy and legal notice</strong> hosted with a stable URL</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Complete the legal notice</strong> (legal status, host, licence)</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Clear user README</strong></li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Screenshots</strong> (3 max, telling: problem → capture → prioritisation)</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Chrome Store description</strong>, short and long</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Cross-OS testing</strong>, at minimum on Windows and one other OS</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>UI localisation</strong> <code>1.3.0</code>: English and French, switchable live from the Options page through a small dictionary (<code>js/i18n.js</code>), since <code>chrome.i18n</code> cannot change language at runtime; <code>chrome.i18n</code> only localises the manifest</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Unified visual design</strong> <code>1.4.0</code>: one palette and one type system for the popup, Options, steps page, reminder card and website, based on the wqqz.dev theme (<code>css/tokens.css</code>, JetBrains Mono bundled in <code>fonts/</code>, no network call). Built for ADHD: one focal point per screen (the focus and its next step), fixed colour meanings (switch = blue, queue = teal, drop = neutral, never red), no looping animation, contrast checked AA in light and dark</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>20 languages</strong> <code>2.0.0</code>: English, Simplified Chinese, Hindi, Spanish, French, Arabic, Bengali, Brazilian Portuguese, Russian, Urdu, Indonesian, German, Japanese, Swahili, Marathi, Telugu, Turkish, Tamil, Vietnamese, Korean. Written once in <code>js/locales/&lt;code&gt;.js</code> (no translation at runtime), one file loaded per page, right-to-left layout for Arabic and Urdu, system fonts per script. A flag picker in the popup unfolds below the app. The translations are machine-made: the website has a page to correct them line by line (<code>docs/translate.html</code>), linked from the credits</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Credits page</strong> <code>2.0.0</code>: version, author, the vision, third-party licences</li>
+</ul>
+<p><strong>Exit condition:</strong> all of the above is ready and the extension has been used throughout Phase 1 with no blocking bug encountered.</p>
+<hr>
+<h2>Phase 3: Initial publication</h2>
+<p><strong>Status: in progress</strong> (live on the Chrome Web Store since 2.0.0)</p>
+<p><strong>Entry condition:</strong> Phase 2 complete.</p>
+<p><strong>To do:</strong></p>
+<ul class="tasks">
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Create a Chrome Web Store developer account (one-off 5 USD)</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Submit the extension (Google review takes a few days)</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span>Publish as <strong>Unlisted</strong> first: direct URL, not visible in search</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span>Share the URL with a small circle: friends, colleagues, tech community</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span>Collect the first feedback over a meaningful period</li>
+</ul>
+<p><strong>Exit condition:</strong> at least a few external users have tested it and given qualitative feedback.</p>
+<hr>
+<h2>Phase 3.5: Assisted methodology</h2>
+<p><strong>Status: shipped in 2.0.0</strong></p>
+<p>Inserted out of sequence, at the author's request, while Phase 3 is still blocked on its own non-code items. It does not replace Phase 3.</p>
+<p><strong>What it does:</strong> turns a captured impulse into a numbered methodology (4 to 8 concrete steps, the first one doable in under 10 minutes), shown in a dedicated tab with the impulse list on the left (25%) and the methodology on the right (75%). Step completion is tracked locally.</p>
+<p><strong>How it works:</strong> a native messaging host runs <code>claude -p</code> on the user's own machine, under their own Anthropic account. A Chrome extension cannot spawn a process, so native messaging is the only browser-supported bridge.</p>
+<p><strong>Deliberate constraints:</strong></p>
+<ul>
+<li>Off by default. Without the native host installed, the feature is inert and no network call is ever made: the strictly-local promise holds for anyone who doesn't install it.</li>
+<li>Only the single impulse being acted on is sent. Never the queue, never the history.</li>
+<li>No account, no API key, no server on Airlock's side.</li>
+</ul>
+<p><strong>Known tension with Phase 3, resolved in Phase 3.7:</strong> <code>nativeMessaging</code> is now an optional permission, requested only on the first "Générer avec Claude" click, and steps can be written by hand without any host. The Store build ships the view as is; the Claude bridge stays an opt-in extra for users who install the host.</p>
+<p><strong>Also required by this phase:</strong> both privacy policies were rewritten. "No data ever leaves your device" was no longer true unconditionally, and they are published legal documents.</p>
+<hr>
+<h2>Phase 3.6: Banner redesign</h2>
+<p><strong>Status: shipped in 2.0.0</strong></p>
+<p>The claude.ai reminder was a strip pinned to the top of the page with everything on one line. It got in the way, it could not be moved, and once dismissed it was silent until the next navigation.</p>
+<p><strong>What changed:</strong></p>
+<ul>
+<li>Anchored bottom right by default, out of the reading path</li>
+<li>Draggable by its header, with the position kept across page loads and clamped back into view when the window shrinks</li>
+<li>One pulse per minute, starting 30 seconds after the page loads. A reminder, not an alarm: it never fires while dragging, never on a background tab, and is dropped entirely under <code>prefers-reduced-motion</code>. <em>Replaced in 1.4.0:</em> the card now shows for 30 seconds, rests for 2 minutes, and comes back, on a loop. It never leaves while the pointer is on it or during a drag; the close button hides it on every tab until the focus changes</li>
+<li>While you type in a text field the card covers (input, textarea, rich editor), it steps aside: above the field, otherwise into a free corner (bottom left first). The move is temporary and never saved; the card goes back once the field loses focus</li>
+<li>Redesigned around a clear hierarchy. The focus text is the dominant element, the label sits above it in small caps, and the queue count moved to a separate footer chip instead of competing on the same line</li>
+<li>Dark neumorphism, consistent with the methodology view</li>
+</ul>
+<p>The rule that kept the banner quiet is unchanged: on an existing conversation with no focus set, nothing is shown.</p>
+<hr>
+<h2>Phase 3.7: Audit and reliability pass</h2>
+<p><strong>Status: shipped in 2.0.0</strong></p>
+<p>An end-to-end audit (extension loaded in Chromium and driven by script) found bugs that hit the core loop, plus gaps between what the README promised for ADHD users and what the code delivered.</p>
+<p><strong>Bugs fixed:</strong></p>
+<ul>
+<li>A capture typed while a focus was running was <strong>lost</strong> if the popup closed before the switch/queue/drop answer, the most common way the popup closes. <code>pending</code> is now saved immediately and the question is restored on reopen.</li>
+<li>The popup theme never applied on open: the inline <code>&lt;script&gt;</code> was blocked by Manifest V3's content security policy. Moved to <code>js/theme.js</code>.</li>
+<li>"Done today" showed the last five items ever, and the "full history" on the Options page was silently capped at 20. Completions now carry a date; history keeps 1000.</li>
+<li>Export/import dropped every step breakdown; the Options page crashed on a cleared storage; the methodology tab could overwrite a capture made in the popup while a generation was running (now read-modify-write on fresh storage).</li>
+<li><code>package.sh</code> pointed at an <code>airlock-extension/</code> folder that no longer exists.</li>
+<li>The claude.ai banner rebuilt (and replayed its entry animation) on every storage write, and watched every DOM mutation of the page to detect navigation.</li>
+</ul>
+<p><strong>ADHD-driven improvements</strong>, each answering a difficulty the README already names:</p>
+<ul>
+<li><em>Out of sight, out of mind</em>: the reminder card can be turned on for every site (opt-in, optional host permission), and the toolbar tooltip shows the focus from any tab.</li>
+<li><em>Task initiation</em>: steps can be written by hand; the next step shows under the focus in the popup, the tooltip and the card.</li>
+<li><em>Friction</em>: keys <code>1</code> <code>2</code> <code>3</code> answer the decision.</li>
+<li><em>Misclicks without guilt</em>: undo toast instead of confirmation dialogs.</li>
+<li><em>An unanswered capture is never forgotten</em>: <code>?</code> badge on the icon.</li>
+</ul>
+<p>No telemetry, no streak, no score, no time tracking were added; <code>drop</code> stays free.</p>
+<hr>
+<h2>Phase 4: First improvement wave (data-driven)</h2>
+<p><strong>Status: in progress</strong></p>
+<p><strong>Entry condition:</strong> Phase 3 complete and user feedback collected.</p>
+<p><strong>Principle:</strong> only code features requested by several different users, OR that solve a problem actually experienced during Phase 1.</p>
+<p><strong>Priority candidates</strong>, roughly by likelihood of being asked for:</p>
+<ul class="tasks">
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Archive view</strong>: items in a list or masonry layout with a toggle, distinct creation and completion dates, success emoji on completed items, reduced opacity and strikethrough. Belongs on the Options page, not in the popup.</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Tags or categories</strong> to group impulses by project</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Light stats</strong>: number of impulses captured, switch/queue/drop ratio, oldest items in the queue</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Editing an existing item</strong> <code>2.2.0</code>: pencil on the focus and on every queued idea, Enter saves, Esc cancels; the steps follow the new text</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Drag-and-drop reordering</strong> of the queue</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Search</strong> across captured items</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Themes</strong> (light/dark, following the system, toggle in the popup)</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Optional notifications</strong>: a reminder when a focus has been idle for a long time</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Wide view</strong> <code>2.0.0</code>: the popup shows the first ten queued ideas, the rest opens in a full-screen tab with the whole of Airlock, kept in sync</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><del><strong>Focus guard</strong></del> <code>2.0.0</code>: switching away from an unfinished focus (switch answer, or → on a queued idea) first asks whether it is done; "not yet" suggests parking the new idea, with a quieter "switch anyway". The question is skipped only when the new idea is clearly the same subject, judged on the machine (Chrome's local model when available, else word overlap). Never on capture. Can be turned off. <strong>Removed in 2.2.0</strong>: in real use the question got in the way. A finished focus is marked done with ✓ before; switch now makes the new idea the focus at once</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Unanswered capture parked</strong> <code>2.1.0</code>: with a focus running, a capture left 10 seconds without any sign from the user (key, pointer, scroll; a thin bar fills under "queue") goes to the queue, and so does one left behind when the popup closes (the service worker sees the last popup or wide view go). 2.2.0: 20 s, and the count no longer restarts on keys, pointer or scroll: only an answer stops it</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span><strong>Support page</strong> <code>2.2.0</code>: a contact form on the website (<code>docs/support.html</code>), sent through Web3Forms so the author's address appears nowhere; linked from the popup menu and the Options page</li>
+</ul>
+<p><strong>Exit condition:</strong> one or two features added, validated by usage, without inflating the UI to the point of losing the simplicity of the airlock.</p>
+<hr>
+<h2>Phase 5: Going public</h2>
+<p><strong>Status: not started</strong> (the site and the contact form already exist)</p>
+<p><strong>Entry condition:</strong> Phase 4 confirmed that the new features hold up and did not degrade the experience.</p>
+<p><strong>To do:</strong></p>
+<ul class="tasks">
+<li class="task"><span class="box" role="img" aria-label="not done"></span>Switch from "Unlisted" to "Public" on the Chrome Web Store</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span>Communicate on relevant channels (Product Hunt, Hacker News, r/productivity, ADHD communities, Twitter/X, LinkedIn)</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Simple presentation page</li>
+<li class="task done"><span class="box" role="img" aria-label="done">&#x2713;</span>Set up a feedback channel (GitHub issue tracker, contact form <code>2.2.0</code>)</li>
+</ul>
+<p><strong>Exit condition:</strong> a steady flow of installs and user feedback.</p>
+<hr>
+<h2>Phase 6: Structural evolutions (if the extension found its audience)</h2>
+<p><strong>Status: not started</strong></p>
+<p><strong>Entry condition:</strong> a significant, engaged user base plus recurring feedback justifying heavier work.</p>
+<p><strong>Possible directions</strong>, to be prioritised by actual demand:</p>
+<ul class="tasks">
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Optional cloud sync</strong> (strict opt-in) via a self-hosted backend or Supabase / PocketBase / other. Architecture: end-to-end encryption, to preserve the original privacy argument.</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Multi-device</strong>: mobile extension (installable PWA or native app), Firefox version, Safari version</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Integrations</strong>: Notion, Obsidian, Todoist (item import/export)</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Team mode</strong>: a shared queue for a pair working on the same project</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Public API</strong> to plug in other tools (n8n, Zapier-like)</li>
+<li class="task"><span class="box" role="img" aria-label="not done"></span><strong>Business model</strong>: freemium if cloud sync / multi-device / team mode are requested. The local core stays free forever.</li>
+</ul>
+<p><strong>None of these will be started without explicit, recurring user demand.</strong></p>
+<hr>
+<h2>Guiding principles (to keep in mind at all times)</h2>
+<p>1. <strong>The airlock must stay an airlock.</strong> If friction of use goes up, we've left the concept behind. 2. <strong>Local-first is non-negotiable</strong>, except with clear, encrypted opt-in. 3. <strong>No feature added in anticipation.</strong> We add when we have proof of need, not before. 4. <strong>If the author stops using the extension, everything stops.</strong> No zombie product. 5. <strong>The popup UI does not grow.</strong> Anything heavy goes on the Options page. 6. <strong>No telemetry, no analytics, no tracking.</strong> Not even "anonymised". That's the differentiating argument.</p>
+<hr>
+<h2>Informal project health indicators</h2>
+<p>To self-assess periodically, not to measure obsessively:</p>
+<ul>
+<li>Am I still using the extension?</li>
+<li>When I use it, do I gain time or clarity?</li>
+<li>When I open the code to change something, is it still understandable and light?</li>
+<li>Is user feedback more "I have something to report" (engagement) or "here's an idea" (distant curiosity)?</li>
+</ul>
+<p>If the answers degrade, roll back, simplify, or kill the project without remorse. Better a dead extension than a bloated one.</p>
+</div></main>
+<footer><div><span>Airlock · MIT licence</span>
+<a href="https://github.com/kiyomasanaki/airlock">github.com/kiyomasanaki/airlock</a></div></footer>
+</body>
+</html>

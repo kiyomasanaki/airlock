@@ -1,10 +1,10 @@
 # Publishing on the Chrome Web Store
 
-Phase 3 of the [roadmap](roadmap.md): what is in `docs/`, the blockers, the package,
+Phase 3 of the [roadmap](../docs/roadmap.md): what is in `docs/` and `notes/`, the blockers, the package,
 and the Store form field by field. Work through the blockers first: the Store rejects
 a submission that is missing any of them.
 
-## What is in `docs/`
+## What is in `docs/` (the website) and `notes/` (working files)
 
 | File | Purpose |
 |---|---|
@@ -13,9 +13,11 @@ a submission that is missing any of them.
 | `*.html`, `index.html` | Public pages built from the two files above, served by GitHub Pages |
 | `build.py` | Builds the HTML pages: `python3 docs/build.py` |
 | `fonts/` | JetBrains Mono (SIL Open Font License), self-hosted so the pages call no third party |
-| `store-listing.md` | Store listing copy, ready to paste |
-| `screenshots/` | The 5 Store screenshots (English) |
-| `roadmap.md` | Project roadmap and guiding constraints |
+| `roadmap.md` | Project roadmap, also built as `roadmap.html` |
+| `support.js` | Contact form of `support.html` (Web3Forms) |
+| `notes/store-listing.md` | Store listing copy, ready to paste (not on the website) |
+| `notes/screenshots/` | Store screenshots (not on the website) |
+| `notes/publishing.md` | This guide (not on the website) |
 
 The legal pages are edited in Markdown, then rebuilt: re-run `python3 docs/build.py`
 after any edit to them, and commit the result. Nothing in `docs/` goes into the
