@@ -2,7 +2,7 @@
 
 Copy to paste into the Store dashboard.
 
-Screenshots for the listing are in `releases/airlock-<version>-screenshots/en/` (1280×800 PNG, `fr/` for French): `1-capture`, `2-decision`, `4-wide-view`, `5-reminder`. Upload them in that order (the Store takes 5; `6-steps` and `7-languages` are spares). Promo tiles and the 128 px icon are in `store/`.
+Screenshots for the listing are in `releases/airlock-2.3.0-screenshots/en/` (1280×800 PNG, `fr/` for French): `1-capture`, `2-decision`, `3-tags`, `4-wide-view`, `5-reminder`. Upload them in that order (the Store takes 5; `6-steps` and `7-languages` are spares). Promo tiles and the 128 px icon are in `releases/airlock-2.3.0-screenshots/store/`.
 
 ---
 
@@ -47,11 +47,11 @@ Ctrl+Shift+E (Cmd+Shift+E on Mac) from any tab. Type the impulse. Enter.
 • If you already have a focus, Airlock asks the only question that matters: does this go first?
 
 Three possible answers:
-→ switch: the new impulse becomes the focus, the old one moves to the queue
+→ switch: the new impulse becomes the focus right away, the old one waits at the front of the queue
 → queue: it waits its turn, your current focus is preserved
 → drop: discarded, and that's perfectly fine
 
-Keys 1, 2 and 3 answer without touching the mouse. If you close the popup before answering, the impulse is kept and a "?" on the icon waits for you.
+Keys 1, 2 and 3 answer without touching the mouse. No answer after 20 seconds, or the popup closed? The impulse goes to the queue: nothing captured is ever lost.
 
 When you finish a focus, one click on ✓ archives it and the first queued item automatically takes its place. Misclicked? Every removal can be undone for a few seconds.
 
@@ -137,7 +137,7 @@ If Chrome's Enhanced Safe Browsing is turned on, you may see "This extension is 
 
 | Store field | Value |
 |---|---|
-| **Category** | Productivity |
+| **Category** | Productivity → Workflow & Planning |
 | **Language** | English (default) plus 19 translations, see "Listing in other languages" below. `_locales/` localises the name and short description for 18 of them (not Urdu: Chrome has no `ur` locale) |
 | **Single purpose** | Capture and prioritise user-entered focus items locally, in order to reduce context switching. |
 | **`storage` permission justification** | Persist the current focus, the priority queue and the history of completed items locally. No data is transmitted. |
@@ -188,11 +188,11 @@ Ctrl+Shift+E (Cmd+Shift+E sur Mac) depuis n'importe quel onglet. Tape l'impulsio
 • Si tu as déjà un focus, Airlock pose la seule question qui compte : est-ce que ça passe en premier ?
 
 Trois réponses possibles :
-→ je switch : la nouvelle impulsion devient le focus, l'ancien passe dans la file
+→ je switch : la nouvelle impulsion devient le focus tout de suite, l'ancien attend en tête de file
 → file d'attente : elle attend son tour, ton focus actuel est préservé
 → laisser tomber : écartée, et c'est très bien comme ça
 
-Les touches 1, 2 et 3 répondent sans toucher la souris. Si tu fermes le popup avant de répondre, l'impulsion est gardée et un « ? » t'attend sur l'icône.
+Les touches 1, 2 et 3 répondent sans toucher la souris. Pas de réponse après 20 secondes, ou popup fermé ? L'impulsion part dans la file : rien de capturé n'est jamais perdu.
 
 Quand tu termines un focus, un clic sur ✓ l'archive et la première idée de la file prend automatiquement sa place. Un clic de travers ? Chaque suppression peut être annulée pendant quelques secondes.
 
@@ -297,11 +297,11 @@ Airlock 在冲动和行动之间设置了一个缓冲区。它首先是为 ADHD 
 • 如果你已经有一个焦点，Airlock 会问唯一重要的问题：这个要排第一吗？
 
 三种可能的答案：
-→ 切换：新的念头成为焦点，旧的那个移入队列
+→ 切换：新的念头立刻成为焦点，旧的那个在队列最前面等待
 → 排队：它等待轮到自己，你当前的焦点保持不变
 → 搁置：放弃它，这完全没问题
 
-按键 1、2、3 可以不用鼠标就回答。如果你在回答前关闭了弹出窗口，念头会被保留，图标上的「?」会一直等着你。
+按键 1、2、3 可以不用鼠标就回答。20秒内没有回答，或者关闭了弹出窗口？念头会进入队列：捕捉到的内容永远不会丢失。
 
 当你完成一个焦点时，点击一下 ✓ 就能把它归档，队列中的第一项会自动接替它的位置。误点了？任何删除操作都可以在几秒内撤销。
 
@@ -406,11 +406,11 @@ Airlock विचार और काम के बीच एक बफर ज�
 • अगर पहले से एक फोकस है, तो Airlock सिर्फ एक सवाल पूछता है जो सच में मायने रखता है: क्या यह पहले आता है?
 
 तीन मुमकिन जवाब:
-→ स्विच: नया विचार फोकस बन जाता है, पुराना वाला कतार में चला जाता है
+→ स्विच: नया विचार तुरंत फोकस बन जाता है, पुराना वाला कतार के सबसे आगे इंतज़ार करता है
 → कतार: यह अपनी बारी का इंतज़ार करता है, तुम्हारा अभी का फोकस बना रहता है
 → छोड़ें: इसे छोड़ दिया जाता है, और यह बिल्कुल ठीक है
 
-कीज़ 1, 2 और 3 माउस छुए बिना जवाब देती हैं। अगर तुम जवाब देने से पहले पॉपअप बंद कर देते हो, तो विचार बचा रहता है और आइकन पर एक "?" तुम्हारा इंतज़ार करता है।
+कीज़ 1, 2 और 3 माउस छुए बिना जवाब देती हैं। 20 सेकंड में कोई जवाब नहीं, या पॉपअप बंद हो गया? विचार कतार में चला जाता है: जो भी कैप्चर हुआ, वह कभी नहीं खोता।
 
 जब तुम कोई फोकस पूरा करते हो, तो ✓ पर एक क्लिक उसे आर्काइव कर देता है और कतार में सबसे पहला आइटम खुद-ब-खुद उसकी जगह ले लेता है। गलती से क्लिक हो गया? हर डिलीट को कुछ सेकंड के लिए अनडू किया जा सकता है।
 
@@ -515,11 +515,11 @@ Ctrl+Shift+E (Cmd+Shift+E en Mac) desde cualquier pestaña. Escribe el impulso. 
 • Si ya tienes un foco, Airlock hace la única pregunta que importa: ¿esto pasa primero?
 
 Tres respuestas posibles:
-→ cambiar: el nuevo impulso se convierte en el foco, el anterior pasa a la cola
+→ cambiar: el nuevo impulso se convierte en el foco al instante, el anterior espera al frente de la cola
 → en cola: espera su turno, tu foco actual se mantiene
 → dejarlo: se descarta, y está perfectamente bien
 
-Las teclas 1, 2 y 3 responden sin tocar el ratón. Si cierras el popup antes de responder, el impulso se conserva y un "?" en el icono te espera.
+Las teclas 1, 2 y 3 responden sin tocar el ratón. ¿Sin respuesta tras 20 segundos, o popup cerrado? El impulso pasa a la cola: nada capturado se pierde nunca.
 
 Cuando terminas un foco, un clic en ✓ lo archiva y el primero de la cola ocupa automáticamente su lugar. ¿Clic equivocado? Cualquier eliminación se puede deshacer durante unos segundos.
 
@@ -624,11 +624,11 @@ Ctrl+Shift+E (أو Cmd+Shift+E على Mac) من أي علامة تبويب. اك
 • إذا كان لديك تركيز بالفعل، يسأل Airlock السؤال الوحيد المهم: هل تتقدّم على ما سبق؟
 
 ثلاث إجابات ممكنة:
-→ بدّل: تصبح الفكرة الجديدة التركيز، وينتقل التركيز القديم إلى الطابور
+→ بدّل: تصبح الفكرة الجديدة التركيز فورًا، وينتظر التركيز القديم في مقدمة الطابور
 → انتظار: تنتظر دورها، ويبقى تركيزك الحالي كما هو
 → اترك: تُهمَل، وهذا أمر طبيعي تمامًا
 
-المفاتيح 1 و2 و3 تجيب دون لمس الفأرة. إذا أغلقت النافذة المنبثقة قبل الإجابة، تبقى الفكرة محفوظة وتظهر علامة "؟" على الأيقونة في انتظارك.
+المفاتيح 1 و2 و3 تجيب دون لمس الفأرة. لا إجابة بعد 20 ثانية، أو أُغلقت النافذة المنبثقة؟ تنتقل الفكرة إلى الطابور: لا شيء تم تسجيله يُفقد أبدًا.
 
 عندما تُنهي تركيزًا، نقرة واحدة على ✓ تؤرشفه، ويأخذ العنصر الأول في الطابور مكانه تلقائيًا. ضغطت بالخطأ؟ يمكن التراجع عن كل حذف لبضع ثوانٍ.
 
@@ -733,11 +733,11 @@ Airlock ভাবনা আর কাজের মাঝে একটা বা�
 • আগে থেকে একটা ফোকাস থাকলে, Airlock একটাই আসল প্রশ্ন করে: এটা কি আগে যাবে?
 
 তিনটা সম্ভাব্য উত্তর:
-→ সুইচ: নতুন ভাবনাটা ফোকাস হয়ে যায়, পুরোনোটা সারিতে চলে যায়
+→ সুইচ: নতুন ভাবনাটা তখনই ফোকাস হয়ে যায়, পুরোনোটা সারির সামনে অপেক্ষা করে
 → সারি: এটা তার পালার জন্য অপেক্ষা করে, তোমার এখনকার ফোকাস অটুট থাকে
 → ছেড়ে দাও: এটা বাদ দেওয়া হয়, আর এটা একদম ঠিক আছে
 
-1, 2 আর 3 এই কি-গুলো মাউস না ছুঁয়েই উত্তর দেয়। উত্তর দেওয়ার আগে পপআপ বন্ধ করে দিলে, ভাবনাটা থেকে যায় আর আইকনে একটা "?" তোমার জন্য অপেক্ষা করে।
+1, 2 আর 3 এই কি-গুলো মাউস না ছুঁয়েই উত্তর দেয়। 20 সেকেন্ডে উত্তর না দিলে, বা পপআপ বন্ধ হয়ে গেলে? ভাবনাটা সারিতে চলে যায়: ধরে রাখা কিছুই কখনও হারায় না।
 
 তুমি একটা ফোকাস শেষ করলে, ✓-এ এক ক্লিক সেটা আর্কাইভ করে দেয় আর সারির প্রথম আইটেমটা আপনা-আপনি তার জায়গা নেয়। ভুল করে ক্লিক হয়ে গেল? যেকোনো মুছে ফেলা কয়েক সেকেন্ডের জন্য ফিরিয়ে আনা যায়।
 
@@ -842,11 +842,11 @@ Ctrl+Shift+E (Cmd+Shift+E no Mac) em qualquer aba. Digite o impulso. Enter.
 • Se você já tem um foco, o Airlock faz a única pergunta que importa: isso vem primeiro?
 
 Três respostas possíveis:
-→ trocar: o novo impulso se torna o foco, o antigo vai para a fila
+→ trocar: o novo impulso se torna o foco imediatamente, o antigo espera na frente da fila
 → fila: ele espera a vez, seu foco atual é preservado
 → deixar passar: descartado, e está tudo bem
 
-As teclas 1, 2 e 3 respondem sem tocar no mouse. Se você fechar o popup antes de responder, o impulso é mantido e um "?" no ícone espera por você.
+As teclas 1, 2 e 3 respondem sem tocar no mouse. Sem resposta depois de 20 segundos, ou popup fechado? O impulso vai para a fila: nada capturado se perde.
 
 Quando você termina um foco, um clique no ✓ o arquiva e o primeiro da fila assume automaticamente o lugar. Clicou errado? Qualquer remoção pode ser desfeita por alguns segundos.
 
@@ -951,11 +951,11 @@ Ctrl+Shift+E (Cmd+Shift+E на Mac) из любой вкладки. Напиши
 • Если фокус уже есть, Airlock задаёт единственный важный вопрос: идёт ли это первым?
 
 Три возможных ответа:
-→ переключить: новый импульс становится фокусом, старый уходит в очередь
+→ переключить: новый импульс сразу становится фокусом, старый ждёт в начале очереди
 → в очередь: он ждёт своей очереди, твой текущий фокус сохраняется
 → отложить: отброшено, и это совершенно нормально
 
-Клавиши 1, 2 и 3 отвечают без помощи мыши. Если ты закроешь всплывающее окно, не ответив, импульс сохранится, и значок «?» на иконке будет ждать тебя.
+Клавиши 1, 2 и 3 отвечают без помощи мыши. Нет ответа за 20 секунд, или окно закрыто? Импульс уходит в очередь: ничего захваченного не теряется.
 
 Когда ты заканчиваешь фокус, один клик по ✓ отправляет его в архив, и первый пункт очереди автоматически занимает его место. Промахнулся кликом? Любое удаление можно отменить в течение нескольких секунд.
 
@@ -1060,11 +1060,11 @@ Airlock خیال اور عمل کے درمیان ایک بفر زون رکھتا
 • اگر آپ کی پہلے سے کوئی توجہ ہے، تو Airlock وہ ایک ہی اہم سوال پوچھتا ہے: کیا یہ پہلے جائے؟
 
 تین ممکنہ جوابات:
-→ بدلیں: نیا خیال توجہ بن جاتا ہے، پرانا قطار میں چلا جاتا ہے
+→ بدلیں: نیا خیال فوراً توجہ بن جاتا ہے، پرانا قطار کے سب سے آگے انتظار کرتا ہے
 → قطار: یہ اپنی باری کا انتظار کرتا ہے، آپ کی موجودہ توجہ برقرار رہتی ہے
 → چھوڑ دیں: مسترد کر دیا جاتا ہے، اور یہ بالکل ٹھیک ہے
 
-چابیاں 1، 2 اور 3 ماؤس کو چھوئے بغیر جواب دیتی ہیں۔ اگر آپ جواب دینے سے پہلے پاپ اپ بند کر دیں، تو خیال محفوظ رہتا ہے اور آئیکن پر ایک "؟" آپ کا انتظار کرتا ہے۔
+چابیاں 1، 2 اور 3 ماؤس کو چھوئے بغیر جواب دیتی ہیں۔ 20 سیکنڈ میں کوئی جواب نہیں، یا پاپ اپ بند ہو گیا؟ خیال قطار میں چلا جاتا ہے: جو بھی محفوظ ہوا، وہ کبھی ضائع نہیں ہوتا۔
 
 جب آپ کسی توجہ کو ختم کرتے ہیں، تو ✓ پر ایک کلک اسے آرکائیو کر دیتا ہے اور قطار میں موجود پہلی چیز خود بخود اس کی جگہ لے لیتی ہے۔ غلطی سے کلک ہو گیا؟ ہر حذف کو چند سیکنڈ کے لیے واپس کیا جا سکتا ہے۔
 
@@ -1169,11 +1169,11 @@ Ctrl+Shift+E (Cmd+Shift+E di Mac) dari tab mana saja. Ketik idenya. Enter.
 • Jika kamu sudah punya fokus, Airlock mengajukan satu-satunya pertanyaan yang penting: apakah ini lebih penting?
 
 Tiga jawaban yang mungkin:
-→ ganti: impuls baru menjadi fokus, yang lama masuk ke antrean
+→ ganti: impuls baru langsung menjadi fokus, yang lama menunggu di depan antrean
 → antre: ia menunggu gilirannya, fokusmu saat ini tetap terjaga
 → lepas: dibuang, dan itu sama sekali tidak masalah
 
-Tombol 1, 2, dan 3 menjawab tanpa menyentuh mouse. Jika kamu menutup popup sebelum menjawab, impuls tetap tersimpan dan tanda "?" di ikon menunggumu.
+Tombol 1, 2, dan 3 menjawab tanpa menyentuh mouse. Tidak ada jawaban setelah 20 detik, atau popup ditutup? Impuls masuk ke antrean: tidak ada yang ditangkap akan pernah hilang.
 
 Saat kamu menyelesaikan sebuah fokus, satu klik pada ✓ mengarsipkannya dan item pertama di antrean otomatis mengambil alih. Salah klik? Setiap penghapusan bisa diurungkan selama beberapa detik.
 
@@ -1278,11 +1278,11 @@ Ctrl+Shift+E (Cmd+Shift+E auf dem Mac) aus jedem Tab. Den Impuls eintippen. Ente
 • Hast du schon einen Fokus, stellt Airlock die einzige Frage, die zählt: geht das vor?
 
 Drei mögliche Antworten:
-→ wechseln: der neue Impuls wird zum Fokus, der alte wandert in die Warteschlange
+→ wechseln: der neue Impuls wird sofort zum Fokus, der alte wartet vorn in der Warteschlange
 → einreihen: er wartet, bis er an der Reihe ist, dein aktueller Fokus bleibt erhalten
 → loslassen: verworfen, und das ist völlig in Ordnung
 
-Die Tasten 1, 2 und 3 beantworten das ohne die Maus. Schließt du das Popup, bevor du antwortest, bleibt der Impuls erhalten, und ein „?“ auf dem Symbol wartet auf dich.
+Die Tasten 1, 2 und 3 beantworten das ohne die Maus. Keine Antwort nach 20 Sekunden, oder das Popup geschlossen? Der Impuls wandert in die Warteschlange: Nichts Erfasstes geht je verloren.
 
 Beendest du einen Fokus, archiviert ein Klick auf ✓ ihn, und der erste Eintrag der Warteschlange nimmt automatisch seinen Platz ein. Falsch geklickt? Jede Entfernung lässt sich ein paar Sekunden lang rückgängig machen.
 
@@ -1387,11 +1387,11 @@ Airlock は衝動と行動の間にバッファーゾーンを設けます。こ
 • すでにフォーカスがある場合、Airlock はたった一つの重要な質問をします：これを先にする？
 
 3つの答えがあります：
-→ 切り替え：新しい思いつきがフォーカスになり、古いものはキューに移動する
+→ 切り替え：新しい思いつきがすぐにフォーカスになり、古いものはキューの先頭で待つ
 → キュー：順番を待ち、現在のフォーカスはそのまま保たれる
 → 保留：見送る、それで全く問題ない
 
-キー 1、2、3 でマウスを使わずに答えられます。答える前にポップアップを閉じても、思いつきは保存され、アイコンの「？」があなたを待っています。
+キー 1、2、3 でマウスを使わずに答えられます。20秒以内に答えがない、またはポップアップを閉じた場合は、思いつきはキューに移動します：取り込んだものが失われることは一度もありません。
 
 フォーカスを完了したら、✓ をワンクリックするとアーカイブされ、キューの最初の項目が自動的にその場所を引き継ぎます。間違ってクリックした？どの削除も数秒以内なら元に戻せます。
 
@@ -1496,11 +1496,11 @@ Ctrl+Shift+E (Cmd+Shift+E kwenye Mac) kutoka kichupo chochote. Andika wazo. Ente
 • Kama una lengo tayari, Airlock huuliza swali pekee linalohusika: je hili litangulie?
 
 Majibu matatu yanayowezekana:
-→ badili: wazo jipya linakuwa lengo, lile la zamani linahamia kwenye foleni
+→ badili: wazo jipya linakuwa lengo papo hapo, la zamani linasubiri mstari wa mbele wa foleni
 → wekea foleni: linasubiri zamu yake, lengo lako la sasa linabaki
 → acha: linapuuzwa, na hilo ni sawa kabisa
 
-Vitufe 1, 2 na 3 hujibu bila kugusa kipanya. Ukifunga dirisha-ibukizi kabla ya kujibu, wazo linahifadhiwa na alama ya "?" kwenye ikoni inakusubiri.
+Vitufe 1, 2 na 3 hujibu bila kugusa kipanya. Hakuna jibu baada ya sekunde 20, au dirisha-ibukizi limefungwa? Wazo linahamia kwenye foleni: hakuna kilichonaswa kinachopotea.
 
 Unapokamilisha lengo, mbofyo mmoja kwenye ✓ hulihifadhi kwenye kumbukumbu, na kipengele cha kwanza kwenye foleni hukichukua nafasi yake kiotomatiki. Umebonyeza kimakosa? Kila ufutaji unaweza kutenduliwa kwa sekunde chache.
 
@@ -1605,11 +1605,11 @@ Airlock कल्पना आणि कृती यांच्यामध्
 • आधीच एक फोकस असेल, तर Airlock फक्त एकच खरा प्रश्न विचारतो: ही आधी घ्यायची का?
 
 तीन शक्य उत्तरं:
-→ स्विच: नवी कल्पना फोकस बनते, जुनी रांगेत जाते
+→ स्विच: नवी कल्पना लगेच फोकस बनते, जुनी रांगेच्या पुढे वाट बघते
 → रांग: ती तिची वेळ येण्याची वाट बघते, तुझा सध्याचा फोकस तसाच राहतो
 → सोडून दे: ती सोडून दिली जाते, आणि ते अगदी ठीक आहे
 
-1, 2 आणि 3 या की माउसला न शिवता उत्तर देतात. उत्तर देण्याआधी तू पॉपअप बंद केलं, तर कल्पना साठवली जाते आणि आयकॉनवर एक "?" तुझी वाट बघतो.
+1, 2 आणि 3 या की माउसला न शिवता उत्तर देतात. 20 सेकंदांत उत्तर नाही, किंवा पॉपअप बंद केलं? कल्पना रांगेत जाते: जे टिपलं आहे ते कधीही हरवत नाही.
 
 तू एक फोकस पूर्ण करतोस तेव्हा, ✓ वर एक क्लिक तो आर्काइव्ह करतो आणि रांगेतला पहिला आयटम आपोआप त्याची जागा घेतो. चुकून क्लिक झालं? प्रत्येक काढलेली गोष्ट काही सेकंदांसाठी पूर्ववत केली जाऊ शकते.
 
@@ -1714,11 +1714,11 @@ Airlock ప్రేరణకు మరియు చర్యకు మధ్య
 • నీకు ఇప్పటికే ఫోకస్ ఉంటే, Airlock ముఖ్యమైన ఒక్క ప్రశ్న అడుగుతుంది: ఇది ముందు వెళ్తుందా?
 
 మూడు సాధ్యమైన సమాధానాలు:
-→ మారు: కొత్త ప్రేరణ ఫోకస్‌గా మారుతుంది, పాతది వరుసకు వెళుతుంది
+→ మారు: కొత్త ప్రేరణ వెంటనే ఫోకస్‌గా మారుతుంది, పాతది వరుస ముందు వేచి ఉంటుంది
 → వరుస: అది తన వంతు కోసం వేచి ఉంటుంది, నీ ఇప్పటి ఫోకస్ అలాగే ఉంటుంది
 → వదులు: పక్కన పెట్టబడుతుంది, అది పూర్తిగా బాగానే ఉంది
 
-1, 2 మరియు 3 కీలు మౌస్ తాకకుండా సమాధానం ఇస్తాయి. సమాధానం చెప్పకముందే పాప్అప్‌ను మూసేస్తే, ప్రేరణ ఉంచబడుతుంది మరియు ఐకాన్‌పై ఒక "?" నీ కోసం వేచి ఉంటుంది.
+1, 2 మరియు 3 కీలు మౌస్ తాకకుండా సమాధానం ఇస్తాయి. 20 సెకన్లలో సమాధానం లేకపోతే, లేదా పాప్అప్‌ను మూసేస్తే? ప్రేరణ వరుసలోకి వెళుతుంది: సంగ్రహించినది ఎప్పుడూ పోదు.
 
 నువ్వు ఒక ఫోకస్‌ను ముగించినప్పుడు, ✓పై ఒక క్లిక్ దాన్ని ఆర్కైవ్ చేస్తుంది, వరుసలో మొదటిది తనంతట తానే దాని స్థానం తీసుకుంటుంది. పొరపాటున క్లిక్ చేశావా? ప్రతి తొలగింపును కొన్ని సెకన్ల పాటు రద్దు చేయవచ్చు.
 
@@ -1823,11 +1823,11 @@ Herhangi bir sekmeden Ctrl+Shift+E (Mac'te Cmd+Shift+E). Dürtüyü yaz. Enter.
 • Zaten bir odağın varsa, Airlock önemli olan tek soruyu sorar: bu öne mi geçsin?
 
 Üç olası cevap:
-→ geç: yeni dürtü odak olur, eski odak sıraya taşınır
+→ geç: yeni dürtü hemen odak olur, eski odak sıranın önünde bekler
 → sıraya al: sırasını bekler, şu anki odağın korunur
 → bırak: vazgeçilir, ve bu tamamen normaldir
 
-1, 2 ve 3 tuşları fareye dokunmadan cevap verir. Cevaplamadan popup'ı kapatırsan, dürtü saklanır ve ikonda bir "?" seni bekler.
+1, 2 ve 3 tuşları fareye dokunmadan cevap verir. 20 saniye içinde cevap yoksa, ya da popup kapatılırsa? Dürtü sıraya geçer: yakalanan hiçbir şey asla kaybolmaz.
 
 Bir odağı bitirdiğinde, ✓ üzerine bir tıklama onu arşivler ve sıradaki ilk öğe otomatik olarak onun yerini alır. Yanlış tıkladın mı? Her silme işlemi birkaç saniye için geri alınabilir.
 
@@ -1932,11 +1932,11 @@ Airlock தூண்டுதலுக்கும் செயலுக்க�
 • உனக்கு ஏற்கனவே ஒரு கவனம் இருந்தால், Airlock ஒரே முக்கியமான கேள்வியைக் கேட்கிறது: இது முதலில் செல்லுமா?
 
 மூன்று சாத்தியமான பதில்கள்:
-→ மாறு: புதிய தூண்டுதல் கவனமாகிறது, பழையது வரிசைக்குச் செல்கிறது
+→ மாறு: புதிய தூண்டுதல் உடனடியாகக் கவனமாகிறது, பழையது வரிசையின் முன்னணியில் காத்திருக்கிறது
 → வரிசை: அது தன் முறைக்காகக் காத்திருக்கிறது, உன் இப்போதைய கவனம் பாதுகாக்கப்படுகிறது
 → விடு: நிராகரிக்கப்படுகிறது, அது முற்றிலும் நல்லதே
 
-1, 2 மற்றும் 3 விசைகள் மவுஸைத் தொடாமல் பதிலளிக்கின்றன. பதிலளிப்பதற்கு முன் பாப்அப்பை மூடினால், தூண்டுதல் வைக்கப்படும், ஐகானில் ஒரு "?" உனக்காகக் காத்திருக்கும்.
+1, 2 மற்றும் 3 விசைகள் மவுஸைத் தொடாமல் பதிலளிக்கின்றன. 20 விநாடிகளில் பதில் இல்லையா, அல்லது பாப்அப் மூடப்பட்டதா? தூண்டுதல் வரிசைக்குச் செல்கிறது: பிடிக்கப்பட்டது எதுவும் ஒருபோதும் இழக்கப்படாது.
 
 நீ ஒரு கவனத்தை முடிக்கும்போது, ✓ மீது ஒரு கிளிக் அதை காப்பகப்படுத்துகிறது, வரிசையில் முதலில் உள்ளது தானாக அதன் இடத்தை எடுக்கும். தவறாக கிளிக் செய்தாயா? ஒவ்வொரு நீக்கமும் சில வினாடிகளுக்கு திரும்பப்பெறப்படலாம்.
 
@@ -2041,11 +2041,11 @@ Ctrl+Shift+E (Cmd+Shift+E trên Mac) từ bất kỳ tab nào. Nhập ý tưởn
 • Nếu bạn đã có một tiêu điểm, Airlock chỉ hỏi một câu quan trọng duy nhất: việc này có nên làm trước không?
 
 Ba câu trả lời có thể:
-→ chuyển: ý tưởng mới trở thành tiêu điểm, ý tưởng cũ chuyển vào hàng đợi
+→ chuyển: ý tưởng mới trở thành tiêu điểm ngay lập tức, ý tưởng cũ chờ ở đầu hàng đợi
 → xếp hàng: nó chờ đến lượt, tiêu điểm hiện tại của bạn vẫn được giữ nguyên
 → bỏ qua: bị gạt bỏ, và điều đó hoàn toàn bình thường
 
-Các phím 1, 2 và 3 trả lời mà không cần chạm vào chuột. Nếu bạn đóng popup trước khi trả lời, ý tưởng vẫn được giữ lại, và một dấu "?" trên biểu tượng sẽ chờ bạn.
+Các phím 1, 2 và 3 trả lời mà không cần chạm vào chuột. Không trả lời sau 20 giây, hoặc đóng popup? Ý tưởng chuyển vào hàng đợi: không gì đã ghi lại từng bị mất.
 
 Khi bạn hoàn thành một tiêu điểm, một cú nhấp vào ✓ sẽ lưu nó vào lịch sử, và mục đầu tiên trong hàng đợi sẽ tự động thay vào vị trí đó. Nhấp nhầm? Mọi thao tác xoá đều có thể hoàn tác trong vài giây.
 
@@ -2150,11 +2150,11 @@ Airlock는 충동과 행동 사이에 완충 구역을 둡니다. 이는 먼저 
 • 이미 포커스가 있다면, Airlock는 단 하나의 중요한 질문을 합니다: 이게 먼저일까요?
 
 세 가지 가능한 답:
-→ 전환: 새 충동이 포커스가 되고, 이전 것은 대기열로 이동합니다
+→ 전환: 새 충동이 즉시 포커스가 되고, 이전 것은 대기열 맨 앞에서 기다립니다
 → 대기열: 차례를 기다리고, 현재 포커스는 그대로 유지됩니다
 → 보류: 흘려보내요, 그래도 전혀 괜찮습니다
 
-1, 2, 3 키로 마우스 없이 답할 수 있습니다. 답하기 전에 팝업을 닫아도 충동은 그대로 저장되고, 아이콘의 "?"가 당신을 기다립니다.
+1, 2, 3 키로 마우스 없이 답할 수 있습니다. 20초 안에 답하지 않거나 팝업을 닫으면, 충동은 대기열로 이동합니다: 포착된 것은 결코 사라지지 않습니다.
 
 포커스를 끝내면, ✓를 한 번 클릭하면 보관되고 대기열의 첫 항목이 자동으로 그 자리를 대신합니다. 잘못 클릭했나요? 모든 삭제는 몇 초 동안 취소할 수 있습니다.
 
