@@ -99,9 +99,11 @@ scope of a build-step-free extension. To redo them after a UI change:
 
 ### Icons and promotional image
 
-- The roadmap calls for final icons validated at 16px; the current ones are
-  placeholders. The Store also wants a dedicated 128×128 listing icon
-  (`icons/icon128.png` can serve meanwhile).
+- Icons (2.3.1, vortex): `icons/icon{16,32,48,128,256,512}.png`, made from a
+  1024 px master. 128 and up are the plain artwork; 16, 32 and 48 are clipped to
+  the disc (no stray particles or glitch streaks) with a little more colour and
+  contrast so they still read in the toolbar. The Store listing icon is
+  `icons/icon128.png`.
 - Promotional image 440×280: optional, only needed to be featured.
 
 ### Cross-OS testing
