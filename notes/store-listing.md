@@ -2,7 +2,7 @@
 
 Copy to paste into the Store dashboard.
 
-Screenshots for the listing are in `releases/airlock-2.3.0-screenshots/en/` (1280×800 PNG, `fr/` for French): `1-capture`, `2-decision`, `3-tags`, `4-wide-view`, `5-reminder`. Upload them in that order (the Store takes 5; `6-steps` and `7-languages` are spares). Promo tiles and the 128 px icon are in `releases/airlock-2.3.0-screenshots/store/`.
+Screenshots for the listing are in `releases/airlock-2.3.1-screenshots/en/` (1280×800 PNG, `fr/` for French): `1-capture`, `2-decision`, `3-tags`, `4-wide-view`, `5-reminder`. Upload them in that order (the Store takes 5; `7-languages` is a spare). Promo tiles and the 128 px Store icon are in `releases/airlock-2.3.1-screenshots/store/`.
 
 ---
 
