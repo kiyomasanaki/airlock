@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="wTitle">Airlock · Wide view</title>
+<script src="../js/theme.js"></script>
+<script src="../js/state.js"></script>
+<script src="../js/i18n.js"></script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/popup.css">
+<link rel="stylesheet" href="../css/wide.css">
+</head>
+<!-- Same ids as pages/popup.html: js/popup.js drives both, data-view="wide"
+     turns off what only makes sense in the popup (ten-idea cap, 600 px limit). -->
+<body data-view="wide">
+
+<div class="wide">
+  <div class="topbar">
+    <button class="theme-toggle lang-toggle" id="btnLang" aria-expanded="false" aria-controls="langPanel">
+      <img class="flag" id="langFlag" src="../icons/flags/gb.svg" alt="">
+    </button>
+    <div class="brand"><img src="../icons/icon48.png" alt="">Airlock</div>
+    <button class="theme-toggle" id="btnTheme" aria-expanded="false" aria-controls="themePanel" title="theme" aria-label="choose the theme" data-i18n-title="themeToggleTitle" data-i18n-aria-label="themeToggleAria">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <!-- theme and language pickers: unfold in the flow, under the top bar -->
+  <section class="theme-panel" id="themePanel" hidden aria-labelledby="themePanelTitle">
+    <div class="section-title" id="themePanelTitle" data-i18n="themePanelTitle">Theme</div>
+    <div class="theme-grid" id="themeGrid" role="group" aria-labelledby="themePanelTitle"></div>
+    <div class="theme-more"><button class="theme-auto" id="themeAuto" aria-pressed="false" data-i18n="themeAuto">follow the system</button><button class="theme-link" id="themePageLink" data-i18n="themePageLink">see them large</button></div>
+  </section>
+  <section class="lang-panel" id="langPanel" hidden aria-labelledby="langPanelTitle">
+    <div class="section-title" id="langPanelTitle" data-i18n="langPanelTitle">Interface language</div>
+    <div class="lang-grid" id="langGrid" role="group" aria-labelledby="langPanelTitle"></div>
+  </section>
+
+  <div class="wide-grid">
+    <div class="wide-side">
+      <div class="focus-bar card">
+        <div class="focus-main">
+          <div class="focus-label"><span class="dot idle" id="dot"></span><span data-i18n="currentFocus">current focus</span></div>
+          <div class="focus-text empty" id="focusText"></div>
+          <div class="next-step" id="nextStep" hidden></div>
+        </div>
+        <div class="focus-btns">
+          <button class="btn-x" id="btnDone" title="done" aria-label="mark the focus as done" data-i18n-title="doneTitle" data-i18n-aria-label="doneAria">✓</button>
+          <button class="btn-x" id="btnEditFocus" title="edit" aria-label="edit" data-i18n-title="edit" data-i18n-aria-label="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg></button>
+        </div>
+      </div>
+
+      <div class="capture-row">
+        <input type="text" id="input" placeholder="capture the impulse..." autofocus maxlength="500" aria-label="capture an impulse" data-i18n-placeholder="capturePlaceholder" data-i18n-aria-label="captureAria" />
+        <button class="btn-capture" id="btnAdd" title="capture" aria-label="capture" data-i18n-title="captureBtn" data-i18n-aria-label="captureBtn">+</button>
+      </div>
+      <div class="hint" id="hint"></div>
+
+      <div class="decision card" id="decision" role="group" aria-labelledby="decisionQ">
+        <div class="decision-q" id="decisionQ"></div>
+        <div class="decision-btns">
+          <button class="btn-d switch" id="btnGo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
+            <span data-i18n="btnSwitch">switch</span>
+            <span class="key" aria-hidden="true">1</span>
+          </button>
+          <button class="btn-d queue" id="btnQueue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span data-i18n="btnQueue">queue</span>
+            <span class="key" aria-hidden="true">2</span>
+          </button>
+          <button class="btn-d drop" id="btnDrop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+            <span data-i18n="btnDrop">drop</span>
+            <span class="key" aria-hidden="true">3</span>
+          </button>
+        </div>
+      </div>
+
+
+      <div id="doneSection" style="display:none">
+        <div class="section-title" data-i18n="doneToday">done today</div>
+        <div id="done"></div>
+      </div>
+
+      <div class="footer">
+        <button id="btnMethod" title="break the focus into small concrete steps" data-i18n-title="methodTitle"><span class="emo" aria-hidden="true">🪜</span><span data-i18n="methodBtn">action plan</span></button>
+        <button id="btnWide" class="wide-only-hide" data-i18n-title="wideBtnTitle"><span class="emo" aria-hidden="true">🖥️</span><span data-i18n="wideBtn">wide view</span></button>
+        <button id="btnSupport"><span class="emo" aria-hidden="true">💬</span><span data-i18n="supportBtn">support</span></button>
+        <button id="btnThemeMenu" aria-expanded="false" aria-controls="themePanel" data-i18n-aria-label="themeMenuAria"><span class="emo" aria-hidden="true">🎨</span><span data-i18n="themeMenuBtn">theme</span></button>
+        <button id="btnAbout"><span class="emo" aria-hidden="true">✨</span><span data-i18n="aboutBtn">credits</span></button>
+        <button id="btnReset"><span class="emo" aria-hidden="true">🔄</span><span data-i18n="resetBtn">reset</span></button>
+      </div>
+    </div>
+
+    <div class="wide-main">
+      <div class="section-title" data-i18n="queueTitle">priority queue</div>
+      <div class="tag-filter" id="tagFilter" hidden><span id="tagFilterText"></span><button id="tagFilterClear" data-i18n="tagFilterClear">show all</button></div>
+      <div id="queue"></div>
+      <button class="queue-more" id="queueMore" hidden></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="btnUndo" data-i18n="undo">undo</button>
+  </div>
+</div>
+
+<script src="../js/popup.js"></script>
+</body>
+</html>

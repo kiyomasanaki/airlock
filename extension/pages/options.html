@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title data-i18n="optTitle">Airlock · Options</title>
+<script src="../js/theme.js"></script>
+<script src="../js/state.js"></script>
+<script src="../js/i18n.js"></script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/options.css">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand"><img src="../icons/icon32.png" alt="">Airlock</div>
+  <h1 class="display" data-i18n="optTitle">Airlock · Options</h1>
+  <div class="subtitle" data-i18n="optSubtitle">Réglages et données. Le popup reste volontairement minimal : tout le reste est ici.</div>
+
+  <section class="card">
+    <div class="card-title" id="langTitle" data-i18n="optLangTitle">Langue</div>
+    <div class="card-desc" data-i18n="optLangDesc">Langue de l'interface : popup, carte de rappel, étapes et infobulle de l'icône. Le changement s'applique tout de suite, sans recharger.</div>
+    <div class="row">
+      <select id="selLang" aria-labelledby="langTitle">
+        <option value="auto" data-i18n="optLangAuto">Automatique (langue du navigateur)</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title" data-i18n="optThemeTitle">Theme</div>
+    <div class="card-desc" data-i18n="optThemeDesc">Four looks, two light and two dark, or follow the system. Only Airlock's pages change.</div>
+    <div class="row"><a class="btn" href="themes.html" data-i18n="optThemeBtn">Choose the theme</a></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title" data-i18n="optShortcutTitle">Raccourci clavier</div>
+    <div class="card-desc" data-i18n-html="optShortcutDesc">Raccourci actuel : <kbd id="currentShortcut">…</kbd>. Pour le modifier, ça se passe dans les réglages d'extensions de Chrome. Dans le sas, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> répondent switch / file / laisser tomber sans la souris.</div>
+    <div class="shortcut-warning callout" id="shortcutWarning" hidden>
+      <span data-i18n-html="optShortcutWarning"><b>Aucun raccourci n'est assigné à Airlock.</b> Chrome n'a pas pu lui donner <kbd id="suggestedShortcut">…</kbd> : la combinaison est sans doute déjà prise par Chrome, une autre extension ou une application. Choisis une combinaison libre avec le bouton ci-dessous. L'extension fonctionne : en attendant, un clic sur son icône ouvre le sas.</span>
+      <label class="dismiss"><input type="checkbox" id="chkShortcutDismiss"> <span data-i18n="optShortcutDismiss">Ne plus afficher l'alerte (badge « ! » sur l'icône)</span></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnShortcut" data-i18n="optShortcutBtn">Ouvrir chrome://extensions/shortcuts</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span data-i18n="optEverywhereTitle">Rappel du focus sur tous les sites</span> <span class="pill off" id="everywhereState">…</span></div>
+    <div class="card-desc" data-i18n="optEverywhereDesc">Par défaut, la carte qui rappelle ton focus n'apparaît que sur claude.ai. Active-la partout pour la retrouver là où l'attention s'échappe vraiment : mails, réseaux, vidéos, recherche. Elle n'apparaît que si un focus est défini, se ferme d'un clic, et ne lit jamais le contenu des pages. Chrome te demandera l'accès aux sites : c'est ce qui permet d'afficher la carte, rien d'autre.</div>
+    <div class="row">
+      <button id="btnEverywhere" class="btn btn-primary">Activer sur tous les sites</button>
+    </div>
+    <div class="status" id="everywhereStatus"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title" data-i18n="optDataTitle">Export / Import</div>
+    <div class="card-desc" data-i18n="optDataDesc">Tes données restent 100% locales. L'export (focus, file, historique daté, étapes) sert de sauvegarde ou de transfert manuel vers une autre machine.</div>
+    <div class="row">
+      <button class="btn" id="btnExport" data-i18n="optExport">Exporter en JSON</button>
+      <button class="btn" id="btnImportTrigger" data-i18n="optImport">Importer un JSON</button>
+      <input type="file" id="fileImport" accept="application/json,.json">
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title" data-i18n="optHistoryTitle">Historique complet : fait</div>
+    <div id="doneList"><div class="empty" data-i18n="loading">chargement…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title" data-i18n="supportHeading">Support</div>
+    <div class="card-desc" data-i18n="optSupportDesc"></div>
+    <div class="row">
+      <button class="btn" id="btnSupport" data-i18n="optSupportBtn">Open the support page</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title" data-i18n="optAboutTitle">About</div>
+    <div class="card-desc" data-i18n="optAboutDesc"></div>
+    <div class="row">
+      <button class="btn" id="btnAbout" data-i18n="optAboutBtn">Open the credits</button>
+    </div>
+  </section>
+
+  <footer data-i18n="optFooter">Airlock : stockage 100% local, aucun serveur, aucune télémétrie.</footer>
+</div>
+
+<script src="../js/options.js"></script>
+</body>
+</html>

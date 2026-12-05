@@ -1,0 +1,202 @@
+/* Airlock 3.0 - colours of the small controls and the capture field's
+ * living outline.
+ *
+ * NOTE: the outline loops forever, against the "no looping animation" rule of
+ * docs/roadmap.md, asked for explicitly by the author. prefers-reduced-motion
+ * still stops it (rule in tokens.css). "drop" stays neutral grey.
+ */
+
+:root { --danger: #c4161c; --go: var(--ok); }
+:root[data-theme="dark"] { --danger: #ff6b6e; }
+
+/* queue row and focus buttons: green arrow, blue pen, red cross */
+.btn-x.go { color: var(--go); border-color: color-mix(in srgb, var(--go) 45%, transparent); }
+.btn-x[data-act="edit"], #btnEditFocus { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 35%, transparent); }
+.btn-x.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+
+/* capture field: a rainbow outline turning around it, with its glow */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.capture-row { position: relative; isolation: isolate; }
+.capture-row::before, .capture-row::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  inset-block: 0; inset-inline-start: 0; inset-inline-end: 60px;
+  border-radius: var(--pill);
+  background: conic-gradient(from var(--spin), #ff4d6d, #ff9f1c, #ffe14d, #3ee38a, #2ee6e6, #4c8dff, #b45cff, #ff4d6d);
+  animation: airlock-spin 4s linear infinite;
+}
+/* the ring: masked to a 2 px outline */
+.capture-row::before {
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* the glow: the same colours, blurred behind the field */
+.capture-row::after { inset-block: 3px; inset-inline-start: 3px; inset-inline-end: 63px; filter: blur(10px); opacity: .5; z-index: -1; }
+#input { position: relative; z-index: 1; border-color: transparent; margin: 2px; height: 44px; }
+#input:focus { border-color: transparent; box-shadow: var(--neo-in); }
+@keyframes airlock-spin { to { --spin: 360deg; } }
+
+/* focus card: the next step spans the whole card width; the check / edit
+   buttons sit beside the label and the title only */
+.focus-bar { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: start; }
+.focus-main { display: contents; }
+.focus-label, .focus-text { grid-column: 1; }
+.focus-btns { grid-column: 2; grid-row: 1 / span 2; flex-direction: row; }
+.next-step { grid-column: 1 / -1; }
+
+/* queue row buttons: more air between arrow, pen and cross */
+.qbtns { gap: 8px; }
+
+/* queue rows line up with the three answers above (same inset as the
+   decision buttons inside their card) */
+#queue .queue-item, .queue-more { margin-inline: 17px; }
+
+/* answer colours: switch = success green, queue = info blue */
+:root[data-theme="light"] {
+  --switch-grad: linear-gradient(135deg, #17853f, #0f6a31);
+  --switch-ink: #ffffff;
+  --switch-glow: 0 0 0 1px rgba(21, 128, 61, .35), 0 6px 18px rgba(21, 128, 61, .30);
+  --queue: #1d5bd8;
+  --queue-soft: rgba(29, 91, 216, .07);
+  --queue-line: rgba(29, 91, 216, .40);
+  --glow-q: 0 4px 12px rgba(29, 91, 216, .15);
+}
+:root[data-theme="dark"] {
+  --switch-grad: linear-gradient(135deg, #5ee69a, #22c55e);
+  --switch-ink: #04140a;
+  --switch-glow: 0 0 0 1px rgba(62, 227, 138, .5), 0 0 18px rgba(62, 227, 138, .35), 0 0 40px rgba(62, 227, 138, .12);
+  --queue: #6aa8ff;
+  --queue-soft: rgba(106, 168, 255, .07);
+  --queue-line: rgba(106, 168, 255, .42);
+  --glow-q: 0 0 14px rgba(106, 168, 255, .22);
+}
+.btn-d.switch {
+  color: var(--switch-ink);
+  box-shadow: var(--switch-glow);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .28), transparent 50%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, .16) 0 1px, transparent 1px 3px),
+    var(--switch-grad);
+}
+
+/* the "+" key: its colour drifts very slowly and softly around the accent */
+.btn-capture { animation: airlock-drift 9s ease-in-out infinite alternate; }
+@keyframes airlock-drift {
+  0%   { filter: hue-rotate(-18deg) saturate(1.05); }
+  50%  { filter: hue-rotate(14deg) saturate(1.12); }
+  100% { filter: hue-rotate(38deg) saturate(1.05); }
+}
+
+/* compact: tighter margins and paddings everywhere, more room for content */
+body { padding: 10px 12px 10px; }
+.topbar { margin-bottom: 10px; }
+.focus-bar { padding: 12px 12px 12px 13px; margin-bottom: 10px; column-gap: 10px; }
+.next-step { margin-top: 8px; padding: 7px 10px; }
+.capture-row { gap: 8px; }
+.hint { margin: 5px 2px 2px; }
+.decision.visible, .decision.typing { padding: 12px; margin-top: 10px; }
+.decision-q { margin-bottom: 9px; }
+.decision-btns { gap: 8px; }
+.btn-d { min-height: 40px; padding-inline: 12px 7px; }
+.section-title { margin: 12px 0 6px; }
+/* queue rows keep lining up with the answers: card padding 12 + border 1 */
+#queue .queue-item, .queue-more { margin-inline: 13px; }
+.queue-item { margin-bottom: 7px; padding-block: 5px; padding-inline: 20px 5px; }
+.queue-item::before { inset-inline-start: 6px; }
+.qbtns { gap: 6px; }
+.footer { margin-top: 10px; padding-top: 8px; }
+/* the reliefs stay deep but spread a little less, so the tighter edges do
+   not cut them */
+:root[data-theme="dark"], :root[data-theme="light"] {
+  --neo-out: 8px 8px 18px var(--sh-dark), -7px -7px 16px var(--sh-light);
+  --neo-out-sm: 5px 5px 10px var(--sh-dark), -4px -4px 9px var(--sh-light);
+}
+/* check / edit float in the top-end corner, so the label row does not grow
+   to their height; label and title keep clear of them */
+.focus-bar { display: block; }
+.focus-btns { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; z-index: 1; gap: 6px; }
+.focus-label { padding-inline-end: 80px; min-height: 16px; }
+.focus-text { padding-inline-end: 70px; }
+
+/* answers 1 / 2 / 3: plain, no texture, and smaller */
+.btn-d.switch { background-image: var(--switch-grad); }
+.btn-d.queue, .btn-d.drop { background-image: none; }
+.btn-d .key, .btn-d.switch .key { background-image: none; }
+.btn-d.switch .key { background-color: rgba(255, 255, 255, .2); }
+.decision-btns { gap: 6px; }
+.btn-d { min-height: 32px; padding-inline: 11px 5px; gap: 8px; font-size: 12.5px; border-radius: 10px; }
+.btn-d svg { width: 14px; height: 14px; }
+.btn-d .key { min-width: 20px; height: 20px; font-size: 10.5px; }
+.btn-d.queue.auto::after { height: 2px; }
+.decision-q { font-size: 12.5px; }
+.decision-q b { font-size: 14px; }
+
+/* queue rows: the text gets all the room. At the end of the row, flush with
+   the rounded edge: the arrow takes the full height, edit and delete share
+   the height one above the other. */
+.queue-item {
+  align-items: stretch; gap: 8px;
+  min-height: 46px; padding-block: 0; padding-inline-end: 0;
+  overflow: hidden;
+}
+.queue-item .qnum, .queue-item .qtext { align-self: center; padding-block: 7px; }
+.qbtns {
+  display: grid; grid-template-columns: 36px 30px; grid-template-rows: 1fr 1fr;
+  gap: 0; flex-shrink: 0; opacity: .75;
+}
+.qbtns .btn-x {
+  width: auto; height: auto; min-height: 0;
+  border: 0; border-radius: 0; box-shadow: none;
+  border-inline-start: 1px solid var(--line);
+}
+.qbtns .btn-x svg { width: 13px; height: 13px; }
+.qbtns .btn-x.go {
+  grid-column: 1; grid-row: 1 / -1;
+  font-size: 15px;
+  background: color-mix(in srgb, var(--go) 10%, transparent);
+}
+.qbtns .btn-x[data-act="edit"] {
+  grid-column: 2; grid-row: 1;
+  border-block-end: 1px solid var(--line);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+}
+.qbtns .btn-x.danger {
+  grid-column: 2; grid-row: 2;
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+.qbtns .btn-x.go:hover { background: color-mix(in srgb, var(--go) 20%, transparent); }
+.qbtns .btn-x[data-act="edit"]:hover { background: color-mix(in srgb, var(--brand) 18%, transparent); }
+.qbtns .btn-x.danger:hover { background: color-mix(in srgb, var(--danger) 18%, transparent); }
+.qbtns .btn-x:active { box-shadow: var(--neo-in); }
+.queue-item.top .qbtns { opacity: 1; }
+
+/* queue rows: full width like every other block; no separator lines
+   between the row buttons, their tints are enough */
+#queue .queue-item, .queue-more { margin-inline: 0; }
+.qbtns .btn-x, .qbtns .btn-x[data-act="edit"] { border: 0; }
+
+/* next step: kept in the code and in the page, hidden for now */
+.next-step, .next-step:not([hidden]) { display: none !important; }
+
+/* focus card: done above edit, at the end of the card, full height, flush
+   with the rounded edge, like the queue rows */
+.focus-bar { overflow: hidden; padding-inline-end: 54px; }
+.focus-label, .focus-text { padding-inline-end: 0; }
+.focus-btns {
+  position: absolute; inset-block: 0; inset-inline-end: 0; inset-block-start: 0;
+  width: 42px; display: grid; grid-template-rows: 1fr 1fr; gap: 0;
+}
+.focus-btns #btnDone, .focus-btns #btnEditFocus {
+  width: auto; height: auto; border: 0; border-radius: 0; box-shadow: none;
+  display: grid; place-items: center;
+}
+.focus-btns #btnDone { background: color-mix(in srgb, var(--ok) 11%, transparent); font-size: 16px; }
+.focus-btns #btnEditFocus { background: color-mix(in srgb, var(--brand) 9%, transparent); }
+.focus-btns #btnEditFocus svg { width: 14px; height: 14px; }
+.focus-btns #btnDone:hover { background: color-mix(in srgb, var(--ok) 22%, transparent); }
+.focus-btns #btnEditFocus:hover { background: color-mix(in srgb, var(--brand) 19%, transparent); }
+.focus-btns button:active { box-shadow: var(--neo-in); }
+/* the HUD dots stay visible, just left of the buttons */
+.focus-bar::after { inset-inline-end: 42px; }
+.focus-btns { align-items: stretch; justify-items: stretch; }
+.focus-btns #btnDone, .focus-btns #btnEditFocus { height: 100%; width: 100%; }

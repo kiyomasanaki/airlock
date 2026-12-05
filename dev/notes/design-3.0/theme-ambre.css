@@ -1,0 +1,28 @@
+/* Light "Ambre": warm paper. Cream greys, amber light at the top, a deeper
+   blue accent so it stays AA on cream. */
+:root[data-theme="light"] {
+  --bg: #ede7de;
+  --bg-2: #e9e3da;
+  --surface: #efe9e0;
+  --surface-2: #f1ebe3;
+  --sunk: #e5dfd5;
+  --line: rgba(255, 255, 255, .65);
+  --line-strong: rgba(110, 90, 70, .26);
+  --text: #2a2119;
+  --text-2: #4c4136;
+  --text-3: #685b4e;
+  --brand: #135fb3;
+  --brand-grad: linear-gradient(135deg, #1a6cc6, #0f53a0);
+  --brand-soft: rgba(19, 95, 179, .08);
+  --brand-line: rgba(19, 95, 179, .42);
+  --neutral: #5c5145;
+  --sh-dark: #c9bfb1;
+  --sh-light: #fffaf3;
+  --toast-bg: #2a2119;
+  --toast-text: #f2ede6;
+}
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(110% 55% at 50% -12%, rgba(255, 175, 80, .20), transparent 62%),
+    linear-gradient(var(--bg), var(--bg));
+}

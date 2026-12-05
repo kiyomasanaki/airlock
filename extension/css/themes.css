@@ -1,0 +1,81 @@
+/* Airlock - theme page (pages/themes.html). Layout and cards come from
+ * css/options.css; each miniature carries data-theme / data-scheme, so
+ * css/tokens.css paints it with that theme's own colours. */
+
+.wrap-wide { max-width: 860px; }
+
+.theme-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
+@media (max-width: 640px) { .theme-cards { grid-template-columns: minmax(0, 1fr); } }
+
+.theme-card {
+  display: flex; flex-direction: column; gap: 10px;
+  margin: 0; padding: 14px;
+  text-align: start; color: var(--text);
+  transition: box-shadow .16s;
+}
+.theme-card:hover .tc-name { color: var(--brand); }
+.theme-card[aria-pressed="true"] { box-shadow: var(--neo-in); border-color: var(--brand-line); }
+
+.tc-head { display: flex; align-items: baseline; gap: 10px; }
+.tc-name { font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
+.tc-kind, .tc-on {
+  font-family: var(--ff-mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--text-3);
+}
+.tc-on { margin-inline-start: auto; color: var(--ok); }
+.tc-desc { font-size: 13px; line-height: 1.5; color: var(--text-2); }
+
+/* the miniature popup */
+.mock {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 12px;
+  border-radius: 14px;
+  background: radial-gradient(120% 60% at 50% -10%, var(--sky), transparent 60%), var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.mock span, .mock i, .mock b { display: block; }
+.mock i { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 30%, transparent); }
+.mock i.short { width: 55%; }
+.m-top { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 2px; }
+.m-top i { width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 2px 2px 5px var(--sh-dark), -2px -2px 4px var(--sh-light); }
+.m-top i:last-child { justify-self: end; }
+.m-top b { width: 70px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--text) 70%, transparent); }
+.m-focus {
+  display: grid !important; gap: 6px; padding: 10px 12px;
+  border-radius: 10px; background: var(--surface);
+  border-inline-start: 3px solid var(--brand);
+  box-shadow: 4px 4px 10px var(--sh-dark), -3px -3px 8px var(--sh-light);
+}
+.m-focus b { width: 40%; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--text) 35%, transparent); }
+.m-focus i { height: 8px; background: color-mix(in srgb, var(--text) 75%, transparent); }
+.m-capture { display: flex !important; gap: 8px; }
+.m-capture i {
+  flex: 1; height: 24px; border-radius: 8px; background: var(--sunk);
+  box-shadow: inset 2px 2px 5px var(--sh-dark), inset -2px -2px 5px var(--sh-light), 0 0 0 1.5px #b45cff;
+}
+.m-capture b { width: 24px; height: 24px; border-radius: 8px; background: var(--brand-grad); box-shadow: var(--glow); }
+.m-btn { height: 14px; border-radius: 6px; }
+.m-switch { background: var(--switch-grad); }
+.m-queue { background: var(--surface); box-shadow: inset 0 0 0 1px var(--queue-line); }
+.m-drop { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.m-row {
+  display: flex !important; align-items: center; height: 20px; padding: 0 10px;
+  border-radius: 7px; background: var(--surface);
+  box-shadow: 2px 2px 6px var(--sh-dark), -2px -2px 5px var(--sh-light);
+}
+.m-row i { width: 70%; height: 5px; background: color-mix(in srgb, var(--text) 45%, transparent); }
+.m-row i.short { width: 45%; }
+
+/* "follow the system": a switch-like toggle */
+.theme-auto {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 0; background: none; padding: 4px 2px;
+  font-size: 14px; font-weight: 550; color: var(--text-2);
+}
+.theme-auto::before {
+  content: ""; width: 16px; height: 16px; border-radius: 5px;
+  background: var(--sunk); box-shadow: var(--neo-in);
+  border: 1px solid var(--line-strong);
+}
+.theme-auto[aria-pressed="true"]::before { background: var(--brand-grad); box-shadow: var(--glow); }
+.theme-auto:hover { color: var(--text); }
