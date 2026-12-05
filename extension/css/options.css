@@ -120,3 +120,5 @@ footer {
 .status:empty { display: none; }
 
 .row[hidden], .callout[hidden], .btn[hidden] { display: none; }
+
+a.btn { text-decoration: none; }

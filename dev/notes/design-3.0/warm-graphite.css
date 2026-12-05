@@ -1,0 +1,11 @@
+:root[data-theme="dark"] {
+  --bg: #1c1a19; --bg-2: #191716; --surface: #201e1c; --surface-2: #232120; --sunk: #181615;
+  --line: rgba(255, 240, 225, .06); --line-strong: rgba(255, 240, 225, .13);
+  --text: #f2ede6; --text-2: #c4bbb0; --text-3: #9a9086;
+  --brand: #5cb3f2; --brand-grad: linear-gradient(135deg, #7cc4f5, #3d93e0);
+  --brand-soft: rgba(92, 179, 242, .10); --brand-line: rgba(92, 179, 242, .45);
+  --neutral: #b3aaa0; --sh-dark: #0b0a09; --sh-light: #2f2c29;
+  --glow: 0 0 0 1px rgba(92, 179, 242, .5), 0 0 16px rgba(92, 179, 242, .35), 0 0 36px rgba(92, 179, 242, .12);
+  --toast-bg: #2f2c29; --toast-text: #f2ede6;
+}
+:root[data-theme="dark"] body { background: radial-gradient(120% 60% at 50% -10%, rgba(255, 170, 90, .07), transparent 60%), linear-gradient(var(--bg), var(--bg)); }

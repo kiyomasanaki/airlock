@@ -1,10 +1,10 @@
 # Publishing on the Chrome Web Store
 
-Phase 3 of the [roadmap](../docs/roadmap.md): what is in `docs/` and `notes/`, the blockers, the package,
+Phase 3 of the [roadmap](../../docs/roadmap.md): what is in `docs/` and `dev/notes/`, the blockers, the package,
 and the Store form field by field. Work through the blockers first: the Store rejects
 a submission that is missing any of them.
 
-## What is in `docs/` (the website) and `notes/` (working files)
+## What is in `docs/` (the website) and `dev/notes/` (working files)
 
 | File | Purpose |
 |---|---|
@@ -15,9 +15,9 @@ a submission that is missing any of them.
 | `fonts/` | JetBrains Mono (SIL Open Font License), self-hosted so the pages call no third party |
 | `roadmap.md` | Project roadmap, also built as `roadmap.html` |
 | `support.js` | Contact form of `support.html` (Web3Forms) |
-| `notes/store-listing.md` | Store listing copy, ready to paste (not on the website) |
-| `notes/screenshots/` | Store screenshots (not on the website) |
-| `notes/publishing.md` | This guide (not on the website) |
+| `dev/notes/store-listing.md` | Store listing copy, ready to paste (not on the website) |
+| `dev/notes/screenshots/` | Old Store screenshots (2.0); the current set is built into `releases/` (not on the website) |
+| `dev/notes/publishing.md` | This guide (not on the website) |
 
 The legal pages are edited in Markdown, then rebuilt: re-run `python3 docs/build.py`
 after any edit to them, and commit the result. Nothing in `docs/` goes into the
@@ -67,9 +67,9 @@ One-off 5 USD registration fee at
 
 ### UI language
 
-The interface is in English and French (`js/i18n.js`), following the browser language
-by default and switchable from the Options page. The Store listing can carry a French
-translation too: the French screenshot set is kept next to the release build
+The interface is in 20 languages (`extension/js/i18n.js` for English, `extension/js/locales/`
+for the others), following the browser language by default and switchable live. The Store
+listing carries the 20 descriptions; only English and French have their own screenshots: the French screenshot set is kept next to the release build
 (`releases/airlock-<version>-screenshots/fr/`, not versioned).
 
 ### Screenshots
@@ -92,18 +92,18 @@ reminder card are captured as is.
 The generation script is not versioned: it depends on a local Chromium, outside the
 scope of a build-step-free extension. To redo them after a UI change:
 
-1. load the repo root into Chromium with `--load-extension`
+1. load `extension/` into Chromium with `--load-extension`
 2. inject the desired state via `chrome.storage.local.set({ airlock_state: … })`
 3. screenshot `chrome-extension://<id>/pages/popup.html`
 4. compose onto a 1280×800 canvas
 
 ### Icons and promotional image
 
-- Icons (2.3.1, vortex): `icons/icon{16,32,48,128,256,512}.png`, made from a
-  1024 px master. 128 and up are the plain artwork; 16, 32 and 48 are clipped to
+- Icons (2.3.1, vortex): `extension/icons/icon{16,32,48,128,256,512}.png`, made from
+  the 1024 px master `dev/icon-source.png`. 128 and up are the plain artwork; 16, 32 and 48 are clipped to
   the disc (no stray particles or glitch streaks) with a little more colour and
   contrast so they still read in the toolbar. The Store listing icon is
-  `icons/icon128.png`.
+  `extension/icons/icon128.png`.
 - Promotional image 440×280: optional, only needed to be featured.
 
 ### Cross-OS testing
@@ -119,10 +119,10 @@ that `Cmd+Shift+E` opens the popup.
 ./package.sh
 ```
 
-Produces `airlock-<version>.zip` containing only what the extension executes:
-`manifest.json` at the root, `pages/`, `js/` (including the service worker and the
-shared `state.js`), `css/`, and the four icon sizes Chrome actually uses. `docs/` is
-deliberately excluded.
+Produces `releases/airlock-<version>.zip` containing only what the extension executes,
+taken from `extension/`: `manifest.json` at the root, `_locales/`, `pages/`, `js/`
+(including the service worker and the shared `state.js`), `css/`, `fonts/`, the flags
+and the four icon sizes Chrome actually uses. `docs/` and `dev/` are deliberately excluded.
 
 The script verifies that `manifest.json` sits at the root and that every file it
 references, and every script or stylesheet the HTML pages load, is present. The

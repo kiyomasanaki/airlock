@@ -1,0 +1,24 @@
+/* Airlock 3.0 - the decision block stays folded until something is typed.
+ * First letter: the block unfolds (height animates, everything below slides
+ * down) and its content fades in. Emptying the field folds it back, unless a
+ * capture is already waiting (.visible, set by js/popup.js as today).
+ * One-shot transitions only; prefers-reduced-motion turns them off
+ * (rule already in tokens.css).
+ */
+:root { interpolate-size: allow-keywords; }
+.decision {
+  display: block;
+  height: 0; margin-top: 0; padding-block: 0; border-width: 0;
+  overflow: hidden;
+  opacity: 0; transform: translateY(-8px); visibility: hidden;
+  transition:
+    height .42s var(--ease), margin .42s var(--ease), padding .42s var(--ease),
+    transform .42s var(--ease), opacity .3s ease, visibility 0s linear .42s;
+}
+.decision.visible, .decision.typing {
+  height: auto; margin-top: 14px; padding-block: 16px; border-width: 1px;
+  opacity: 1; transform: none; visibility: visible;
+  transition:
+    height .42s var(--ease), margin .42s var(--ease), padding .42s var(--ease),
+    transform .42s var(--ease), opacity .34s ease .14s, visibility 0s;
+}

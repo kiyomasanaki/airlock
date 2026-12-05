@@ -16,7 +16,7 @@ desktop.ini
 *~
 
 # Chrome extension packaging
-# *.crx is the signed package, *.pem is the private signing key — never commit either.
+# *.crx is the signed package, *.pem is the private signing key: never commit either.
 *.zip
 *.crx
 *.pem
@@ -28,7 +28,10 @@ native-host/
 *.log
 .env
 
-# AI assistant / local dev tooling — not part of the published extension
+# Python bytecode
+__pycache__/
+
+# AI assistant / local dev tooling: not part of the published extension
 CLAUDE.md
 package.sh
 .claude/

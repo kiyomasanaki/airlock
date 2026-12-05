@@ -1,0 +1,25 @@
+/* Airlock 3.0 - typography. Inter (SIL OFL) for everything people read,
+ * JetBrains Mono kept for the "control screen" labels: brand, eyebrows,
+ * section titles, key badges, queue numbers, hints.
+ *
+ * Bundled, never downloaded: the file sits in extension/fonts/ (a 75 KB woff2,
+ * Inter variable cut to opsz 14, weights 400-800, Latin + Latin Extended +
+ * Vietnamese + Cyrillic). Other scripts fall back to --ff-script as today.
+ */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-cyr-wght.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: block;
+}
+:root {
+  --ff-text: "Inter", var(--ff-script), system-ui, sans-serif;
+  --ff-body: var(--ff-text);
+  --ff-disp: var(--ff-text);
+}
+body { font-size: 14px; font-feature-settings: "cv11", "ss03", "calt"; }
+.focus-text { font-weight: 750; letter-spacing: -.022em; font-size: 18px; }
+.decision-q b { font-weight: 700; letter-spacing: -.015em; }
+.btn-d { font-weight: 600; letter-spacing: -.005em; }
+.qtext { font-size: 13px; }
+.hint, .qnum, .btn-d .key { font-family: var(--ff-mono); }

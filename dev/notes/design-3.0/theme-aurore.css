@@ -1,0 +1,19 @@
+/* Light "Aurore": cool dawn. Lilac-tinted greys, a peach-pink light at the
+   top, the blue accent of the neumorphic draft. */
+:root[data-theme="light"] {
+  --bg: #e6e6ef;
+  --bg-2: #e2e2eb;
+  --surface: #e8e8f1;
+  --surface-2: #eaeaf3;
+  --sunk: #dfdfe9;
+  --text: #1c1d2e;
+  --text-2: #3e4056;
+  --text-3: #5b5d73;
+  --sh-dark: #b5b5c8;
+  --sh-light: #ffffff;
+}
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(110% 55% at 50% -12%, rgba(255, 160, 175, .22), transparent 62%),
+    linear-gradient(var(--bg), var(--bg));
+}

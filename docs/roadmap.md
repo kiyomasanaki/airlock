@@ -251,9 +251,16 @@ problem actually experienced during Phase 1.
 - [ ] **Light stats**: number of impulses captured, switch/queue/drop ratio, oldest items
   in the queue
 - [x] **Editing an existing item** `2.2.0`: pencil on the focus and on every queued idea, Enter saves, Esc cancels; the steps follow the new text
-- [ ] **Drag-and-drop reordering** of the queue
+- [x] **Drag-and-drop reordering** `3.0.0` of the queue: a grip of dots on each idea, drag it where it
+  belongs, or ↑ ↓ on the grip from the keyboard; replaces the "move up" button
 - [ ] **Search** across captured items
-- [x] **Themes** (light/dark, following the system, toggle in the popup)
+- [x] **Themes** (light/dark, following the system, toggle in the popup). `3.0.0`: new
+  neumorphic look in four themes, Aurora and Amber (light), Dusk and Plum (dark), or
+  following the system; a picker unfolds at the bottom of the popup (top button or
+  "theme" in the menu) and a page shows them side by side. Inter font, bundled.
+  The decision block stays folded until something is typed; the capture field has a
+  turning rainbow outline (a looping animation, the author's deliberate exception,
+  stopped by reduced motion); switch is green, queue blue, drop stays neutral grey
 - [ ] **Optional notifications**: a reminder when a focus has been idle for a long time
 - [x] **Wide view** `2.0.0`: the popup shows the first ten queued ideas, the
   rest opens in a full-screen tab with the whole of Airlock, kept in sync
@@ -272,6 +279,12 @@ problem actually experienced during Phase 1.
 - [x] **Support page** `2.2.0`: a contact form on the website
   (`docs/support.html`), sent through Web3Forms so the author's address appears
   nowhere; linked from the popup menu and the Options page
+
+- [ ] **Suggested next step** (idea, for a 3.1): Chrome's on-device model (Gemini Nano,
+  Prompt API) suggests the first concrete action for the focus, marked as a suggestion,
+  three choices to pick from, opt-in in the Options. Tested in December 2026: answers in
+  2 to 3 s in French, but only about one in two is really useful, hence the choices. The
+  "next step" block is hidden in 3.0.0 until then
 
 **Exit condition:** one or two features added, validated by usage, without inflating
 the UI to the point of losing the simplicity of the airlock.

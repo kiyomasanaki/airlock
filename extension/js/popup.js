@@ -4,7 +4,6 @@
 // switch/queue/drop answer (`pending`): the popup closes as soon as it loses
 // focus, and an impulse typed then lost is exactly what Airlock exists to prevent.
 // Left unanswered (20 s, or the popup closed), it goes to the queue.
-const THEME_KEY = 'airlock_theme';
 // The same script drives the popup and the wide view (pages/wide.html): every
 // popup-only behaviour checks this flag.
 const WIDE = document.body.dataset.view === 'wide';
@@ -35,20 +34,63 @@ let editing = null;           // { kind: 'focus'|'queue', i, text, input } while
 
 const $ = id => document.getElementById(id);
 
-// Theme is applied synchronously in <head> (see js/theme.js) to avoid a flash;
-// this wires the toggle and persists the choice in the extension's own storage:
-// only Airlock pages change, never Chrome itself. The new theme grows as a
-// circle from the button until it covers the whole window (once, no loop).
-$('btnTheme').onclick = () => {
+// ─── theme picker ───────────────────────────────────────────────────────
+
+// Theme is applied synchronously in <head> (js/theme.js) to avoid a flash.
+// Four themes, or "follow the system"; the choice lives in the extension's own
+// storage: only Airlock pages change, never Chrome itself. The panel unfolds
+// at the bottom like the language one; the round button at the top and the
+// footer entry both open it. A new theme grows as a circle from the clicked
+// tile until it covers the whole window (once, no loop).
+const THEME_IDS = Object.keys(AIRLOCK_THEMES);
+const THEME_NAME_KEYS = { aurore: 'themeAurore', ambre: 'themeAmbre', penombre: 'themePenombre', prune: 'themePrune' };
+
+function renderThemePicker() {
+  const choice = airlockThemeChoice();
+  const grid = $('themeGrid');
+  grid.innerHTML = '';
+  for (const id of THEME_IDS) {
+    const b = document.createElement('button');
+    b.className = 'theme-opt';
+    b.dataset.theme = id;
+    b.setAttribute('aria-pressed', String(id === choice));
+    b.tabIndex = id === (choice === 'auto' ? airlockThemeFor('auto') : choice) ? 0 : -1;
+    b.innerHTML = `<span class="sw" data-theme="${id}" data-scheme="${AIRLOCK_THEMES[id]}"><i></i><b></b><u></u></span><span></span><small></small>`;
+    b.querySelector('span:not(.sw)').textContent = airlockT(THEME_NAME_KEYS[id]);
+    b.querySelector('small').textContent = airlockT(AIRLOCK_THEMES[id] === 'dark' ? 'themeDark' : 'themeLight');
+    grid.appendChild(b);
+  }
+  $('themeAuto').setAttribute('aria-pressed', String(choice === 'auto'));
+}
+
+function toggleThemePanel(open) {
+  const panel = $('themePanel');
+  panel.hidden = !open;
+  for (const id of ['btnTheme', 'btnThemeMenu']) $(id).setAttribute('aria-expanded', String(open));
+  if (!open) return;
+  if (!$('langPanel').hidden) toggleLangPanel(false);
+  renderThemePicker();
+  if (!WIDE) {
+    panel.style.maxHeight = '';
+    const top = panel.getBoundingClientRect().top + window.scrollY;
+    panel.style.maxHeight = Math.max(160, POPUP_MAX_H - top - 16) + 'px';
+  }
+  panel.scrollIntoView({ block: 'nearest' });
+  const current = $('themeGrid').querySelector('[tabindex="0"]');
+  if (current) current.focus();
+}
+
+// Applies a choice, the new look growing as a circle from `from`.
+function pickTheme(choice, from) {
   const root = document.documentElement;
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-  const apply = () => { root.dataset.theme = next; };
-  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const apply = () => { airlockSetTheme(choice); renderThemePicker(); };
+  const before = root.dataset.theme;
+  if (airlockThemeFor(choice) === before || !document.startViewTransition
+      || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     apply();
     return;
   }
-  const r = $('btnTheme').getBoundingClientRect();
+  const r = from.getBoundingClientRect();
   const x = r.left + r.width / 2, y = r.top + r.height / 2;
   const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   document.startViewTransition(apply).ready.then(() => {
@@ -56,7 +98,39 @@ $('btnTheme').onclick = () => {
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
       { duration: 550, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
   }).catch(() => {});
-};
+}
+
+$('btnTheme').onclick = () => toggleThemePanel($('themePanel').hidden);
+$('btnThemeMenu').onclick = () => toggleThemePanel($('themePanel').hidden);
+$('themeGrid').addEventListener('click', e => {
+  const b = e.target.closest('.theme-opt');
+  if (b) pickTheme(b.dataset.theme, b);
+});
+$('themeAuto').onclick = e => pickTheme(airlockThemeChoice() === 'auto' ? document.documentElement.dataset.theme : 'auto', e.currentTarget);
+$('themePageLink').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL('pages/themes.html') });
+// another page (the themes page, another popup) changed it
+addEventListener('storage', e => { if (e.key === AIRLOCK_THEME_KEY && !$('themePanel').hidden) renderThemePicker(); });
+
+$('themeGrid').addEventListener('keydown', e => {
+  const items = [...$('themeGrid').querySelectorAll('.theme-opt')];
+  const i = items.indexOf(document.activeElement);
+  if (i === -1) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleThemePanel(false);
+    $('btnTheme').focus();
+    return;
+  }
+  const back = airlockIsRtl() ? 1 : -1;
+  const step = { ArrowLeft: back, ArrowRight: -back, Home: -i, End: items.length - 1 - i }[e.key];
+  if (step === undefined) return;
+  e.preventDefault();
+  const next = items[Math.min(items.length - 1, Math.max(0, i + step))];
+  items[i].tabIndex = -1;
+  next.tabIndex = 0;
+  next.focus();
+});
 
 // ─── language picker ────────────────────────────────────────────────────
 
@@ -91,6 +165,7 @@ function toggleLangPanel(open) {
   panel.hidden = !open;
   $('btnLang').setAttribute('aria-expanded', String(open));
   if (!open) return;
+  if (!$('themePanel').hidden) toggleThemePanel(false);
   if (!WIDE) {
     // whatever is left of the 600 px once the rest of the popup is laid out
     panel.style.maxHeight = '';
@@ -222,6 +297,7 @@ function render() {
       ? airlockT('hintEnterShortcut', { shortcut })
       : airlockT('hintEnter');
   }
+  syncTyping();
 
   // Queue
   const q = $('queue');
@@ -235,16 +311,16 @@ function render() {
   } else {
     q.innerHTML = '';
     const shown = WIDE ? entries : entries.slice(0, POPUP_QUEUE_MAX);
-    shown.forEach(({ text: item, i }, pos) => {
+    shown.forEach(({ text: item, i }) => {
       const div = document.createElement('div');
       div.className = 'queue-item' + (i === 0 ? ' top' : '');
       div.dataset.i = i;
       div.innerHTML = `
+        <button class="qgrip" data-i="${i}" title="${airlockT('dragHandle')}" aria-label="${airlockT('dragHandle')}"></button>
         <span class="qnum">${i+1}</span>
         <span class="qtext"></span>
         <div class="qbtns">
           <button class="btn-x go" data-act="focus" data-i="${i}" title="${airlockT('toFocus')}" aria-label="${airlockT('toFocus')}">→</button>
-          <button class="btn-x" data-act="up" data-i="${i}" title="${airlockT('moveUp')}" aria-label="${airlockT('moveUp')}"${pos === 0 ? ' disabled' : ''}>↑</button>
           <button class="btn-x" data-act="edit" data-i="${i}" title="${airlockT('edit')}" aria-label="${airlockT('edit')}">${PEN_SVG}</button>
           <button class="btn-x danger" data-act="del" data-i="${i}" title="${airlockT('remove')}" aria-label="${airlockT('remove')}">×</button>
         </div>`;
@@ -331,6 +407,12 @@ function capture() {
 // Switch makes the new idea the focus at once, no question asked: a finished
 // focus is marked done (✓) before, an unfinished one goes back to the front.
 function decide(kind) {
+  // answered while still typing (the block unfolds on the first letter):
+  // the typed text is captured first, then answered
+  if (!state.pending && isTyping()) {
+    state.pending = $('input').value.trim();
+    $('input').value = '';
+  }
   if (!state.pending) return;
   const val = state.pending;
   state.pending = null;
@@ -369,6 +451,27 @@ function promote(item) {
   state.focus = item;
   save(); render();
 }
+
+// ─── decision while typing ──────────────────────────────────────────────
+
+// With a focus running and nothing waiting, the decision block unfolds on the
+// first typed letter and asks about the text being typed; emptying the field
+// folds it back. Enter then 1 / 2 / 3 work as before; a click answers at once.
+function isTyping() {
+  return loaded && !!state.focus && !state.pending && $('input').value.trim() !== '';
+}
+
+function syncTyping() {
+  const typing = isTyping();
+  $('decision').classList.toggle('typing', typing);
+  if (!typing) return;
+  const q = $('decisionQ');
+  if (!q.querySelector('b')) q.innerHTML = '<b></b><br><span class="sub"></span>';
+  q.querySelector('b').textContent = `"${$('input').value.trim()}"`;
+  q.querySelector('.sub').textContent = airlockT('decisionAhead', { focus: state.focus });
+}
+
+$('input').addEventListener('input', syncTyping);
 
 // ─── auto-queue ─────────────────────────────────────────────────────────
 
@@ -563,14 +666,7 @@ $('queue').addEventListener('click', e => {
     withUndo(airlockT('toastRemoved', { text: item }), () => { state.queue.splice(i, 1); });
     return;
   }
-  if (act === 'up') {
-    // above the previous idea on screen (the previous one with the tag when filtered)
-    const shown = visibleQueue().map(e => e.i);
-    const j = shown[shown.indexOf(i) - 1];
-    if (j === undefined) return;
-    const [moved] = state.queue.splice(i, 1);
-    state.queue.splice(j, 0, moved);
-  } else if (act === 'focus') {
+  if (act === 'focus') {
     promote(state.queue[i]);
     return;
   } else if (act === 'edit') {
@@ -578,6 +674,80 @@ $('queue').addEventListener('click', e => {
     return;
   }
   save(); render();
+});
+
+// ─── reorder: drag the grip, or arrows on it ────────────────────────────
+
+// Moves queue[from] to just before queue[to] (or after, when `after`). The
+// indexes are the real ones in state.queue, also when a tag filter hides some.
+function moveIdea(from, to, after) {
+  if (from === to) return false;
+  const [moved] = state.queue.splice(from, 1);
+  let j = to > from ? to - 1 : to;
+  if (after) j += 1;
+  state.queue.splice(j, 0, moved);
+  return true;
+}
+
+// The row is draggable only while its grip is held: text stays selectable.
+let dragFrom = null;
+$('queue').addEventListener('pointerdown', e => {
+  const g = e.target.closest('.qgrip');
+  if (g && !editing) g.closest('.queue-item').draggable = true;
+});
+$('queue').addEventListener('dragstart', e => {
+  const row = e.target.closest('.queue-item');
+  if (!row || !row.draggable) return;
+  dragFrom = parseInt(row.dataset.i, 10);
+  row.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', state.queue[dragFrom] || '');
+});
+function clearDropMarks() {
+  for (const r of $('queue').querySelectorAll('.drop-before, .drop-after')) r.classList.remove('drop-before', 'drop-after');
+}
+function dropSide(row, e) {
+  const r = row.getBoundingClientRect();
+  return e.clientY > r.top + r.height / 2 ? 'after' : 'before';
+}
+$('queue').addEventListener('dragover', e => {
+  const row = e.target.closest('.queue-item');
+  if (dragFrom === null || !row) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  clearDropMarks();
+  if (parseInt(row.dataset.i, 10) !== dragFrom) row.classList.add('drop-' + dropSide(row, e));
+});
+$('queue').addEventListener('drop', e => {
+  const row = e.target.closest('.queue-item');
+  if (dragFrom === null || !row) return;
+  e.preventDefault();
+  const to = parseInt(row.dataset.i, 10);
+  if (moveIdea(dragFrom, to, dropSide(row, e) === 'after')) { save(); render(); }
+});
+$('queue').addEventListener('dragend', () => {
+  dragFrom = null;
+  clearDropMarks();
+  for (const r of $('queue').querySelectorAll('.queue-item')) { r.draggable = false; r.classList.remove('dragging'); }
+});
+
+// Keyboard: ↑ / ↓ on a grip move the idea one place among the ones shown,
+// and the keyboard focus follows it.
+$('queue').addEventListener('keydown', e => {
+  const g = e.target.closest('.qgrip');
+  if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+  e.preventDefault();
+  const i = parseInt(g.dataset.i, 10);
+  const shown = visibleQueue().map(x => x.i);
+  const p = shown.indexOf(i);
+  const j = shown[p + (e.key === 'ArrowUp' ? -1 : 1)];
+  if (j === undefined) return;
+  const moved = state.queue[i];
+  if (!moveIdea(i, j, e.key === 'ArrowDown')) return;
+  save(); render();
+  const k = state.queue.indexOf(moved);
+  const next = $('queue').querySelector(`.qgrip[data-i="${k}"]`);
+  if (next) next.focus();
 });
 
 // Opens the step-breakdown view in a tab, on the current focus if there is one
@@ -614,5 +784,5 @@ $('btnReset').onclick = () => {
 load();
 airlockShortcut(s => { shortcut = s; if (loaded) render(); });
 // static labels are translated by i18n.js; the dynamic ones need a re-render
-airlockI18nInit(() => { renderLangPicker(); if (loaded) render(); });
+airlockI18nInit(() => { renderLangPicker(); if (!$('themePanel').hidden) renderThemePicker(); if (loaded) render(); });
 renderLangPicker();

@@ -1,0 +1,82 @@
+:root[data-theme="dark"] {
+  --bg: #16191f; --bg-2: #14171c; --surface: #191c23; --surface-2: #1b1f26; --sunk: #13161b;
+  --line: rgba(255, 255, 255, .06); --line-strong: rgba(255, 255, 255, .12);
+  --text: #e8edf4; --text-2: #b0bac8; --text-3: #8591a3;
+  --brand: #4cc2ff; --brand-grad: linear-gradient(135deg, #6fd0ff, #2a9df4); --brand-ink: #04121c;
+  --brand-soft: rgba(76, 194, 255, .10); --brand-line: rgba(76, 194, 255, .45);
+  --queue: #2ee6b6; --queue-soft: rgba(46, 230, 182, .07); --queue-line: rgba(46, 230, 182, .40);
+  --neutral: #a3adbb; --ok: #3ee38a;
+  --sh-dark: #050608; --sh-light: #2b313d;
+  --neo-out: 11px 11px 24px var(--sh-dark), -9px -9px 20px var(--sh-light);
+  --neo-out-sm: 6px 6px 12px var(--sh-dark), -5px -5px 11px var(--sh-light);
+  --neo-in: inset 5px 5px 11px var(--sh-dark), inset -4px -4px 10px var(--sh-light);
+  --glow: 0 0 0 1px rgba(76, 194, 255, .55), 0 0 18px rgba(76, 194, 255, .45), 0 0 42px rgba(76, 194, 255, .18);
+  --glow-q: 0 0 14px rgba(46, 230, 182, .25);
+  --toast-bg: #232833; --toast-text: #e8edf4;
+}
+:root[data-theme="light"] {
+  --bg: #e4e8ee; --bg-2: #e0e4ea; --surface: #e6eaf0; --surface-2: #e8ecf2; --sunk: #dde2e9;
+  --line: rgba(255, 255, 255, .7); --line-strong: rgba(90, 100, 117, .28);
+  --text: #1a2130; --text-2: #3c4657; --text-3: #586274;
+  --brand: #1466c2; --brand-grad: linear-gradient(135deg, #1b6fcb, #0f58ad); --brand-ink: #ffffff;
+  --brand-soft: rgba(20, 102, 194, .08); --brand-line: rgba(20, 102, 194, .45);
+  --queue: #00776c; --queue-soft: rgba(0, 150, 137, .07); --queue-line: rgba(0, 119, 108, .40);
+  --neutral: #4e5869; --ok: #15803d;
+  --sh-dark: #aeb6c4; --sh-light: #ffffff;
+  --neo-out: 11px 11px 24px var(--sh-dark), -10px -10px 22px var(--sh-light);
+  --neo-out-sm: 6px 6px 12px var(--sh-dark), -6px -6px 12px var(--sh-light);
+  --neo-in: inset 5px 5px 11px var(--sh-dark), inset -5px -5px 11px var(--sh-light);
+  --glow: 0 0 0 1px rgba(20, 102, 194, .35), 0 6px 18px rgba(20, 102, 194, .35);
+  --glow-q: 0 4px 12px rgba(0, 119, 108, .15);
+  --toast-bg: #1a2130; --toast-text: #e8edf4;
+}
+:root { --r: 16px; --r-sm: 12px; --pill: 14px; }
+body { background: radial-gradient(120% 60% at 50% -10%, var(--brand-soft), transparent 60%), linear-gradient(var(--bg), var(--bg)); }
+.card { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--neo-out); }
+.brand { font-size: 15px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; }
+.brand img { width: 30px; height: 30px; border-radius: 50%; box-shadow: var(--neo-out-sm); }
+.theme-toggle { width: 32px; height: 32px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--neo-out-sm); }
+.theme-toggle:active, .lang-toggle[aria-expanded="true"] { box-shadow: var(--neo-in); }
+.focus-bar { padding-block: 16px; padding-inline-start: 16px; border-color: var(--line); border-inline-start: 3px solid var(--brand); box-shadow: var(--neo-out), -6px 0 16px -6px var(--brand); }
+[dir="rtl"] .focus-bar { box-shadow: var(--neo-out), 6px 0 16px -6px var(--brand); }
+.focus-bar::before { content: none; }
+.focus-bar:has(.dot.idle) { border-inline-start-color: var(--line-strong); box-shadow: var(--neo-out); }
+.focus-label, .section-title { text-transform: uppercase; letter-spacing: .16em; font-size: 9.5px; }
+.dot { box-shadow: 0 0 8px var(--ok), 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
+.focus-text { font-size: 17px; letter-spacing: -.01em; }
+.next-step { border: 1px solid var(--brand-line); background: var(--brand-soft); box-shadow: var(--neo-in); }
+.next-step b { text-transform: uppercase; letter-spacing: .16em; font-size: 9px; }
+#btnDone, .btn-x { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--neo-out-sm); }
+#btnDone { color: var(--ok); }
+.btn-x:active, #btnDone:active { box-shadow: var(--neo-in); }
+.btn-x.go { color: var(--queue); border-color: var(--queue-line); }
+#input { height: 48px; border: 1px solid var(--line); background: var(--sunk); box-shadow: var(--neo-in); }
+#input:focus { border-color: var(--brand-line); box-shadow: var(--neo-in), 0 0 0 3px var(--brand-soft); }
+.btn-capture { width: 48px; height: 48px; background: var(--brand-grad); box-shadow: var(--glow); }
+.btn-capture:active { box-shadow: inset 2px 2px 6px rgba(0, 0, 0, .35); }
+.decision { padding: 16px; }
+.decision-btns { gap: 13px; }
+.btn-d { min-height: 44px; border: 1px solid var(--line); box-shadow: var(--neo-out-sm); }
+.btn-d:active { box-shadow: var(--neo-in); }
+.btn-d.switch { background: var(--brand-grad); border-color: transparent; box-shadow: var(--glow); }
+.btn-d.queue { background: var(--surface); border-color: var(--queue-line); box-shadow: var(--neo-out-sm), var(--glow-q); }
+.btn-d.drop { background: var(--surface); border-color: var(--line-strong); }
+.btn-d .key { box-shadow: var(--neo-in); background: var(--sunk); }
+.btn-d.switch .key { background: rgba(255, 255, 255, .18); box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .25); }
+.section-title::after { height: 2px; border-radius: 2px; background: none; box-shadow: var(--neo-in); }
+.queue-item { padding-block: 7px; margin-bottom: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--neo-out-sm); }
+.queue-item.top { background: var(--surface); border-color: var(--queue-line); box-shadow: var(--neo-out-sm), var(--glow-q); }
+.qnum { font-size: 10.5px; }
+.tag { background: var(--sunk); border-color: var(--line-strong); box-shadow: var(--neo-in); border-radius: 6px; }
+.footer { border-top: none; position: relative; }
+.footer::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px; border-radius: 2px; box-shadow: var(--neo-in); }
+#btnMethod { color: var(--brand); }
+.lang-opt { background: var(--surface); border-color: var(--line); box-shadow: var(--neo-out-sm); }
+.lang-opt[aria-pressed="true"] { box-shadow: var(--neo-in); border-color: var(--brand-line); background: var(--brand-soft); }
+body { padding-inline: 20px; }
+.capture-row { gap: 12px; }
+.topbar-side { display: none; }
+.topbar-btns { display: contents; }
+.lang-toggle { grid-column: 1; grid-row: 1; justify-self: start; }
+.brand { grid-column: 2; grid-row: 1; }
+#btnTheme { grid-column: 3; grid-row: 1; justify-self: end; }

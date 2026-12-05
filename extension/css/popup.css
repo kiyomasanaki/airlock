@@ -1,131 +1,225 @@
 /* Airlock - popup (the airlock itself). Built on css/tokens.css.
  *
- * One focal point: the current focus and its next step. Everything else is
- * quieter. The width is fixed: the popup does not grow.
+ * One focal point: the current focus. Everything else is quieter. The width is
+ * fixed and the margins tight: the popup does not grow, the room goes to the
+ * text. The decision block stays folded until something is typed.
  */
 
 body {
   width: 380px;
-  padding: 14px 16px 12px;
+  padding: 10px 12px 10px;
   background-attachment: scroll;
 }
 
 /* ─── top bar ────────────────────────────────────────────────────────── */
 
-/* logo and name in the middle, the two round buttons at the end: the empty
-   first column mirrors the buttons so the brand stays truly centred */
+/* flag at the start, theme at the end, the brand truly centred between */
 .topbar {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
-.topbar-btns { justify-self: end; }
+#btnLang { justify-self: start; }
+#btnTheme { justify-self: end; }
 .brand {
   display: flex; align-items: center; gap: 10px;
   font-family: var(--ff-mono);
-  font-size: 19px; font-weight: 800;
-  letter-spacing: -.02em;
+  font-size: 15px; font-weight: 800;
+  letter-spacing: .28em; text-transform: uppercase;
   color: var(--text);
 }
-.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.brand img { width: 30px; height: 30px; border-radius: 50%; box-shadow: var(--neo-out-sm); }
 
+/* round buttons: a brushed dial */
 .theme-toggle {
-  width: 30px; height: 30px;
+  width: 32px; height: 32px;
   display: grid; place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(circle, transparent 0 9px, var(--surface) 9.5px 10px, transparent 10.5px),
+    repeating-conic-gradient(var(--rib) 0 2deg, transparent 2deg 5deg),
+    var(--noise);
+  box-shadow: var(--neo-out-sm);
   color: var(--text-3);
-  transition: color .16s, border-color .16s;
+  transition: color .16s, box-shadow .16s;
 }
-.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); }
+.theme-toggle:hover { color: var(--text); }
+.theme-toggle:active, .theme-toggle[aria-expanded="true"] { box-shadow: var(--neo-in); color: var(--brand); }
 .theme-toggle svg { width: 15px; height: 15px; }
-.theme-toggle .sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .sun { display: block; }
-:root[data-theme="dark"] .theme-toggle .moon { display: none; }
-.topbar-btns { display: flex; gap: 6px; }
 
 /* ─── language picker ────────────────────────────────────────────────── */
 
-.lang-toggle { overflow: hidden; padding: 0; }
+.lang-toggle { overflow: hidden; padding: 0; background-image: var(--noise); }
 .lang-toggle .flag { width: 18px; height: 13.5px; border-radius: 2px; display: block; }
-.lang-toggle[aria-expanded="true"] { border-color: var(--brand); }
 
-/* The popup tops out at 600 px: past that the panel scrolls on its own
+/* The popup tops out at 600 px: past that a panel scrolls on its own
    (max-height set by js/popup.js when it opens). */
-.lang-panel { margin-top: 14px; overflow-y: auto; overscroll-behavior: contain; }
-.lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 2px; }
+.lang-panel, .theme-panel { margin-top: 12px; overflow-y: auto; overscroll-behavior: contain; }
+.lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 2px 8px; }
 .lang-opt {
   display: flex; flex-direction: column; align-items: center; gap: 5px;
   padding: 8px 4px 7px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
-  background: var(--surface);
+  background: var(--surface) var(--noise);
+  box-shadow: var(--neo-out-sm);
   color: var(--text-2);
   font-size: 10.5px; line-height: 1.25; text-align: center;
   overflow-wrap: anywhere;
 }
-.lang-opt img { width: 28px; height: 21px; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); }
-.lang-opt:hover { border-color: var(--line-strong); color: var(--text); }
+.lang-opt img { width: 28px; height: 21px; border-radius: 3px; box-shadow: 0 0 0 1px var(--line-strong); }
+.lang-opt:hover { color: var(--text); }
 .lang-opt[aria-pressed="true"] {
-  border-color: var(--brand); background: var(--brand-soft);
+  border-color: var(--brand-line); background: var(--brand-soft);
+  box-shadow: var(--neo-in);
   color: var(--text); font-weight: 700;
 }
+
+/* ─── theme picker ───────────────────────────────────────────────────── */
+
+.theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 4px 2px 8px; }
+.theme-opt {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 7px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface) var(--noise);
+  box-shadow: var(--neo-out-sm);
+  color: var(--text-2);
+  font-size: 11px; font-weight: 550; line-height: 1.2; text-align: center;
+}
+.theme-opt small {
+  display: block; font-family: var(--ff-mono); font-size: 8.5px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--text-3);
+}
+.theme-opt:hover { color: var(--text); }
+.theme-opt[aria-pressed="true"] { box-shadow: var(--neo-in); border-color: var(--brand-line); color: var(--text); font-weight: 700; }
+
+/* a swatch paints a tiny popup with the theme's own tokens: the element
+   carries data-theme / data-scheme, css/tokens.css does the rest */
+.sw {
+  position: relative; width: 100%; height: 44px; border-radius: 9px; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% -20%, var(--sky), transparent 60%), var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.sw i {
+  position: absolute; inset-inline: 8px; top: 8px; height: 15px; border-radius: 5px;
+  background: var(--surface); box-shadow: 2px 2px 5px var(--sh-dark), -2px -2px 4px var(--sh-light);
+  border-inline-start: 2px solid var(--brand);
+}
+.sw b { position: absolute; inset-inline-start: 8px; bottom: 7px; width: 22px; height: 7px; border-radius: 4px; background: var(--switch-grad); }
+.sw u { position: absolute; inset-inline-end: 8px; bottom: 7px; width: 14px; height: 7px; border-radius: 4px; background: var(--brand-grad); }
+
+.theme-more {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 2px 2px 4px; font-size: 11.5px;
+}
+.theme-more button {
+  border: none; background: none; padding: 0;
+  font-family: var(--ff-body); font-size: 11.5px; font-weight: 550; color: var(--text-2);
+}
+.theme-auto::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-inline-end: 7px; vertical-align: -2px;
+  border-radius: 4px; background: var(--sunk); box-shadow: var(--neo-in);
+  border: 1px solid var(--line-strong);
+}
+.theme-auto[aria-pressed="true"]::before { background: var(--brand-grad); box-shadow: var(--glow); }
+.theme-link { color: var(--brand) !important; text-decoration: underline; text-underline-offset: 3px; }
+.theme-more button:hover { color: var(--text); }
 
 /* ─── focus: the hero ────────────────────────────────────────────────── */
 
 .focus-bar {
   position: relative;
-  display: flex; align-items: flex-start; gap: 12px;
-  padding-block: 14px 14px; padding-inline: 16px 14px;
-  margin-bottom: 12px;
+  isolation: isolate;
+  padding-block: 12px; padding-inline: 13px 54px;
+  margin-bottom: 10px;
   overflow: hidden;
+  border-inline-start: 3px solid var(--brand);
+  box-shadow: var(--neo-out), -6px 0 16px -6px var(--brand);
 }
-/* ember edge: the only coloured block of the popup when nothing is pending */
+[dir="rtl"] .focus-bar { box-shadow: var(--neo-out), 6px 0 16px -6px var(--brand); }
+.focus-bar:has(.dot.idle) { border-inline-start-color: var(--line-strong); box-shadow: var(--neo-out); }
+
+/* hatched band just inside the accent edge */
 .focus-bar::before {
-  content: "";
-  position: absolute; inset-inline-start: 0; top: 14px; bottom: 14px;
-  width: 3px; border-radius: 0; border-start-end-radius: 3px; border-end-end-radius: 3px;
-  background: var(--brand-grad);
-  transition: opacity .2s;
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 10px;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--brand) 28%, transparent) 0 1.5px, transparent 1.5px 5px);
+  -webkit-mask-image: linear-gradient(to right, #000, transparent);
+          mask-image: linear-gradient(to right, #000, transparent);
+  pointer-events: none;
+}
+[dir="rtl"] .focus-bar::before {
+  -webkit-mask-image: linear-gradient(to left, #000, transparent);
+          mask-image: linear-gradient(to left, #000, transparent);
 }
 .focus-bar:has(.dot.idle)::before { opacity: 0; }
 
-.focus-main { flex: 1; min-width: 0; }
-.focus-btns { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+/* HUD dot grid in the top-end corner, just before the buttons */
+.focus-bar::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset-block-start: 0; inset-inline-end: 42px; width: 190px; height: 150px;
+  background-image: radial-gradient(color-mix(in srgb, var(--brand) 55%, transparent) 1.2px, transparent 1.6px);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(130% 120% at 100% 0, #000 0, transparent 72%);
+          mask-image: radial-gradient(130% 120% at 100% 0, #000 0, transparent 72%);
+}
+[dir="rtl"] .focus-bar::after {
+  -webkit-mask-image: radial-gradient(130% 120% at 0 0, #000 0, transparent 72%);
+          mask-image: radial-gradient(130% 120% at 0 0, #000 0, transparent 72%);
+}
+
+.focus-main { min-width: 0; }
+
+/* done above edit, at the end of the card, full height, flush with the
+   rounded edge (the card clips them) */
+.focus-btns {
+  position: absolute; inset-block: 0; inset-inline-end: 0;
+  width: 42px;
+  display: grid; grid-auto-rows: 1fr;
+}
+.focus-btns .btn-x { width: 100%; height: 100%; }
+#btnDone { color: var(--ok); font-size: 16px; background: color-mix(in srgb, var(--ok) 11%, transparent); }
+#btnEditFocus { color: var(--brand); background: color-mix(in srgb, var(--brand) 9%, transparent); }
+#btnEditFocus svg { width: 14px; height: 14px; }
+#btnDone:hover:not(:disabled) { background: color-mix(in srgb, var(--ok) 22%, transparent); }
+#btnEditFocus:hover { background: color-mix(in srgb, var(--brand) 19%, transparent); }
+#btnDone:disabled { color: var(--text-3); background: transparent; opacity: .45; }
 
 /* a text being edited in place (focus or queued idea) */
 .edit-input {
   width: 100%;
   padding: 5px 8px;
   border: 1px solid var(--brand-line);
-  border-radius: 6px;
-  background: var(--surface-2);
+  border-radius: 8px;
+  background: var(--sunk);
   font: inherit; color: var(--text);
   letter-spacing: 0;
   outline: none;
-  box-shadow: 0 0 0 3px var(--brand-soft);
+  box-shadow: var(--neo-in), 0 0 0 3px var(--brand-soft);
 }
 
 .focus-label {
   display: flex; align-items: center; gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   font-family: var(--ff-mono);
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0;
+  font-size: 9.5px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
   color: var(--text-3);
 }
 .dot {
   width: 7px; height: 7px; border-radius: 50%;
   flex-shrink: 0;
   background: var(--ok);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent);
+  box-shadow: 0 0 8px var(--ok), 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent);
 }
 .dot.idle { background: var(--text-3); box-shadow: none; }
 
 .focus-text {
   font-family: var(--ff-disp);
-  font-size: 17px; font-weight: 700;
-  letter-spacing: -.02em;
+  font-size: 18px; font-weight: 750;
+  letter-spacing: -.022em;
   line-height: 1.22;
   color: var(--text);
   word-break: break-word;
@@ -138,118 +232,160 @@ body {
   color: var(--text-3);
 }
 
-/* the next step: the single thing to do now */
+/* the next step (first unticked step of the action plan). Kept in the code and
+   the page, hidden for now (3.0): remove this rule to bring it back. */
+.next-step, .next-step:not([hidden]) { display: none !important; }
+
 .next-step {
-  margin-top: 10px;
-  padding: 9px 11px;
+  margin-top: 8px;
+  padding: 7px 10px;
   border-radius: var(--r-sm);
   border: 1px solid var(--brand-line);
   background: var(--brand-soft);
+  box-shadow: var(--neo-in);
   font-size: 13px; line-height: 1.4;
   color: var(--text);
   word-break: break-word;
 }
-.next-step[hidden] { display: none; }
 .next-step b {
   display: block;
   margin-bottom: 2px;
   font-family: var(--ff-mono);
-  font-size: 9.5px; font-weight: 700;
-  letter-spacing: 0;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
   color: var(--brand);
 }
 
-#btnDone {
-  width: 34px; height: 34px;
-  border-radius: var(--r-sm);
-  font-size: 15px;
-  color: var(--ok);
-  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
-}
-#btnDone:hover:not(:disabled) { background: color-mix(in srgb, var(--ok) 14%, transparent); }
-#btnDone:disabled { color: var(--text-3); border-color: var(--line); opacity: .45; }
-
 /* ─── capture ────────────────────────────────────────────────────────── */
 
-.capture-row { display: flex; gap: 8px; }
+/* the field's outline: a rainbow turning around it, with its glow. Looping on
+   purpose (the author's choice, 3.0); reduced motion stops it. */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.capture-row { position: relative; isolation: isolate; display: flex; gap: 8px; }
+.capture-row::before, .capture-row::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  inset-block: 0; inset-inline-start: 0; inset-inline-end: 56px;
+  border-radius: var(--pill);
+  background: conic-gradient(from var(--spin), #ff4d6d, #ff9f1c, #ffe14d, #3ee38a, #2ee6e6, #4c8dff, #b45cff, #ff4d6d);
+  animation: airlock-spin 4s linear infinite;
+}
+/* the ring: masked to a 2 px outline */
+.capture-row::before {
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* the glow: the same colours, blurred behind the field */
+.capture-row::after { inset-block: 3px; inset-inline-start: 3px; inset-inline-end: 59px; filter: blur(10px); opacity: .5; z-index: -1; }
+@keyframes airlock-spin { to { --spin: 360deg; } }
 
 #input {
+  position: relative; z-index: 1;
   flex: 1; min-width: 0;
-  height: 46px;
+  height: 44px; margin: 2px;
   padding: 0 18px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   border-radius: var(--pill);
-  background: var(--surface-2);
+  background: var(--sunk);
+  box-shadow: var(--neo-in);
   font-size: 14.5px;
   color: var(--text);
   outline: none;
-  transition: border-color .16s, box-shadow .16s;
 }
 #input::placeholder { color: var(--text-3); }
-#input:focus { border-color: var(--brand-line); box-shadow: 0 0 0 4px var(--brand-soft); }
 
+/* the capture key: brushed metal, its hue drifting very slowly */
 .btn-capture {
-  width: 46px; height: 46px; flex-shrink: 0;
+  width: 48px; height: 48px; flex-shrink: 0;
   display: grid; place-items: center;
   border: none; border-radius: var(--pill);
-  background: var(--brand-grad);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .30), transparent 50%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, .18) 0 1px, transparent 1px 3px),
+    var(--brand-grad);
+  box-shadow: var(--glow);
   color: var(--brand-ink);
   font-size: 22px; font-weight: 500; line-height: 1;
-  transition: transform .16s var(--ease), filter .16s;
+  animation: airlock-drift 9s ease-in-out infinite alternate;
 }
-.btn-capture:hover { transform: translateY(-1px); filter: brightness(1.05); }
-.btn-capture:active { transform: none; }
+.btn-capture:active { box-shadow: inset 2px 2px 6px rgba(0, 0, 0, .35); }
+@keyframes airlock-drift {
+  0%   { filter: hue-rotate(-18deg) saturate(1.05); }
+  50%  { filter: hue-rotate(14deg) saturate(1.12); }
+  100% { filter: hue-rotate(38deg) saturate(1.05); }
+}
 
 .hint {
-  margin: 7px 4px 4px;
-  font-size: 11px;
+  margin: 5px 2px 2px;
+  font-family: var(--ff-mono);
+  font-size: 10.5px;
   color: var(--text-3);
 }
 
 /* ─── decision ───────────────────────────────────────────────────────── */
 
-.decision { display: none; margin-top: 10px; padding: 14px; }
-.decision.visible { display: block; }
+/* Folded until something is typed (.typing, js/popup.js) or a capture waits
+   for its answer (.visible). It unfolds: everything below slides down and
+   the content fades in, once. */
+:root { interpolate-size: allow-keywords; }
+.decision {
+  display: block;
+  height: 0; margin-top: 0; padding-block: 0; padding-inline: 12px; border-width: 0;
+  overflow: hidden;
+  opacity: 0; transform: translateY(-8px); visibility: hidden;
+  transition:
+    height .42s var(--ease), margin .42s var(--ease), padding .42s var(--ease),
+    transform .42s var(--ease), opacity .3s ease, visibility 0s linear .42s;
+}
+.decision.visible, .decision.typing {
+  height: auto; margin-top: 10px; padding-block: 12px; border-width: 1px;
+  opacity: 1; transform: none; visibility: visible;
+  transition:
+    height .42s var(--ease), margin .42s var(--ease), padding .42s var(--ease),
+    transform .42s var(--ease), opacity .34s ease .14s, visibility 0s;
+}
 
-.decision-q { margin-bottom: 12px; font-size: 13px; line-height: 1.4; }
+.decision-q { margin-bottom: 9px; font-size: 12.5px; line-height: 1.4; }
 .decision-q b {
   display: block;
   font-family: var(--ff-disp);
-  font-size: 15px; font-weight: 700;
-  letter-spacing: -.01em;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: -.015em;
   color: var(--text);
   word-break: break-word;
 }
 .decision-q br { display: none; }
-.decision-q .sub { display: block; margin-top: 4px; color: var(--text-2); font-size: 12.5px; }
+.decision-q .sub { display: block; margin-top: 3px; color: var(--text-2); font-size: 12.5px; }
 
-.decision-btns { display: flex; flex-direction: column; gap: 7px; }
+.decision-btns { display: flex; flex-direction: column; gap: 6px; }
 
 .btn-d {
-  display: flex; align-items: center; gap: 11px;
-  min-height: 42px;
-  padding-block: 0 0; padding-inline: 16px 8px;
-  border: 1px solid transparent;
-  border-radius: var(--pill);
-  font-size: 13.5px; font-weight: 650;
+  display: flex; align-items: center; gap: 8px;
+  min-height: 32px;
+  padding-block: 0; padding-inline: 11px 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--neo-out-sm);
+  font-size: 12.5px; font-weight: 600;
+  letter-spacing: -.005em;
   text-align: start;
-  transition: transform .16s var(--ease), filter .16s, background-color .16s;
+  transition: filter .16s, box-shadow .16s;
 }
-.btn-d svg { width: 17px; height: 17px; flex-shrink: 0; }
+.btn-d svg { width: 14px; height: 14px; flex-shrink: 0; }
 .btn-d:hover { filter: brightness(1.06); }
-.btn-d:active { transform: none; }
+.btn-d:active { box-shadow: var(--neo-in); }
 
-.btn-d.switch { background: var(--brand-grad); color: var(--brand-ink); }
-.btn-d.switch:hover { filter: brightness(1.05); }
-.btn-d.queue { background: var(--queue-soft); border-color: var(--queue-line); color: var(--queue); }
-.btn-d.drop { background: transparent; border-color: var(--line-strong); color: var(--neutral); }
+.btn-d.switch { background: var(--switch-grad); border-color: transparent; color: var(--switch-ink); box-shadow: var(--switch-glow); }
+.btn-d.queue { background: var(--surface); border-color: var(--queue-line); color: var(--queue); box-shadow: var(--neo-out-sm), var(--glow-q); }
+.btn-d.drop { background: var(--surface); border-color: var(--line-strong); color: var(--neutral); }
+
 /* auto-queue countdown: a fill that grows once under the default answer;
    with reduced motion it stays full, marking the default without moving */
 .btn-d.queue { position: relative; overflow: hidden; }
 .btn-d.queue.auto::after {
   content: '';
   position: absolute; inset-inline: 0; bottom: 0;
-  height: 3px;
+  height: 2px;
   background: var(--queue);
   opacity: .55;
   transform-origin: left;
@@ -260,69 +396,121 @@ body {
 
 .btn-d .key {
   margin-inline-start: auto;
-  min-width: 24px; height: 24px;
+  min-width: 20px; height: 20px;
   display: grid; place-items: center;
   border-radius: 50%;
   font-family: var(--ff-mono);
-  font-size: 11.5px; font-weight: 700;
-  background: rgba(0, 0, 0, .1);
+  font-size: 10.5px; font-weight: 700;
+  background: var(--sunk);
+  box-shadow: var(--neo-in);
 }
-.btn-d.queue .key, .btn-d.drop .key { background: var(--sunk); }
+.btn-d.switch .key { background: rgba(255, 255, 255, .2); box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .25); }
 
 /* ─── lists ──────────────────────────────────────────────────────────── */
 
 .section-title {
   display: flex; align-items: center; gap: 9px;
-  margin: 18px 2px 8px;
+  margin: 12px 0 6px;
   font-family: var(--ff-mono);
-  font-size: 10px; font-weight: 600;
-  letter-spacing: 0;
+  font-size: 9.5px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
   color: var(--text-3);
 }
-.section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* a dotted groove */
+.section-title::after {
+  content: ""; flex: 1; height: 4px;
+  background-image: radial-gradient(circle, var(--text-3) 1px, transparent 1.5px);
+  background-size: 6px 4px; background-repeat: repeat-x; background-position: 0 50%;
+  opacity: .7;
+}
 
+/* A row: grip, number, text (all the room it can get), then flush with the
+   rounded end: the arrow on the full height, edit above delete. */
 .queue-item {
-  display: flex; align-items: center; gap: 10px;
-  padding-block: 6px 6px; padding-inline: 12px 6px;
-  margin-bottom: 5px;
+  display: flex; align-items: stretch; gap: 6px;
+  min-height: 46px;
+  margin-bottom: 7px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
-  background: var(--surface);
+  background: var(--surface) var(--noise);
+  box-shadow: var(--neo-out-sm);
+  overflow: hidden;
 }
 /* only the next in line gets the queue colour */
-.queue-item.top { border-color: var(--queue-line); background: var(--queue-soft); }
+.queue-item.top { border-color: var(--queue-line); box-shadow: var(--neo-out-sm), var(--glow-q); }
 .queue-item.top .qnum { color: var(--queue); }
 .queue-item.top .qtext { color: var(--text); }
 
+/* the grip: drag the row where it belongs, or arrows ↑ ↓ from the keyboard */
+.qgrip {
+  flex-shrink: 0; width: 18px; margin-inline-start: 3px;
+  display: grid; place-items: center;
+  border: 0; padding: 0; border-radius: 6px;
+  background: transparent;
+  opacity: .55; cursor: grab;
+  touch-action: none;
+}
+/* two columns of dots */
+.qgrip::before {
+  content: ""; width: 7px; height: 20px;
+  background-image: radial-gradient(circle, var(--text-3) 1.1px, transparent 1.5px);
+  background-size: 3.5px 3.5px;
+}
+.queue-item.top .qgrip { opacity: .85; }
+.queue-item.top .qgrip::before { background-image: radial-gradient(circle, var(--queue) 1.1px, transparent 1.5px); }
+.queue-item:hover .qgrip, .qgrip:focus-visible { opacity: 1; }
+.qgrip:active { cursor: grabbing; }
+.queue-item.dragging { opacity: .45; }
+.queue-item.drop-before { box-shadow: var(--neo-out-sm), 0 -3px 0 -1px var(--queue); }
+.queue-item.drop-after { box-shadow: var(--neo-out-sm), 0 3px 0 -1px var(--queue); }
+
 .qnum {
-  min-width: 16px;
+  align-self: center;
+  min-width: 14px;
   font-family: var(--ff-mono);
-  font-size: 11px; font-weight: 600;
+  font-size: 10.5px; font-weight: 600;
   color: var(--text-3);
 }
-.qtext { flex: 1; font-size: 12.5px; color: var(--text-2); word-break: break-word; }
-.qbtns { display: flex; gap: 3px; opacity: .55; transition: opacity .16s; }
+.qtext { align-self: center; flex: 1; padding-block: 7px; font-size: 13px; color: var(--text-2); word-break: break-word; }
+
+.qbtns {
+  display: grid; grid-template-columns: 36px 30px; grid-template-rows: 1fr 1fr;
+  flex-shrink: 0;
+  opacity: .75; transition: opacity .16s;
+}
 .queue-item:hover .qbtns, .queue-item:focus-within .qbtns, .queue-item.top .qbtns { opacity: 1; }
 
 .btn-x {
-  width: 26px; height: 26px;
   display: grid; place-items: center;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface-2);
+  border: 0;
+  background: transparent;
   color: var(--text-3);
   font-size: 12px; line-height: 1;
-  transition: color .16s, border-color .16s;
+  transition: background-color .16s;
 }
-.btn-x:hover { color: var(--text); border-color: var(--line-strong); }
 .btn-x svg { width: 13px; height: 13px; }
 .btn-x[hidden] { display: none; }
-/* first in line: the arrow stays in place, greyed, so the rows line up */
-.btn-x:disabled { opacity: .25; cursor: default; }
-.btn-x:disabled:hover { color: var(--text-3); border-color: var(--line); }
-.btn-x.go { color: var(--queue); border-color: var(--queue-line); }
-.btn-x.danger:hover { color: var(--danger); border-color: currentColor; }
+.btn-x:active { box-shadow: var(--neo-in); }
+
+.qbtns .btn-x.go {
+  grid-column: 1; grid-row: 1 / -1;
+  font-size: 15px; color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+.qbtns .btn-x[data-act="edit"] {
+  grid-column: 2; grid-row: 1;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+}
+.qbtns .btn-x.danger {
+  grid-column: 2; grid-row: 2;
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+.qbtns .btn-x.go:hover { background: color-mix(in srgb, var(--ok) 20%, transparent); }
+.qbtns .btn-x[data-act="edit"]:hover { background: color-mix(in srgb, var(--brand) 18%, transparent); }
+.qbtns .btn-x.danger:hover { background: color-mix(in srgb, var(--danger) 18%, transparent); }
 
 .empty { padding: 4px 2px; }
 
@@ -341,6 +529,7 @@ body {
   margin-top: 12px; padding: 10px 14px;
   border-radius: 12px;
   background: var(--toast-bg); color: var(--toast-text);
+  box-shadow: var(--neo-out-sm);
   font-size: 12.5px;
   animation: rise .2s var(--ease);
 }
@@ -356,28 +545,41 @@ body {
 /* ─── footer ─────────────────────────────────────────────────────────── */
 
 .footer {
+  position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: center;
   flex-wrap: wrap; gap: 6px 14px;
-  margin-top: 16px; padding-top: 10px;
-  border-top: 1px solid var(--line);
+  margin-top: 10px; padding-top: 8px;
   font-family: var(--ff-mono);
   font-size: 10.5px;
   color: var(--text-3);
 }
+/* a carved line above the links */
+.footer::before {
+  content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px; border-radius: 2px;
+  box-shadow: var(--neo-in);
+}
+/* the hull's mesh again at the foot, fading out before that line */
+.footer::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 10px; bottom: -12px; inset-inline: -14px;
+  background-image: var(--hex); background-size: 28px 48.5px; background-position: 0 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 30%, transparent 100%);
+          mask-image: linear-gradient(to top, #000 0, #000 30%, transparent 100%);
+}
 .footer button {
+  display: inline-flex; align-items: center; gap: 5px;
   border: none; background: none; padding: 0;
   font-family: var(--ff-body); font-size: 11.5px; font-weight: 500;
   color: var(--text-2);
-  text-decoration: underline; text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 .footer button:hover { color: var(--text); }
-.footer button { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
 .footer button [data-i18n] {
   text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
 }
 .footer .emo { text-decoration: none; display: inline-block; font-size: 12px; }
 #btnMethod { color: var(--brand); font-weight: 600; }
+.footer button[aria-expanded="true"] { color: var(--brand); }
 body[data-view="wide"] .wide-only-hide { display: none; }
 
 /* past ten queued ideas, the rest is one click away in the wide view */
@@ -399,8 +601,9 @@ body[data-view="wide"] .wide-only-hide { display: none; }
    filters the queue on it */
 .tag {
   display: inline; padding: 0 4px; margin: 0 1px;
-  border: 1px solid var(--line-strong); border-radius: 4px;
+  border: 1px solid var(--line-strong); border-radius: 6px;
   background: var(--sunk); color: var(--text-2);
+  box-shadow: var(--neo-in);
   font: inherit; font-size: .88em; font-weight: 600; line-height: 1.35;
   letter-spacing: 0;
   cursor: pointer;

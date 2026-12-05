@@ -32,7 +32,7 @@ import shutil
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent
-ROOT = DOCS.parent
+ROOT = DOCS.parent / "extension"
 REPO = "https://github.com/kiyomasanaki/airlock"
 
 # source file -> (output file, lang, nav label)

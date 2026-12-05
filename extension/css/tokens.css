@@ -1,21 +1,31 @@
-/* Airlock - shared design system for the extension pages (popup, options, steps).
+/* Airlock - shared design system for the extension pages (popup, wide view,
+ * options, steps, credits, themes).
  *
- * Look: the wqqz.dev Astro theme (MIT, github.com/imwqqz/wqqz.dev): zinc greys,
- * JetBrains Mono for all text, one blue accent, 0.625rem corners, flat
- * surfaces with hairline borders. Its oklch tokens are converted to hex here
- * so older Chrome versions render them too.
+ * Look (3.0): soft neumorphism. Surfaces share the page colour and stand out
+ * through a pair of shadows, one light and one dark, plus a faint edge so every
+ * control keeps a visible outline (contrast AA in every theme). Static
+ * textures (grain, a hexagon mesh at the top of the page), Inter for reading,
+ * JetBrains Mono for the small "control screen" labels. Both fonts are bundled
+ * in fonts/ (SIL OFL): no network call, the "100% local" promise holds.
+ *
+ * Four themes, set by js/theme.js on <html>: data-theme = aurore | ambre
+ * (light) | penombre | prune (dark), data-scheme = light | dark. The colours
+ * are written on [data-theme] / [data-scheme] attributes, not on :root only,
+ * so the theme picker can paint a small preview of each theme anywhere.
  *
  * One colour, one meaning, on every surface:
- *   brand (blue, from the extension icon) = switch / the one thing to do now
- *   queue (teal)                           = waiting its turn
- *   neutral (grey)                         = drop: a legitimate answer, never red
+ *   brand (blue, from the icon)  = the accent: the focus, the capture key
+ *   switch (green)               = switch: the new idea takes over
+ *   queue (info blue)            = waiting its turn
+ *   neutral (grey)               = drop: a legitimate answer, never red
  *
- * The font is bundled in fonts/ (SIL OFL): no network call, the "100% local"
- * promise holds. The content script card cannot use it without exposing
- * web_accessible_resources to every site, so css/content.css copies these
- * colour values and uses the system monospace font.
+ * Motion: one-shot transitions, plus one deliberate exception asked for by
+ * the author (3.0): the capture field's outline turns forever, and the capture
+ * key drifts in hue. prefers-reduced-motion stops everything (rule below).
  *
- * Theme: follows the system, overridden by data-theme set from js/theme.js.
+ * The reminder card on web pages (css/content.css) copies the Aurore /
+ * Pénombre values and keeps system fonts: bundled fonts there would need
+ * web_accessible_resources, which makes the extension detectable.
  */
 
 @font-face {
@@ -24,52 +34,28 @@
   font-weight: 100 800;
   font-display: block;
 }
+/* Inter cut to Latin + Latin Extended + Vietnamese + Cyrillic, weights
+   400-800 (opsz 14): 75 KB. Other scripts fall back to --ff-script. */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-cyr-wght.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: block;
+}
 
 :root {
-  /* JetBrains Mono only covers Latin: other scripts fall back, glyph by glyph,
-     to the system fonts of --ff-script (set per language below). */
+  /* JetBrains Mono and Inter only cover some scripts: the others fall back,
+     glyph by glyph, to the system fonts of --ff-script (set per language below). */
   --ff-script: system-ui;
   --ff-mono: "JetBrains Mono", var(--ff-script), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --ff-body: var(--ff-mono);
-  --ff-disp: var(--ff-mono);
+  --ff-text: "Inter", var(--ff-script), system-ui, sans-serif;
+  --ff-body: var(--ff-text);
+  --ff-disp: var(--ff-text);
 
-  --r: .625rem;
-  --r-sm: .5rem;
-  --pill: .5rem;
+  --r: 16px;
+  --r-sm: 12px;
+  --pill: 14px;
   --ease: cubic-bezier(.2, .7, .2, 1);
-
-  /* light */
-  --bg: #fbfcfd;
-  --bg-2: #f4f4f5;
-  --surface: #ffffff;
-  --surface-2: #ffffff;
-  --sunk: #f0f0f1;
-  --line: #e4e4e7;
-  --line-strong: #d4d4d8;
-  --text: #18181b;
-  --text-2: #3f3f46;
-  --text-3: #606067;
-  --brand: #1d6cb3;
-  --brand-grad: linear-gradient(#1d6cb3, #1d6cb3);
-  --brand-ink: #fafafa;
-  --brand-soft: rgba(29, 108, 179, .08);
-  --brand-line: rgba(29, 108, 179, .40);
-  --queue: #00786f;
-  --queue-soft: rgba(0, 150, 137, .08);
-  --queue-line: rgba(0, 150, 137, .40);
-  --neutral: #52525b;
-  --ok: #15803d;
-  --warn: #a35a00;
-  --warn-soft: rgba(244, 159, 30, .10);
-  --warn-line: rgba(244, 159, 30, .45);
-  --danger: #c4161c;
-  --halo: transparent;
-  --halo-2: transparent;
-  --shadow: none;
-  --toast-bg: #18181b;
-  --toast-text: #fafafa;
-  --grain-opacity: 0;
-  color-scheme: light;
 }
 
 /* System fonts per script, no web font: the bundle stays Latin-only. Set on
@@ -87,65 +73,158 @@
 /* hidden until the strings of the cached language are loaded (js/i18n.js) */
 html.airlock-i18n-pending body { visibility: hidden; }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a0a0c;
-    --bg-2: #0f0f12;
-    --surface: #121215;
-    --surface-2: #18181b;
-    --sunk: #1b1b1e;
-    --line: #262629;
-    --line-strong: #34343a;
-    --text: #e4e4e7;
-    --text-2: #b4b4bb;
-    --text-3: #8e8e96;
-    --brand: #4497da;
-    --brand-grad: linear-gradient(#4497da, #4497da);
-    --brand-ink: #18181b;
-    --brand-soft: rgba(68, 151, 218, .10);
-    --brand-line: rgba(68, 151, 218, .40);
-    --queue: #00bc7d;
-    --queue-soft: rgba(0, 188, 125, .09);
-    --queue-line: rgba(0, 188, 125, .38);
-    --neutral: #a1a1aa;
-    --ok: #2ac45c;
-    --warn: #f49f1e;
-    --warn-soft: rgba(244, 159, 30, .08);
-    --warn-line: rgba(244, 159, 30, .38);
-    --danger: #ff6467;
-    --toast-bg: #e4e4e7;
-    --toast-text: #18181b;
-    color-scheme: dark;
-  }
+/* ─── themes ─────────────────────────────────────────────────────────── */
+
+/* what every light theme shares (also the default, before js/theme.js runs) */
+:root, [data-scheme="light"] {
+  --line: rgba(255, 255, 255, .7);
+  --line-strong: rgba(90, 100, 117, .28);
+  --brand-ink: #ffffff;
+  --switch-grad: linear-gradient(135deg, #17853f, #0f6a31);
+  --switch-ink: #ffffff;
+  --switch-glow: 0 0 0 1px rgba(21, 128, 61, .35), 0 6px 18px rgba(21, 128, 61, .30);
+  --queue: #1d5bd8;
+  --queue-soft: rgba(29, 91, 216, .07);
+  --queue-line: rgba(29, 91, 216, .40);
+  --glow-q: 0 4px 12px rgba(29, 91, 216, .15);
+  --neutral: #4e5869;
+  --ok: #15803d;
+  --warn: #a35a00;
+  --warn-soft: rgba(244, 159, 30, .10);
+  --warn-line: rgba(244, 159, 30, .45);
+  --danger: #c4161c;
+  --toast-bg: #1a2130;
+  --toast-text: #e8edf4;
+  --sh-light: #ffffff;
+  --neo-out: 8px 8px 18px var(--sh-dark), -7px -7px 16px var(--sh-light);
+  --neo-out-sm: 5px 5px 10px var(--sh-dark), -4px -4px 9px var(--sh-light);
+  --neo-in: inset 5px 5px 11px var(--sh-dark), inset -5px -5px 11px var(--sh-light);
+  --shadow: var(--neo-out-sm);
+  --rib: rgba(0, 0, 0, .045);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.5 0 0 0 -.25  1.5 0 0 0 -.25  1.5 0 0 0 -.25  0 0 0 0 .14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0 L28 8.08 L28 24.25 L14 32.33 L0 24.25 L0 8.08 Z M14 32.33 L14 48.5' fill='none' stroke='%23586274' stroke-opacity='.22' stroke-width='.8'/%3E%3C/svg%3E");
+  color-scheme: light;
 }
-:root[data-theme="dark"] {
-  --bg: #0a0a0c;
-  --bg-2: #0f0f12;
-  --surface: #121215;
-  --surface-2: #18181b;
-  --sunk: #1b1b1e;
-  --line: #262629;
-  --line-strong: #34343a;
-  --text: #e4e4e7;
-  --text-2: #b4b4bb;
-  --text-3: #8e8e96;
-  --brand: #4497da;
-  --brand-grad: linear-gradient(#4497da, #4497da);
-  --brand-ink: #18181b;
-  --brand-soft: rgba(68, 151, 218, .10);
-  --brand-line: rgba(68, 151, 218, .40);
-  --queue: #00bc7d;
-  --queue-soft: rgba(0, 188, 125, .09);
-  --queue-line: rgba(0, 188, 125, .38);
-  --neutral: #a1a1aa;
-  --ok: #2ac45c;
+
+/* what every dark theme shares */
+[data-scheme="dark"] {
+  --line: rgba(255, 255, 255, .06);
+  --line-strong: rgba(255, 255, 255, .12);
+  --brand-ink: #04121c;
+  --switch-grad: linear-gradient(135deg, #5ee69a, #22c55e);
+  --switch-ink: #04140a;
+  --switch-glow: 0 0 0 1px rgba(62, 227, 138, .5), 0 0 18px rgba(62, 227, 138, .35), 0 0 40px rgba(62, 227, 138, .12);
+  --queue: #6aa8ff;
+  --queue-soft: rgba(106, 168, 255, .07);
+  --queue-line: rgba(106, 168, 255, .42);
+  --glow-q: 0 0 14px rgba(106, 168, 255, .22);
+  --ok: #3ee38a;
   --warn: #f49f1e;
   --warn-soft: rgba(244, 159, 30, .08);
   --warn-line: rgba(244, 159, 30, .38);
-  --danger: #ff6467;
-  --toast-bg: #e4e4e7;
-  --toast-text: #18181b;
+  --danger: #ff6b6e;
+  --neo-out: 8px 8px 18px var(--sh-dark), -7px -7px 16px var(--sh-light);
+  --neo-out-sm: 5px 5px 10px var(--sh-dark), -4px -4px 9px var(--sh-light);
+  --neo-in: inset 5px 5px 11px var(--sh-dark), inset -4px -4px 10px var(--sh-light);
+  --shadow: var(--neo-out-sm);
+  --rib: rgba(255, 255, 255, .035);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.5 0 0 0 -.25  1.5 0 0 0 -.25  1.5 0 0 0 -.25  0 0 0 0 .10'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0 L28 8.08 L28 24.25 L14 32.33 L0 24.25 L0 8.08 Z M14 32.33 L14 48.5' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='.8'/%3E%3C/svg%3E");
   color-scheme: dark;
+}
+
+/* Aurore (light): cool dawn, lilac greys, a peach-pink light at the top */
+:root, [data-theme="aurore"] {
+  --bg: #e6e6ef;
+  --bg-2: #e2e2eb;
+  --surface: #e8e8f1;
+  --surface-2: #eaeaf3;
+  --sunk: #dfdfe9;
+  --text: #1c1d2e;
+  --text-2: #3e4056;
+  --text-3: #5b5d73;
+  --brand: #1466c2;
+  --brand-grad: linear-gradient(135deg, #1b6fcb, #0f58ad);
+  --brand-soft: rgba(20, 102, 194, .08);
+  --brand-line: rgba(20, 102, 194, .45);
+  --glow: 0 0 0 1px rgba(20, 102, 194, .35), 0 6px 18px rgba(20, 102, 194, .35);
+  --sh-dark: #b5b5c8;
+  --sky: rgba(255, 160, 175, .22);
+}
+
+/* Ambre (light): warm paper, cream greys, an amber light */
+[data-theme="ambre"] {
+  --bg: #ede7de;
+  --bg-2: #e9e3da;
+  --surface: #efe9e0;
+  --surface-2: #f1ebe3;
+  --sunk: #e5dfd5;
+  --line: rgba(255, 255, 255, .65);
+  --line-strong: rgba(110, 90, 70, .26);
+  --text: #2a2119;
+  --text-2: #4c4136;
+  --text-3: #685b4e;
+  --brand: #135fb3;
+  --brand-grad: linear-gradient(135deg, #1a6cc6, #0f53a0);
+  --brand-soft: rgba(19, 95, 179, .08);
+  --brand-line: rgba(19, 95, 179, .42);
+  --glow: 0 0 0 1px rgba(19, 95, 179, .35), 0 6px 18px rgba(19, 95, 179, .33);
+  --neutral: #5c5145;
+  --sh-dark: #c9bfb1;
+  --sh-light: #fffaf3;
+  --toast-bg: #2a2119;
+  --toast-text: #f2ede6;
+  --sky: rgba(255, 175, 80, .20);
+}
+
+/* Pénombre (dark): warm graphite, greys leaning brown, an amber light */
+[data-theme="penombre"] {
+  --bg: #1c1a19;
+  --bg-2: #191716;
+  --surface: #201e1c;
+  --surface-2: #232120;
+  --sunk: #181615;
+  --line: rgba(255, 240, 225, .06);
+  --line-strong: rgba(255, 240, 225, .13);
+  --text: #f2ede6;
+  --text-2: #c4bbb0;
+  --text-3: #9a9086;
+  --brand: #5cb3f2;
+  --brand-grad: linear-gradient(135deg, #7cc4f5, #3d93e0);
+  --brand-soft: rgba(92, 179, 242, .10);
+  --brand-line: rgba(92, 179, 242, .45);
+  --glow: 0 0 0 1px rgba(92, 179, 242, .5), 0 0 16px rgba(92, 179, 242, .35), 0 0 36px rgba(92, 179, 242, .12);
+  --neutral: #b3aaa0;
+  --sh-dark: #0b0a09;
+  --sh-light: #2f2c29;
+  --toast-bg: #2f2c29;
+  --toast-text: #f2ede6;
+  --sky: rgba(255, 170, 90, .07);
+}
+
+/* Prune (dark): plum night, greys leaning violet like the vortex icon */
+[data-theme="prune"] {
+  --bg: #1d1922;
+  --bg-2: #1a171f;
+  --surface: #221d27;
+  --surface-2: #25202b;
+  --sunk: #19161d;
+  --line: rgba(255, 230, 250, .06);
+  --line-strong: rgba(255, 230, 250, .13);
+  --text: #f3edf3;
+  --text-2: #c6bacb;
+  --text-3: #9c8fa3;
+  --brand: #5fb4f4;
+  --brand-grad: linear-gradient(135deg, #7fc6f7, #4a8fe6);
+  --brand-soft: rgba(95, 180, 244, .10);
+  --brand-line: rgba(95, 180, 244, .45);
+  --glow: 0 0 0 1px rgba(95, 180, 244, .5), 0 0 16px rgba(95, 180, 244, .35), 0 0 36px rgba(95, 180, 244, .12);
+  --neutral: #b5a9ba;
+  --sh-dark: #0c0a0f;
+  --sh-light: #312a37;
+  --toast-bg: #312a37;
+  --toast-text: #f3edf3;
+  --sky: rgba(230, 110, 200, .08);
 }
 
 /* ─── base ───────────────────────────────────────────────────────────── */
@@ -153,12 +232,25 @@ html.airlock-i18n-pending body { visibility: hidden; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: var(--bg);
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(120% 60% at 50% -10%, var(--sky), transparent 60%), var(--bg);
   color: var(--text);
   font-family: var(--ff-body);
-  font-size: 13.5px;
+  font-size: 14px;
+  font-feature-settings: "cv11", "ss03", "calt";
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+/* the hull: grain everywhere, a hexagon mesh under the top of the page that
+   fades out downwards. A layer of its own, behind everything. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--noise), var(--hex);
+  background-size: 180px, 28px 48.5px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, .15) 260px, rgba(0, 0, 0, .06) 100%);
+          mask-image: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, .15) 260px, rgba(0, 0, 0, .06) 100%);
 }
 
 button, input, select { font: inherit; color: inherit; }
@@ -183,11 +275,12 @@ button:disabled { cursor: not-allowed; }
 
 /* ─── typography ─────────────────────────────────────────────────────── */
 
+/* the "control screen" labels: mono, capitals, wide tracking */
 .eyebrow {
   display: flex; align-items: center; gap: 0;
   font-family: var(--ff-mono);
-  font-size: 11px; font-weight: 500;
-  letter-spacing: .02em;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
   color: var(--text-3);
 }
 /* the theme's bracket labels: [focus] */
@@ -197,8 +290,8 @@ button:disabled { cursor: not-allowed; }
 
 .display {
   font-family: var(--ff-disp);
-  font-weight: 700;
-  letter-spacing: -.025em;
+  font-weight: 750;
+  letter-spacing: -.022em;
   line-height: 1.15;
 }
 
@@ -206,9 +299,10 @@ kbd {
   display: inline-block;
   min-width: 1.7em;
   padding: 0 5px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
   background: var(--sunk);
+  box-shadow: var(--neo-in);
   font-family: var(--ff-mono);
   font-size: .85em; font-weight: 600;
   line-height: 1.55;
@@ -219,10 +313,13 @@ kbd {
 
 /* ─── surfaces ───────────────────────────────────────────────────────── */
 
+/* raised: the page colour, a matte grain, a light and a dark shadow */
 .card {
-  background: var(--surface);
+  background: var(--surface) var(--noise);
+  background-size: 180px;
   border: 1px solid var(--line);
   border-radius: var(--r);
+  box-shadow: var(--neo-out);
 }
 
 .callout {
@@ -239,25 +336,29 @@ kbd {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 38px;
   padding: 0 16px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: var(--pill);
-  background: var(--surface);
+  background: var(--surface) var(--noise);
+  background-size: 180px;
+  box-shadow: var(--neo-out-sm);
   color: var(--text);
-  font-size: 13px; font-weight: 500;
-  transition: border-color .15s, background-color .15s, color .15s;
+  font-size: 13px; font-weight: 550;
+  transition: box-shadow .15s, color .15s, filter .15s;
 }
-.btn:hover:not(:disabled) { background: var(--sunk); }
+.btn:hover:not(:disabled) { color: var(--brand); }
+.btn:active:not(:disabled) { box-shadow: var(--neo-in); }
 .btn:disabled { opacity: .5; }
 
 .btn-primary {
   border-color: transparent;
-  background: var(--brand);
+  background: var(--brand-grad);
+  box-shadow: var(--glow);
   color: var(--brand-ink);
-  font-weight: 600;
+  font-weight: 650;
 }
-.btn-primary:hover:not(:disabled) { background: var(--brand); filter: brightness(1.08); }
+.btn-primary:hover:not(:disabled) { color: var(--brand-ink); filter: brightness(1.08); }
 
-.btn-ghost { background: transparent; }
+.btn-ghost { background: transparent; box-shadow: none; }
 
 .tag {
   display: inline-flex; align-items: center; gap: 6px;
@@ -265,7 +366,7 @@ kbd {
   border-radius: 999px;
   font-family: var(--ff-mono);
   font-size: 11px; font-weight: 500;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   color: var(--text-3);
   vertical-align: 2px;
 }

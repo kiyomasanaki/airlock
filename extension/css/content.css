@@ -2,7 +2,8 @@
  * option is turned on from the Options page)
  *
  * Floating, draggable card, anchored bottom right by default.
- * Same palette as css/tokens.css (the wqqz.dev theme), copied rather than imported: this file is
+ * Same palette as css/tokens.css (3.0: Aurore when the system is light,
+ * Pénombre when it is dark), copied rather than imported: this file is
  * injected into third-party pages, so everything is prefixed with our ids and
  * the variables are scoped to our own elements. System monospace on purpose:
  * bundled fonts would need web_accessible_resources, which lets any site
@@ -10,20 +11,22 @@
  */
 
 #airlock-banner, #airlock-shortcut-warning {
-  --al-bg: #ffffff;
-  --al-sunk: #f0f0f1;
-  --al-line: #e4e4e7;
-  --al-line-strong: #d4d4d8;
-  --al-text: #18181b;
-  --al-text-2: #3f3f46;
-  --al-text-3: #606067;
-  --al-brand: #1d6cb3;
-  --al-brand-grad: linear-gradient(#1d6cb3, #1d6cb3);
-  --al-brand-soft: rgba(29, 108, 179, .08);
-  --al-brand-line: rgba(29, 108, 179, .40);
+  --al-bg: #e8e8f1;
+  --al-sunk: #dfdfe9;
+  --al-line: rgba(255, 255, 255, .8);
+  --al-line-strong: rgba(90, 100, 117, .28);
+  --al-text: #1c1d2e;
+  --al-text-2: #3e4056;
+  --al-text-3: #5b5d73;
+  --al-brand: #1466c2;
+  --al-brand-grad: linear-gradient(135deg, #1b6fcb, #0f58ad);
+  --al-brand-soft: rgba(20, 102, 194, .08);
+  --al-brand-line: rgba(20, 102, 194, .45);
   --al-ok: #15803d;
   --al-warn: #a35a00;
-  --al-shadow: 0 10px 30px rgba(24, 24, 27, .12), 0 1px 3px rgba(24, 24, 27, .08);
+  /* the page behind is not ours: a soft raised shadow, no light twin */
+  --al-shadow: 10px 12px 30px rgba(60, 60, 90, .22), 0 1px 3px rgba(60, 60, 90, .12), inset 1px 1px 0 rgba(255, 255, 255, .8);
+  --al-inset: inset 3px 3px 7px #b5b5c8, inset -3px -3px 7px #ffffff;
   --al-script: system-ui;
   --al-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, var(--al-script), monospace;
 }
@@ -48,20 +51,21 @@
 #airlock-shortcut-warning:lang(ur) { --al-script: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", "Noto Naskh Arabic", system-ui; }
 @media (prefers-color-scheme: dark) {
   #airlock-banner, #airlock-shortcut-warning {
-    --al-bg: #121215;
-    --al-sunk: #1b1b1e;
-    --al-line: #262629;
-    --al-line-strong: #34343a;
-    --al-text: #e4e4e7;
-    --al-text-2: #b4b4bb;
-    --al-text-3: #8e8e96;
-    --al-brand: #4497da;
-    --al-brand-grad: linear-gradient(#4497da, #4497da);
-    --al-brand-soft: rgba(68, 151, 218, .10);
-    --al-brand-line: rgba(68, 151, 218, .40);
-    --al-ok: #2ac45c;
+    --al-bg: #201e1c;
+    --al-sunk: #181615;
+    --al-line: rgba(255, 240, 225, .08);
+    --al-line-strong: rgba(255, 240, 225, .14);
+    --al-text: #f2ede6;
+    --al-text-2: #c4bbb0;
+    --al-text-3: #9a9086;
+    --al-brand: #5cb3f2;
+    --al-brand-grad: linear-gradient(135deg, #7cc4f5, #3d93e0);
+    --al-brand-soft: rgba(92, 179, 242, .10);
+    --al-brand-line: rgba(92, 179, 242, .45);
+    --al-ok: #3ee38a;
     --al-warn: #f49f1e;
-    --al-shadow: 0 14px 40px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .4);
+    --al-shadow: 10px 14px 40px rgba(0, 0, 0, .6), 0 1px 3px rgba(0, 0, 0, .4), inset 1px 1px 0 rgba(255, 240, 225, .06);
+    --al-inset: inset 3px 3px 7px #0b0a09, inset -3px -3px 7px #2f2c29;
   }
 }
 
@@ -83,7 +87,7 @@
 
   background: var(--al-bg);
   border: 1px solid var(--al-line);
-  border-radius: 10px;
+  border-radius: 16px;
   box-shadow: var(--al-shadow);
 
   font-family: var(--al-mono);
@@ -101,10 +105,10 @@
 #airlock-banner.airlock-banner::before {
   content: "";
   position: absolute;
-  inset-inline-start: 0; top: 16px; bottom: 16px;
+  inset-inline-start: 0; top: 0; bottom: 0;
   width: 3px;
-  border-radius: 0; border-start-end-radius: 3px; border-end-end-radius: 3px;
-  background: var(--al-brand-grad);
+  background: var(--al-brand);
+  box-shadow: 0 0 10px var(--al-brand);
 }
 #airlock-banner *, #airlock-shortcut-warning * { box-sizing: border-box; }
 
