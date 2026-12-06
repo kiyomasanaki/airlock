@@ -15,7 +15,9 @@ the extension uses: zinc greys, JetBrains Mono for all text, one blue accent,
 centred text nav, a single 48rem column, bracketed contact links. Light or dark
 follows the system. The font is served from docs/fonts, no third-party request.
 
-Also builds translate.html, where anyone can correct the interface strings line
+Also builds demo.html, where the real popup runs in the page (a copy of extension/
+in docs/demo/, with docs/demo-shim.js standing in for the chrome.* APIs), and
+translate.html, where anyone can correct the interface strings line
 by line: it reads the extension's own string files, copied here (i18n.js,
 locales/<code>.js) plus locales.js for the manifest strings of _locales/.
 
@@ -313,7 +315,7 @@ def to_html(md):
 
 def page(title, lang, current, body, scripts=()):
     items = ([("index.html", "Home")] + [(dest, label) for dest, _, label in PAGES.values()]
-             + [("translate.html", "Translations"), ("support.html", "Support")])
+             + [("demo.html", "Demo"), ("translate.html", "Translations"), ("support.html", "Support")])
     links = "\n".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a></li>'
         for href, label in items
@@ -328,7 +330,7 @@ def page(title, lang, current, body, scripts=()):
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<style>{CSS}</style>
+<style>{CSS}{DEMO_CSS if current == "demo.html" else ""}</style>
 </head>
 <body>
 <nav><ul>
@@ -356,6 +358,7 @@ shortcut instead of diving into it, then decide: switch, queue or drop.</p>
 <li><a href="privacy-policy.html"><span class="t">Privacy policy</span><span class="d">What Airlock stores, and what never leaves your machine.</span></a></li>
 <li><a href="legal-notice.html"><span class="t">Legal notice</span><span class="d">Publisher, hosting, licence.</span></a></li>
 <li><a href="roadmap.html"><span class="t">Roadmap</span><span class="d">What is done, what comes next, and the rules that keep Airlock small.</span></a></li>
+<li><a href="demo.html"><span class="t">Demo</span><span class="d">Try the real popup in this page, before installing anything.</span></a></li>
 <li><a href="translate.html"><span class="t">Translations</span><span class="d">Correct the interface in your language, line by line.</span></a></li>
 <li><a href="support.html"><span class="t">Support</span><span class="d">A bug, an idea, a question: write to the author.</span></a></li>
 </ul>
@@ -422,6 +425,83 @@ that delivers the email. Your focus, queue and history never leave your browser.
 </main>"""
 
 
+STORE = "https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"
+
+DEMO = f"""<main>
+<h1>Try Airlock</h1>
+<p class="updated">The real popup of Airlock, running in this page: same code, same look. Nothing to
+install, nothing sent: what you type stays in this browser.</p>
+<div class="demo">
+<div class="demo-frame"><iframe id="demoFrame" src="demo/pages/popup.html" title="Airlock popup (demo)"></iframe></div>
+<div class="demo-side">
+<ol>
+<li><b>Type an idea</b> in the field: the question appears at once. Answer with a click, or press
+Enter, then 1, 2 or 3.</li>
+<li><b>Drag an idea</b> of the queue by its dots to put it where it belongs.</li>
+<li><b>Click a #tag</b> to see only those ideas.</li>
+<li><b>Change the theme</b> with the round button at the top, or "theme" at the bottom. Change the
+language with the flag.</li>
+</ol>
+<p>In the real extension, <code>Ctrl+Shift+E</code> opens it from any tab, and a small card reminds
+you of your focus on claude.ai (or on every site, if you want).</p>
+<div class="demo-btns">
+<a class="primary" href="{STORE}">Add to Chrome, free</a>
+<button type="button" id="demoReset">Start the demo again</button>
+</div>
+<p class="demo-more"><a href="demo/pages/themes.html" target="_blank" rel="noopener">The four themes</a> ·
+<a href="demo/pages/wide.html" target="_blank" rel="noopener">The wide view</a></p>
+</div>
+</div>
+</main>"""
+
+DEMO_CSS = """
+.demo { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; margin-top: 8px; }
+.demo-frame { flex: 0 0 auto; width: 382px; height: 602px; border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; background: var(--card); box-shadow: 0 20px 50px rgba(0, 0, 0, .25); }
+.demo-frame iframe { display: block; width: 380px; height: 600px; border: 0; }
+.demo-side { flex: 1 1 260px; min-width: 0; font-size: .85rem; line-height: 1.65; color: var(--muted); }
+.demo-side ol { padding-left: 1.3em; margin-bottom: 14px; }
+.demo-side li { margin-bottom: 10px; }
+.demo-side b { color: var(--foreground); font-weight: 600; }
+.demo-side code { font: inherit; padding: 1px 6px; border: 1px solid var(--border); border-radius: 6px; color: var(--foreground); }
+.demo-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 10px; }
+.demo-btns a, .demo-btns button { font: inherit; font-size: .85rem; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+.demo-btns .primary { background: var(--accent); border-color: var(--accent); color: var(--background); }
+.demo-more { font-size: .85rem; color: var(--muted); }
+.demo-more a { text-decoration: underline; text-underline-offset: 3px; }
+"""
+
+# What the demo copies from extension/: the pages a visitor can open from the
+# popup, the scripts and sheets they load, fonts and icons. Not the service
+# worker, the content script, the Options page or the native messaging bits.
+DEMO_PAGES = ["popup.html", "wide.html", "themes.html", "methodology.html", "about.html"]
+DEMO_SKIP_JS = {"background.js", "content.js", "options.js", "banner-strings.js", "worker-strings.js"}
+
+
+def copy_demo():
+    """extension/ -> docs/demo/, each page loading demo-env.js and the chrome.* stand-in first."""
+    out = DOCS / "demo"
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "pages").mkdir(parents=True)
+    for page_name in DEMO_PAGES:
+        src = (ROOT / "pages" / page_name).read_text(encoding="utf-8")
+        head = '<script src="../demo-env.js"></script>\n<script src="../../demo-shim.js"></script>\n'
+        assert "<script" in src, page_name
+        src = src.replace("<script", head + "<script", 1)
+        (out / "pages" / page_name).write_text(src, encoding="utf-8")
+    shutil.copytree(ROOT / "js", out / "js", ignore=lambda d, names: [n for n in names if n in DEMO_SKIP_JS])
+    shutil.copytree(ROOT / "css", out / "css", ignore=lambda d, names: [n for n in names if n == "content.css"])
+    shutil.copytree(ROOT / "fonts", out / "fonts", ignore=lambda d, names: [n for n in names if n.endswith(".txt")])
+    shutil.copytree(ROOT / "icons", out / "icons")
+    manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+    env = {"version": manifest["version"], "commands": manifest.get("commands", {})}
+    (out / "demo-env.js").write_text(
+        "// GENERATED by docs/build.py from extension/manifest.json: do not edit.\n"
+        f"const AIRLOCK_DEMO_MANIFEST = {json.dumps(env, ensure_ascii=False)};\n", encoding="utf-8")
+
+
 def copy_strings():
     """The extension's string files, served next to translate.html."""
     shutil.copyfile(ROOT / "js" / "i18n.js", DOCS / "i18n.js")
@@ -452,6 +532,10 @@ def main():
     (DOCS / "translate.html").write_text(
         page("Translations - Airlock", "en", "translate.html", TRANSLATE, scripts), encoding="utf-8")
     print("docs/translate.html")
+    copy_demo()
+    (DOCS / "demo.html").write_text(
+        page("Demo - Airlock", "en", "demo.html", DEMO, ["demo.js"]), encoding="utf-8")
+    print("docs/demo.html")
     (DOCS / "support.html").write_text(
         page("Support - Airlock", "en", "support.html", SUPPORT, ["i18n.js", "support.js"]), encoding="utf-8")
     print("docs/support.html")

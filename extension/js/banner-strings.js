@@ -29,8 +29,10 @@ const AIRLOCK_RTL = ['ar', 'ur'];
 // cached in the extension's own localStorage so pages paint in the right
 // language at once (same trick as js/theme.js); never the web page's storage
 const AIRLOCK_LANG_CACHE = 'airlock_lang_resolved';
-const AIRLOCK_EXT_PAGE = typeof location !== 'undefined' && location.protocol === 'chrome-extension:'
-  && typeof document !== 'undefined';
+// The demo on the website (docs/demo/) runs these same pages with a stand-in
+// for the chrome.* APIs and sets AIRLOCK_DEMO: it behaves as an extension page.
+const AIRLOCK_EXT_PAGE = typeof location !== 'undefined' && typeof document !== 'undefined'
+  && (location.protocol === 'chrome-extension:' || typeof AIRLOCK_DEMO !== 'undefined');
 const AIRLOCK_STRINGS = {};
 
 function airlockAddStrings(code, dict) {

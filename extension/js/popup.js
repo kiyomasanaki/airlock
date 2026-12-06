@@ -85,7 +85,9 @@ function pickTheme(choice, from) {
   const root = document.documentElement;
   const apply = () => { airlockSetTheme(choice); renderThemePicker(); };
   const before = root.dataset.theme;
-  if (airlockThemeFor(choice) === before || !document.startViewTransition
+  // no circle inside a frame (the website demo): view transitions there can
+  // take the whole page down in Chrome
+  if (airlockThemeFor(choice) === before || !document.startViewTransition || window.top !== window
       || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     apply();
     return;

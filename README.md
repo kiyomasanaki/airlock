@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Chrome Web Store" src="https://img.shields.io/chrome-web-store/v/cglobkabnahkkfhliljpipdneaijadcl?style=for-the-badge&label=Chrome%20Web%20Store&color=4497da&logo=googlechrome&logoColor=white"></a>
+  <a href="https://kiyomasanaki.github.io/airlock/demo.html"><img alt="Try the demo" src="https://img.shields.io/badge/Try%20the%20demo-in%20your%20browser-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <img alt="20 languages" src="https://img.shields.io/badge/languages-20-d946ef?style=for-the-badge">
   <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-00bc7d?style=for-the-badge">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-8b5cf6?style=for-the-badge">
