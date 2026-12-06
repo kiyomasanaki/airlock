@@ -219,6 +219,8 @@
 }
 
 /* next step: what turns the reminder into a starting point */
+/* hidden for now (3.0), like on the popup: remove this rule to bring it back */
+#airlock-banner .airlock-next { display: none !important; }
 #airlock-banner .airlock-next {
   display: flex;
   flex-direction: column;
