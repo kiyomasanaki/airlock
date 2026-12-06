@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title data-i18n="themesPageTitle">Airlock · Theme</title>
+<script src="../demo-env.js"></script>
+<script src="../../demo-shim.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/state.js"></script>
+<script src="../js/i18n.js"></script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/options.css">
+<link rel="stylesheet" href="../css/themes.css">
+</head>
+<body>
+
+<div class="wrap wrap-wide">
+  <div class="brand"><img src="../icons/icon32.png" alt="">Airlock</div>
+  <h1 class="display" id="themesHeading" data-i18n="themesTitle">Theme</h1>
+  <div class="subtitle" data-i18n="themesIntro"></div>
+
+  <!-- one card per theme, built by js/themes.js -->
+  <div class="theme-cards" id="themeCards" role="group" aria-labelledby="themesHeading"></div>
+
+  <button class="theme-auto" id="themeAuto" aria-pressed="false" data-i18n="themeAuto">follow the system</button>
+</div>
+
+<script src="../js/themes.js"></script>
+</body>
+</html>

@@ -304,6 +304,8 @@ degrade the experience.
 - [ ] Communicate on relevant channels (Product Hunt, Hacker News, r/productivity, ADHD
   communities, Twitter/X, LinkedIn)
 - [x] Simple presentation page
+- [x] **Demo on the site** `3.0.0`: the real popup runs in `demo.html`, a copy of the
+  extension with a stand-in for the chrome.* APIs; the data stays in the visitor's browser
 - [x] Set up a feedback channel (GitHub issue tracker, contact form `2.2.0`)
 
 **Exit condition:** a steady flow of installs and user feedback.

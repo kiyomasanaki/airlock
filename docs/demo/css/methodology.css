@@ -1,0 +1,273 @@
+/* Airlock - step breakdown view. Built on css/tokens.css.
+ *
+ * Left: the impulses (focus, queue, done). Right: the steps of the selected
+ * one, numbered on a vertical line. The first step not yet done is the only
+ * highlighted one: it is the thing to do now.
+ */
+
+html, body { height: 100%; }
+body { overflow: hidden; }
+
+/* ─── layout ─────────────────────────────────────────────────────────── */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 25%) 1fr;
+  height: 100vh;
+}
+
+.pane { height: 100vh; overflow-y: auto; padding: 28px 22px 40px; }
+.pane-left {
+  border-inline-end: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-2) 55%, transparent);
+}
+.pane-right { padding: 40px 48px 64px; }
+
+/* line length capped: past ~80 characters reading drops off */
+.pane-right > #detail { max-width: 760px; }
+
+/* scrollbars: the thin shared one of css/tokens.css */
+
+/* ─── header ─────────────────────────────────────────────────────────── */
+
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.brand img { width: 26px; height: 26px; border-radius: 7px; }
+.brand span {
+  font-family: var(--ff-mono);
+  font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+
+.eyebrow { margin-bottom: 10px; }
+
+/* ─── impulse list ───────────────────────────────────────────────────── */
+
+.impulse-group + .impulse-group { margin-top: 26px; }
+
+.impulse {
+  position: relative;
+  display: flex; align-items: flex-start; gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13.5px; line-height: 1.45;
+  text-align: start;
+  transition: background-color .16s, color .16s, border-color .16s;
+}
+.impulse:hover { background: var(--surface); color: var(--text); }
+.impulse[aria-current="true"] {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+.impulse[aria-current="true"]::before {
+  content: "";
+  position: absolute; inset-inline-start: -1px; top: 9px; bottom: 9px;
+  width: 3px; border-radius: 0; border-start-end-radius: 3px; border-end-end-radius: 3px;
+  background: var(--brand-grad);
+}
+.impulse .txt { flex: 1; word-break: break-word; }
+
+.pill {
+  flex-shrink: 0; margin-top: 6px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--line-strong);
+}
+.pill.is-focus { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
+.pill.is-queue { background: var(--queue); }
+
+.badge-count {
+  margin-inline-start: auto;
+  font-family: var(--ff-mono);
+  font-size: 10.5px; letter-spacing: 0;
+  color: var(--text-3);
+}
+
+.empty { padding: 10px 12px; font-size: 12.5px; line-height: 1.55; }
+.empty.sunken { border: 1px dashed var(--line-strong); border-radius: var(--r-sm); }
+
+/* ─── detail ─────────────────────────────────────────────────────────── */
+
+.head { margin-bottom: 22px; }
+.head h1 {
+  font-family: var(--ff-disp);
+  font-size: 34px; font-weight: 600;
+  letter-spacing: -.03em; line-height: 1.12;
+  text-wrap: balance;
+  margin-bottom: 8px;
+}
+.head .meta { font-family: var(--ff-mono); font-size: 11px; color: var(--text-3); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+
+/* ─── progress (this impulse only: not a score) ──────────────────────── */
+
+.progress-wrap { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.progress {
+  flex: 1;
+  height: 6px; border-radius: 999px; overflow: hidden;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+}
+.progress > i {
+  display: block; height: 100%; width: 0;
+  border-radius: 999px;
+  background: var(--brand-grad);
+  transition: width .35s var(--ease);
+}
+.progress-label {
+  flex-shrink: 0;
+  font-family: var(--ff-mono);
+  font-size: 11px; letter-spacing: 0;
+  color: var(--text-3);
+}
+
+/* ─── steps: numbers on a vertical line ──────────────────────────────── */
+
+.steps { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.step {
+  position: relative;
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 16px; align-items: center;
+  padding-block: 14px 14px; padding-inline: 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  transition: border-color .18s, background-color .18s;
+}
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute; inset-inline-start: 32px; top: calc(100% + 1px);
+  width: 1px; height: 6px;
+  background: var(--line-strong);
+}
+
+/* the step to do now */
+.step.current {
+  border-color: var(--brand-line);
+  background: var(--surface-2);
+  box-shadow: var(--shadow), 0 0 0 4px var(--brand-soft);
+}
+.step.current .step-text { font-weight: 550; color: var(--text); }
+
+.step.done { background: transparent; }
+.step.done .step-text {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+}
+
+.step-n {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  font-family: var(--ff-mono);
+  font-size: 12.5px; font-weight: 700;
+  color: var(--text-2);
+}
+.step.current .step-n { border-color: transparent; background: var(--brand-grad); color: var(--brand-ink); }
+.step.done .step-n { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: transparent; }
+
+.step-text { font-size: 14.5px; line-height: 1.55; color: var(--text-2); word-break: break-word; }
+
+.step-actions { display: flex; gap: 6px; align-items: center; }
+
+.step-check {
+  width: 34px; height: 34px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: 14px; line-height: 1;
+  transition: color .16s, border-color .16s, background-color .16s;
+}
+.step-check:hover { color: var(--ok); border-color: var(--ok); }
+.step.done .step-check { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+
+.step-del {
+  width: 28px; height: 28px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border: none; border-radius: 50%;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 15px; line-height: 1;
+  opacity: .6;
+  transition: color .16s, opacity .16s, background-color .16s;
+}
+.step:hover .step-del, .step-del:focus-visible { opacity: 1; }
+.step-del:hover { color: var(--danger); background: var(--sunk); }
+
+/* ─── add a step ─────────────────────────────────────────────────────── */
+
+.add-step { display: flex; gap: 8px; margin-top: 16px; }
+.add-step input {
+  flex: 1; min-width: 0;
+  min-height: 44px; padding: 0 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--pill);
+  background: transparent;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color .16s, background-color .16s, box-shadow .16s;
+}
+.add-step input::placeholder { color: var(--text-3); }
+.add-step input:focus {
+  border-style: solid; border-color: var(--brand-line);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+.add-step .btn { min-height: 44px; border-color: transparent; background: var(--brand-grad); color: var(--brand-ink); }
+
+/* ─── states ─────────────────────────────────────────────────────────── */
+
+.state {
+  display: grid; place-items: center; gap: 12px;
+  padding: 56px 30px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r);
+  text-align: center;
+  color: var(--text-2);
+}
+.state h2 { font-family: var(--ff-disp); font-size: 19px; font-weight: 600; letter-spacing: -.015em; color: var(--text); }
+.state p { max-width: 46ch; font-size: 13.5px; line-height: 1.6; }
+.state.error { border-style: solid; border-color: color-mix(in srgb, var(--danger) 40%, transparent); background: color-mix(in srgb, var(--danger) 7%, transparent); }
+.state.error h2 { color: var(--danger); }
+.state code {
+  display: inline-block; margin-top: 4px; padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--sunk);
+  font-family: var(--ff-mono); font-size: 12px;
+  color: var(--text-2);
+}
+
+.spinner {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid var(--line); border-top-color: var(--brand);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+/* a spinner must still say "working" without motion */
+@media (prefers-reduced-motion: reduce) {
+  .spinner { border-color: var(--brand-line); }
+}
+
+.state + .add-step, .state + .state { margin-top: 18px; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; height: auto; }
+  body { overflow: auto; }
+  .pane { height: auto; overflow: visible; }
+  .pane-left { border-inline-end: none; border-bottom: 1px solid var(--line); }
+  .pane-right { padding: 28px 22px 48px; }
+}
