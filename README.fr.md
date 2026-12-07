@@ -1,44 +1,45 @@
-<p align="center"><sub><a href="README.md">🇬🇧 English</a> &nbsp;·&nbsp; <b>🇫🇷 Français</b></sub></p>
+<div align="center">
 
-<p align="center">
-  <img src=".github/readme/banner-fr.webp" alt="Airlock : sas de concentration et contrôle des impulsions pour le TDAH" width="100%">
-</p>
+<img src=".github/readme/banner-fr.webp" alt="Airlock : tampon de focus et contrôle des impulsions pour le TDAH" width="100%">
 
-<h3 align="center">Ton cerveau lance des idées. Airlock les attrape.</h3>
+<h3>Ton cerveau lance des idées. Airlock les attrape.</h3>
 
-<p align="center">
-  Une extension Chrome qui place un <b>sas de 2 secondes</b> entre une impulsion et l'action qu'elle déclenche.<br>
-  Pensée pour les cerveaux TDAH. 100 % local. Zéro télémétrie.
-</p>
+Une extension Chrome qui place un **sas de 2 secondes** entre une impulsion et l'action qu'elle déclenche.<br />Pensée pour les cerveaux TDAH. 100 % local. Zéro télémétrie.
 
-<p align="center">
-  <a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Chrome Web Store" src="https://img.shields.io/chrome-web-store/v/cglobkabnahkkfhliljpipdneaijadcl?style=for-the-badge&label=Chrome%20Web%20Store&color=4497da&logo=googlechrome&logoColor=white"></a>
-  <a href="https://kiyomasanaki.github.io/airlock/demo.html"><img alt="Essayer la démo" src="https://img.shields.io/badge/Essayer%20la%20d%C3%A9mo-dans%20ton%20navigateur-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
-  <img alt="20 langues" src="https://img.shields.io/badge/langues-20-d946ef?style=for-the-badge">
-  <img alt="Aucune télémétrie" src="https://img.shields.io/badge/t%C3%A9l%C3%A9m%C3%A9trie-aucune-00bc7d?style=for-the-badge">
-  <img alt="Zéro dépendance" src="https://img.shields.io/badge/d%C3%A9pendances-0-8b5cf6?style=for-the-badge">
-  <img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-22d3ee?style=for-the-badge">
-</p>
+<a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Chrome Web Store" src="https://img.shields.io/chrome-web-store/v/cglobkabnahkkfhliljpipdneaijadcl?style=for-the-badge&label=Chrome%20Web%20Store&color=4497da&logo=googlechrome&logoColor=white"></a>
+<img alt="langues: 20" src="https://img.shields.io/badge/langues-20-d946ef?style=for-the-badge">
+<img alt="télémétrie: aucune" src="https://img.shields.io/badge/t%C3%A9l%C3%A9m%C3%A9trie-aucune-00bc7d?style=for-the-badge">
+<img alt="dépendances: 0" src="https://img.shields.io/badge/d%C3%A9pendances-0-8b5cf6?style=for-the-badge">
+<img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-22d3ee?style=for-the-badge">
 
-<p align="center">
-  <a href="#-ça-te-parle">🧠 Pourquoi</a> &nbsp;·&nbsp;
-  <a href="#-joue-ici">🎮 Jouer</a> &nbsp;·&nbsp;
-  <a href="#-ce-que-ça-fait">✨ Fonctions</a> &nbsp;·&nbsp;
-  <a href="#-installer">🚀 Installer</a> &nbsp;·&nbsp;
-  <a href="#-faq">💬 FAQ</a> &nbsp;·&nbsp;
-  <a href="#-sous-le-capot">🛠️ Code</a>
-</p>
+<sub><a href="README.md">English</a> · <a href=".github/readme/lang/README_zh-CN.md">简体中文</a> · <a href=".github/readme/lang/README_hi.md">हिन्दी</a> · <a href=".github/readme/lang/README_es.md">Español</a> · <b>Français</b> · <a href=".github/readme/lang/README_ar.md">العربية</a> · <a href=".github/readme/lang/README_bn.md">বাংলা</a> · <a href=".github/readme/lang/README_pt-BR.md">Português (Brasil)</a> · <a href=".github/readme/lang/README_ru.md">Русский</a> · <a href=".github/readme/lang/README_ur.md">اردو</a> · <a href=".github/readme/lang/README_id.md">Bahasa Indonesia</a> · <a href=".github/readme/lang/README_de.md">Deutsch</a> · <a href=".github/readme/lang/README_ja.md">日本語</a> · <a href=".github/readme/lang/README_sw.md">Kiswahili</a> · <a href=".github/readme/lang/README_mr.md">मराठी</a> · <a href=".github/readme/lang/README_te.md">తెలుగు</a> · <a href=".github/readme/lang/README_tr.md">Türkçe</a> · <a href=".github/readme/lang/README_ta.md">தமிழ்</a> · <a href=".github/readme/lang/README_vi.md">Tiếng Việt</a> · <a href=".github/readme/lang/README_ko.md">한국어</a></sub>
 
-<br>
+<a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Ajouter à Chrome" height="40" src="https://img.shields.io/badge/Ajouter%20%C3%A0%20Chrome-gratuit-4497da?style=for-the-badge&logo=googlechrome&logoColor=white"></a> <a href="https://kiyomasanaki.github.io/airlock/demo.html"><img alt="Essayer la démo" height="40" src="https://img.shields.io/badge/Essayer%20la%20d%C3%A9mo-dans%20ton%20navigateur-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white"></a> <a href="https://kiyomasanaki.github.io/airlock/translate.html"><img alt="Améliorer la traduction" height="40" src="https://img.shields.io/badge/Am%C3%A9liorer%20la%20traduction-ligne%20par%20ligne-d946ef?style=for-the-badge"></a>
 
-<p align="center">
-  <img src=".github/readme/fr/demo.webp" alt="Airlock en action : une idée est capturée avec Ctrl+Maj+E, Airlock demande si elle passe en premier, la touche 2 la met en file, la touche 3 laisse tomber la suivante" width="100%">
-  <br><sub>Le vrai popup, pas une maquette. Capturer, décider, se remettre au travail.</sub>
-</p>
+<br />
+
+<img src=".github/readme/fr/demo.webp" alt="Airlock en action : une idée est capturée avec Ctrl+Maj+E, Airlock demande si elle passe en premier, la touche 2 la met dans la file, la touche 3 laisse tomber la suivante" width="1000" />
+
+<sub>Le vrai popup, pas une maquette. Capturer, décider, retourner au travail.</sub>
+
+<br />
+
+<a href="#why">🧠 Pourquoi</a> &nbsp;·&nbsp;
+<a href="#play">🎮 Jouer</a> &nbsp;·&nbsp;
+<a href="#features">✨ Fonctions</a> &nbsp;·&nbsp;
+<a href="#install">🚀 Installer</a> &nbsp;·&nbsp;
+<a href="#faq">💬 FAQ</a>
+
+</div>
+
+> [!NOTE]
+> Cette page a été traduite automatiquement et peut contenir des erreurs. [Corrige une ligne sur la page de traduction](https://kiyomasanaki.github.io/airlock/translate.html). Les détails pour les développeurs sont dans le [README en anglais](README.md).
 
 ---
 
-## 🧠 Ça te parle
+<a id="why"></a>
+
+## 🧠 Ça te dit quelque chose ?
 
 - [x] Tu as ouvert un onglet pour vérifier un truc. Quarante minutes plus tard, tu as trois nouveaux projets et plus aucune idée du truc en question.
 - [x] Une idée géniale a surgi en pleine tâche. Tu l'as suivie. La tâche n'a pas survécu.
@@ -54,11 +55,13 @@ Airlock ne combat pas ce ressenti. Il donne à l'idée une porte où frapper : 
 
 ---
 
+<a id="play"></a>
+
 ## 🎮 Joue ici
 
 > Tu rédiges un rapport. Ça avance bien. Et puis, sorti de nulle part :
 >
-> 💭 *« Il faudrait que je cherche des vols pour Lisbonne. »*
+> 💭 *"Il faudrait que je cherche des vols pour Lisbonne."*
 >
 > **Elle passe en premier ?** Choisis ta réponse 👇
 
@@ -86,14 +89,14 @@ Airlock ne combat pas ce ressenti. Il donne à l'idée une porte où frapper : 
 
 </details>
 
-<sub>Tu n'as rien choisi ? Dans Airlock, après 20 secondes sans réponse (ou si tu fermes le popup), l'idée part dans la file. Rien de ce que tu captures n'est jamais perdu.</sub>
+<sub>Tu n'as rien choisi ? Après 20 secondes sans réponse (ou si tu fermes le popup), l'idée part dans la file. Rien de ce que tu captures n'est jamais perdu.</sub>
 
 ### Toute la boucle, en une image
 
 ```mermaid
 flowchart LR
     idea(["💡 Une idée surgit"]):::idea
-    lock{{"🚪 Elle passe en premier ?"}}:::lock
+    lock{{"🚪 Elle passe en premier ?"}}:::lock
     focus["🎯 Elle devient ton focus<br/>l'ancien attend en tête de file"]:::switch
     queue["📋 Elle attend son tour<br/>tu continues"]:::queue
     drop["🫧 Disparue<br/>et c'est très bien"]:::drop
@@ -111,6 +114,8 @@ flowchart LR
 
 ---
 
+<a id="features"></a>
+
 ## ✨ Ce que ça fait
 
 <table>
@@ -118,19 +123,19 @@ flowchart LR
 <td width="33%" valign="top">
 
 ### ⚡ Capture en 2 secondes
-<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>E</kbd> depuis n'importe quel onglet (<kbd>Cmd</kbd> sur Mac), tu tapes, <kbd>Entrée</kbd>. Rien d'autre à remplir.
+<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>E</kbd> depuis n'importe quel onglet (<kbd>Cmd</kbd> sur Mac), tape, <kbd>Entrée</kbd>. Rien d'autre à remplir.
 
 </td>
 <td width="33%" valign="top">
 
 ### 🎯 Un seul focus
-Une seule chose est « maintenant ». Elle reste sous tes yeux : dans le popup, dans l'info-bulle de l'icône, sur la carte de rappel.
+Une seule chose est « maintenant ». Elle reste sous tes yeux : dans le popup, dans l'infobulle de la barre d'outils, sur la carte de rappel.
 
 </td>
 <td width="33%" valign="top">
 
 ### 🚦 Trois réponses
-**je switch**, **file d'attente** ou **laisser tomber**, sur les touches <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>. Toute la boucle marche sans souris.
+**switch**, **file** ou **laisser tomber**, sur les touches <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>. La question apparaît dès que tu commences à taper, et toute la boucle marche sans la souris.
 
 </td>
 </tr>
@@ -138,27 +143,27 @@ Une seule chose est « maintenant ». Elle reste sous tes yeux : dans le popu
 <td valign="top">
 
 ### 🏷️ Des tags, pas de champs
-Tape `#admin` n'importe où dans une idée. Clique sur le tag pour ne voir que celles-là. C'est tout le système.
+Tape `#admin` n'importe où dans une idée. Clique sur le tag pour ne voir que celles-là. Glisse les points d'une idée pour la mettre où tu veux.
 
 </td>
 <td valign="top">
 
 ### 🪜 Plan d'action
-Trop gros pour démarrer ? Découpe le focus en toutes petites étapes. La prochaine te suit partout où le focus s'affiche.
+Trop gros pour commencer ? Découpe le focus en toutes petites étapes et coche-les une à une.
 
 </td>
 <td valign="top">
 
 ### 📌 Carte de rappel
-Une petite carte rappelle ton focus sur claude.ai, ou sur tous les sites si tu veux. 30 secondes, puis elle se repose 2 minutes.
+Une petite carte affiche ton focus sur claude.ai, ou sur tous les sites si tu veux. 30 secondes, puis elle se repose 2 minutes.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### ↩️ Annuler plutôt que « tu es sûr ? »
-Laisser tomber, supprimer, terminer, tout effacer : tout s'annule pendant quelques secondes, <kbd>Ctrl</kbd>+<kbd>Z</kbd> compris. Un clic raté ne coûte jamais une idée.
+### ↩️ Annuler, pas « tu es sûr ? »
+Laisser tomber, supprimer, terminé, réinitialiser : tout s'annule pendant quelques secondes, <kbd>Ctrl</kbd>+<kbd>Z</kbd> compris. Un clic de travers ne coûte jamais une idée.
 
 </td>
 <td valign="top">
@@ -169,26 +174,26 @@ Le popup montre les 10 premières idées. La vue large montre toute la file, pou
 </td>
 <td valign="top">
 
-### 🌍 20 langues
-Change de langue en direct d'un clic sur un drapeau, écriture de droite à gauche comprise. Clair ou sombre, à toi de voir.
+### 🎨 20 langues, 4 thèmes
+Change de langue en direct depuis un drapeau, de droite à gauche inclus. Quatre thèmes, deux clairs et deux sombres, ou celui du système.
 
 </td>
 </tr>
 </table>
 
-### 📸 De plus près
+### 📸 Un œil de plus près
 
 <table>
 <tr>
-<td width="50%"><img src=".github/readme/fr/tags.webp" alt="Tags : un clic sur #admin n'affiche que ces idées"><p align="center"><sub>🏷️ Un clic sur un tag filtre la file</sub></p></td>
-<td width="50%"><img src=".github/readme/fr/steps.webp" alt="Plan d'action : le focus découpé en petites étapes"><p align="center"><sub>🪜 Le plan d'action, une petite étape à la fois</sub></p></td>
+<td width="50%"><img src=".github/readme/fr/tags.webp" alt="Un clic sur un tag filtre la file"><p align="center"><sub>🏷️ Un clic sur un tag filtre la file</sub></p></td>
+<td width="50%"><img src=".github/readme/fr/steps.webp" alt="Le plan d'action, une petite étape à la fois"><p align="center"><sub>🪜 Le plan d'action, une petite étape à la fois</sub></p></td>
 </tr>
 <tr>
-<td><img src=".github/readme/fr/wide-view.webp" alt="Vue large : toute la file d'un coup"><p align="center"><sub>🖥️ La vue large, pour les longues files</sub></p></td>
-<td><img src=".github/readme/fr/reminder.webp" alt="Carte de rappel dans un coin d'une page web"><p align="center"><sub>📌 La carte de rappel, dans un coin de la page</sub></p></td>
+<td><img src=".github/readme/fr/wide-view.webp" alt="La vue large, pour les longues files"><p align="center"><sub>🖥️ La vue large, pour les longues files</sub></p></td>
+<td><img src=".github/readme/fr/reminder.webp" alt="La carte de rappel, dans un coin de la page"><p align="center"><sub>📌 La carte de rappel, dans un coin de la page</sub></p></td>
 </tr>
 <tr>
-<td colspan="2" align="center"><img src=".github/readme/fr/languages.webp" alt="Menu des langues avec 20 drapeaux" width="50%"><p align="center"><sub>🌍 20 langues, changées en direct</sub></p></td>
+<td colspan="2" align="center"><img src=".github/readme/fr/languages.webp" alt="20 langues, changées en direct" width="50%"><p align="center"><sub>🌍 20 langues, changées en direct</sub></p></td>
 </tr>
 </table>
 
@@ -196,17 +201,18 @@ Change de langue en direct d'un clic sur un drapeau, écriture de droite à gauc
 
 | Tu veux... | Fais ça |
 |---|---|
-| Capturer une idée | <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>E</kbd>, tape, <kbd>Entrée</kbd> |
+| Capturer une idée | <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>E</kbd>, <kbd>Entrée</kbd> |
 | Répondre à « elle passe en premier ? » | <kbd>1</kbd> je switch · <kbd>2</kbd> file d'attente · <kbd>3</kbd> laisser tomber |
-| Terminer ton focus | ✓ (l'idée suivante de la file prend le relais toute seule) |
+| Terminer ton focus | ✓ (l'idée suivante de la file prend la place toute seule) |
 | Prendre une idée de la file tout de suite | `→` |
-| Remonter une idée | `↑` |
-| Corriger une faute de frappe | ✏️ (marche aussi sur le focus) |
+| Réordonner la file | glisse les points d'une idée, ou utilise ↑ ↓ dessus |
+| Corriger une faute (marche aussi sur le focus) | ✏️ |
 | Supprimer une idée | `×` |
-| Oups | **annuler**, ou <kbd>Ctrl</kbd>+<kbd>Z</kbd> |
+| Oups | **annuler** / <kbd>Ctrl</kbd>+<kbd>Z</kbd> |
 | Découper le focus en étapes | 🪜 **plan d'action** |
 | Voir toute la file | 🖥️ **vue large** |
-| Signaler un bug, proposer une idée | 💬 **assistance** |
+| Changer l'apparence | 🎨 **thème** |
+| Signaler un bug, partager une idée | 💬 **assistance** |
 
 ---
 
@@ -231,41 +237,30 @@ Change de langue en direct d'un clic sur un drapeau, écriture de droite à gauc
 | Une IA qui réorganise ta journée | C'est toi qui décides. En deux secondes, avec trois touches |
 | Un compte dans le cloud | Tes idées ne regardent personne |
 
-**Un focus. Une file. Les victoires du jour.** C'est tout, et c'est voulu.
+**Un focus. Une file. Les victoires du jour. C'est tout, et c'est voulu.**
 
 > Airlock n'est ni un dispositif médical ni une thérapie. C'est un outil de productivité ordinaire, conçu *pour* les cerveaux TDAH dès le premier jour plutôt qu'adapté après coup. Il marche très bien sans TDAH aussi.
 
 ---
 
+<a id="install"></a>
+
 ## 🚀 Installer
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Ajouter à Chrome, gratuit" src="https://img.shields.io/badge/Ajouter%20%C3%A0%20Chrome-gratuit-4497da?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0a0c"></a>
+  <a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Ajouter à Chrome" height="40" src="https://img.shields.io/badge/Ajouter%20%C3%A0%20Chrome-gratuit-4497da?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
 </p>
 
 1. Ajoute Airlock depuis le **[Chrome Web Store](https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl)**
 2. Épingle-le dans la barre d'outils : icône puzzle, puis 📌
 3. Appuie sur <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>E</kbd> et tape la première chose qui te passe par la tête
 
-Les mises à jour arrivent toutes seules.
+Les mises à jour arrivent toutes seules. Envie de regarder d'abord ? Essaie la [démo dans ton navigateur](https://kiyomasanaki.github.io/airlock/demo.html).
 
-<details>
-<summary><b>Le lancer depuis les sources (développeurs)</b></summary>
-<br>
-
-1. Clone le repo dans un endroit stable, par exemple `~/extensions/airlock/`
-2. Ouvre `chrome://extensions/` et active le **Mode développeur** (en haut à droite)
-3. Clique sur **Charger l'extension non empaquetée** et choisis le dossier **`extension/`** du clone
-4. Épingle-la dans la barre d'outils
-
-> [!WARNING]
-> Chrome rattache les données d'une extension non empaquetée au dossier depuis lequel elle a été chargée. Charge-la depuis un autre dossier et elle démarre vide (tes données ne sont pas perdues, elles restent avec l'ancien dossier). La version du Store et une copie non empaquetée sont deux extensions distinctes : passe par l'export et l'import JSON (page Options) pour déplacer tes idées.
-
-Pour mettre à jour : `git pull` dans le dossier **déjà chargé**, puis **Actualiser** sur la carte de l'extension.
-
-</details>
 
 ---
+
+<a id="faq"></a>
 
 ## 💬 FAQ
 
@@ -273,33 +268,23 @@ Pour mettre à jour : `git pull` dans le dossier **déjà chargé**, puis **Act
 <summary><b>⌨️ Le raccourci ne fait rien</b></summary>
 <br>
 
-Chrome n'attribue le raccourci qu'à l'installation, et l'ignore sans rien dire si quelque chose d'autre l'utilise déjà. Airlock te prévient, sans aucune permission en plus :
-
-- **À l'installation :** la page Options s'ouvre une fois, avec un bouton vers `chrome://extensions/shortcuts`
-- **Sur l'icône :** un badge `!` reste tant qu'aucun raccourci n'est attribué
-- **Sur claude.ai :** appuyer sur le raccourci non attribué affiche un petit avertissement, ce qui prouve au passage que l'extension elle-même fonctionne
-
-Chrome n'écoute le raccourci que quand Chrome est l'application active. En attendant, un clic sur l'icône fait la même chose.
+Chrome n'attribue le raccourci qu'à l'installation, et l'ignore sans rien dire si autre chose l'utilise déjà. Airlock te le signale : la page Options s'ouvre une fois avec un bouton vers `chrome://extensions/shortcuts`, et un badge `!` reste sur l'icône tant qu'aucun raccourci n'est attribué. Chrome n'écoute le raccourci que lorsqu'il est l'application active ; un clic sur l'icône fait la même chose.
 
 </details>
 
 <details>
-<summary><b>🛡️ Chrome affiche « Extension non approuvée par la navigation sécurisée avec protection renforcée »</b></summary>
+<summary><b>🛡️ Chrome dit « non approuvée par la navigation sécurisée renforcée »</b></summary>
 <br>
 
-Ce message n'apparaît que si tu as activé la protection renforcée. Chrome l'affiche pour les extensions des développeurs récents sur le Web Store, jusqu'à ce qu'ils aient respecté ses règles pendant quelques mois. Ce n'est pas un signalement sur le code d'Airlock, et il disparaît tout seul.
+Ce message n'apparaît que si tu as activé la navigation sécurisée renforcée. Chrome l'affiche pour les extensions de développeurs récents sur le Web Store, tant qu'ils n'ont pas respecté ses règles pendant quelques mois. Ce n'est pas un signalement sur le code d'Airlock, et ça disparaît tout seul.
 
 </details>
 
 <details>
-<summary><b>📌 Quand la carte de rappel apparaît-elle ?</b></summary>
+<summary><b>📌 Quand la carte de rappel s'affiche-t-elle ?</b></summary>
 <br>
 
-- **claude.ai, nouvelle conversation ou accueil :** toujours, pour te rappeler ton focus avant de lancer autre chose
-- **Une conversation claude.ai déjà ouverte :** seulement si un focus est défini
-- **Tous les autres sites :** seulement si tu actives « Rappel du focus sur tous les sites » dans les Options (le désactiver retire la permission)
-
-Elle s'affiche 30 secondes, se repose 2 minutes, et ne part jamais tant que ta souris est dessus. Déplace-la où tu veux. Quand tu tapes dans un champ qu'elle recouvre, elle s'écarte. La croix la masque sur tous les onglets jusqu'au prochain changement de focus. Elle ne lit jamais la page.
+Sur claude.ai, elle s'affiche sur une nouvelle conversation ou la page d'accueil, et sur une conversation existante seulement si un focus est défini. Sur tous les autres sites, seulement si tu actives « Rappel du focus sur tous les sites » dans Options (le désactiver retire la permission). Elle s'affiche 30 secondes, se repose 2 minutes, ne part jamais tant que ta souris est dessus, et tu peux la glisser où tu veux. Quand tu tapes dans un champ qu'elle recouvre, elle se pousse. Le × la cache sur tous les onglets jusqu'à ce que ton focus change. Elle ne lit jamais la page.
 
 </details>
 
@@ -307,15 +292,15 @@ Elle s'affiche 30 secondes, se repose 2 minutes, et ne part jamais tant que ta s
 <summary><b>💾 Comment sauvegarder ou déplacer mes idées ?</b></summary>
 <br>
 
-Clic droit sur l'icône, **Options**, puis **Exporter en JSON**. **Importer un JSON** ramène tout : focus, file, historique et étapes. Les anciens exports de la version 1.0 sont toujours acceptés.
+Clic droit sur l'icône, **Options**, puis **Exporter en JSON**. **Importer un fichier JSON** remet tout : focus, file, historique et étapes. Les anciens exports de la version 1.0 sont toujours acceptés.
 
 </details>
 
 <details>
-<summary><b>🤖 Faut-il Claude ou une IA pour s'en servir ?</b></summary>
+<summary><b>🤖 Faut-il Claude ou une IA pour l'utiliser ?</b></summary>
 <br>
 
-Non. Airlock fonctionne entièrement seul, et tu écris tes étapes à la main. Le bouton **Générer avec Claude** est un bonus optionnel pour qui utilise déjà Claude Code : il reste inerte tant que tu n'installes pas toi-même son petit programme.
+Non. Airlock marche entièrement seul et tu écris tes étapes à la main. Le bouton **Générer avec Claude** est un plus optionnel pour ceux qui utilisent déjà Claude Code : il reste inerte tant que tu n'as pas installé son petit programme toi-même.
 
 </details>
 
@@ -323,62 +308,22 @@ Non. Airlock fonctionne entièrement seul, et tu écris tes étapes à la main. 
 <summary><b>📐 Pourquoi si peu de fonctions ?</b></summary>
 <br>
 
-Chaque règle ci-dessous est une contrainte, pas une préférence : c'est ce qui garde l'outil utilisable un mauvais jour.
-
-| Règle | Pourquoi |
-|---|---|
-| Un raccourci, un champ, Entrée | Capturer doit coûter moins cher que céder à l'impulsion |
-| Un seul focus actif | La décision est toujours « celle-ci, ou celle-là » |
-| Trois réponses : je switch, file d'attente, laisser tomber | Un choix borné, pas une séance de planification |
-| Laisser tomber est légitime | Lâcher prise est une issue valable, pas un échec |
-| Les tags ne sont que des `#mots` dans le texte | Chaque champ en plus est un endroit où caler |
-| Le lourd vit sur la page Options | Le popup reste utilisable sans réfléchir |
-| L'idée suivante prend le relais au ✓ | Finir ne devrait pas obliger à décider de la suite |
-| Annuler plutôt que des fenêtres de confirmation | Un clic raté ne coûte jamais une idée |
-| Rien de capturé n'est jamais perdu | Une capture sans réponse part dans la file au bout de 20 s ou à la fermeture du popup |
-
-Les nouvelles fonctions arrivent sur preuve d'un vrai besoin à l'usage, jamais « au cas où ». La [feuille de route](https://kiyomasanaki.github.io/airlock/roadmap.html) (en anglais) liste ce qui est fait et ce qui vient.
+Chaque règle est une contrainte, pas une préférence : un raccourci, un champ, exactement un focus, trois réponses, `laisser tomber` est une réponse légitime, ce qui est lourd vit sur la page Options. Les nouvelles fonctions arrivent sur preuve d'un vrai besoin à l'usage, jamais « au cas où ». La [feuille de route](https://kiyomasanaki.github.io/airlock/roadmap.html) (en anglais) liste ce qui est fait et ce qui vient.
 
 </details>
 
 ---
 
-## 🛠️ Sous le capot
-
-HTML, CSS et JavaScript tout simples. **Zéro dépendance, zéro étape de build** : modifie un fichier, clique sur **Actualiser** sur la carte de l'extension, c'est fait.
-
-```text
-airlock/
-├── extension/          tout ce que Chrome charge (manifest.json à sa racine)
-│   ├── pages/          popup, vue large, options, plan d'action, crédits
-│   ├── js/             un script par page, plus state.js, i18n.js,
-│   │   │               background.js (service worker), content.js (carte de rappel)
-│   │   └── locales/    19 traductions (l'anglais vit dans i18n.js)
-│   ├── css/            tokens.css (le design system) + une feuille par page
-│   ├── _locales/       nom et description du Store, par langue
-│   ├── icons/          icônes de la barre d'outils et drapeaux des langues
-│   └── fonts/          JetBrains Mono, embarquée (aucun appel réseau)
-├── docs/               le site sur GitHub Pages : feuille de route, confidentialité, assistance, traductions
-├── dev/
-│   ├── tools/          gen-strings.py : à lancer après tout changement de texte
-│   └── notes/          textes de la fiche Store et guide de publication
-└── .github/readme/     les images de cette page
-```
-
-Après avoir modifié un texte : `python3 dev/tools/gen-strings.py`, puis `python3 docs/build.py` pour rafraîchir le site.
-
----
-
 ## 🤝 Participer
 
-- 🌍 **Tu parles une autre langue ?** La [page de traduction](https://kiyomasanaki.github.io/airlock/translate.html#fr) montre chaque texte sur une ligne modifiable et transforme tes changements en issue GitHub toute prête. Aucun outil, juste un compte GitHub.
-- 💬 **Un bug, une idée, une question ?** Passe par le [formulaire de contact](https://kiyomasanaki.github.io/airlock/support.html?lang=fr), ou ouvre une issue.
-- ⭐ **Ça te plaît ?** Une étoile aide d'autres cerveaux TDAH à le trouver.
+- 🌍 **Tu parles une autre langue ?** La [page de traduction](https://kiyomasanaki.github.io/airlock/translate.html) montre chaque texte sur une ligne modifiable et transforme tes changements en ticket GitHub prêt à envoyer. Aucun outil, juste un compte GitHub.
+- 💬 **Un bug, une idée, une question ?** Utilise le [formulaire de contact](https://kiyomasanaki.github.io/airlock/support.html), ou ouvre un ticket.
+- ⭐ **Tu aimes ?** Une étoile aide d'autres cerveaux TDAH à le trouver.
 
 <br>
 
 <p align="center">
   <img src="extension/icons/icon128.png" alt="" width="56"><br>
-  <b>Fait pour les cerveaux qui ont 37 onglets ouverts.</b><br>
+  <b>Fait pour les cerveaux avec 37 onglets ouverts.</b><br>
   <sub><a href="https://kiyomasanaki.github.io/airlock/roadmap.html">Feuille de route</a> · <a href="https://kiyomasanaki.github.io/airlock/privacy-policy.html">Confidentialité</a> · <a href="https://kiyomasanaki.github.io/airlock/legal-notice.html">Mentions légales</a> · Licence MIT, voir <a href="LICENSE">LICENSE</a></sub>
 </p>
