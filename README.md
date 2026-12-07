@@ -1,42 +1,41 @@
-<p align="center"><sub><b>🇬🇧 English</b> &nbsp;·&nbsp; <a href="README.fr.md">🇫🇷 Français</a></sub></p>
+<div align="center">
 
-<p align="center">
-  <img src=".github/readme/banner.webp" alt="Airlock: ADHD focus buffer and impulse control" width="100%">
-</p>
+<img src=".github/readme/banner.webp" alt="Airlock: ADHD focus buffer and impulse control" width="100%">
 
-<h3 align="center">Your brain throws ideas. Airlock catches them.</h3>
+<h3>Your brain throws ideas. Airlock catches them.</h3>
 
-<p align="center">
-  A Chrome extension that puts a <b>2-second airlock</b> between an impulse and the action it triggers.<br>
-  Built for ADHD brains. 100% local. Zero telemetry.
-</p>
+A Chrome extension that puts a **2-second airlock** between an impulse and the action it triggers.<br />Built for ADHD brains. 100% local. Zero telemetry.
 
-<p align="center">
-  <a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Chrome Web Store" src="https://img.shields.io/chrome-web-store/v/cglobkabnahkkfhliljpipdneaijadcl?style=for-the-badge&label=Chrome%20Web%20Store&color=4497da&logo=googlechrome&logoColor=white"></a>
-  <a href="https://kiyomasanaki.github.io/airlock/demo.html"><img alt="Try the demo" src="https://img.shields.io/badge/Try%20the%20demo-in%20your%20browser-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
-  <img alt="20 languages" src="https://img.shields.io/badge/languages-20-d946ef?style=for-the-badge">
-  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-00bc7d?style=for-the-badge">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-8b5cf6?style=for-the-badge">
-  <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-22d3ee?style=for-the-badge">
-</p>
+<a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Chrome Web Store" src="https://img.shields.io/chrome-web-store/v/cglobkabnahkkfhliljpipdneaijadcl?style=for-the-badge&label=Chrome%20Web%20Store&color=4497da&logo=googlechrome&logoColor=white"></a>
+<img alt="languages: 20" src="https://img.shields.io/badge/languages-20-d946ef?style=for-the-badge">
+<img alt="telemetry: none" src="https://img.shields.io/badge/telemetry-none-00bc7d?style=for-the-badge">
+<img alt="dependencies: 0" src="https://img.shields.io/badge/dependencies-0-8b5cf6?style=for-the-badge">
+<img alt="licence: MIT" src="https://img.shields.io/badge/licence-MIT-22d3ee?style=for-the-badge">
 
-<p align="center">
-  <a href="#-sound-familiar">🧠 Why</a> &nbsp;·&nbsp;
-  <a href="#-play-it-right-here">🎮 Play</a> &nbsp;·&nbsp;
-  <a href="#-what-it-does">✨ Features</a> &nbsp;·&nbsp;
-  <a href="#-install">🚀 Install</a> &nbsp;·&nbsp;
-  <a href="#-faq">💬 FAQ</a> &nbsp;·&nbsp;
-  <a href="#-under-the-hood">🛠️ Code</a>
-</p>
+<sub><b>English</b> · <a href=".github/readme/lang/README_zh-CN.md">简体中文</a> · <a href=".github/readme/lang/README_hi.md">हिन्दी</a> · <a href=".github/readme/lang/README_es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href=".github/readme/lang/README_ar.md">العربية</a> · <a href=".github/readme/lang/README_bn.md">বাংলা</a> · <a href=".github/readme/lang/README_pt-BR.md">Português (Brasil)</a> · <a href=".github/readme/lang/README_ru.md">Русский</a> · <a href=".github/readme/lang/README_ur.md">اردو</a> · <a href=".github/readme/lang/README_id.md">Bahasa Indonesia</a> · <a href=".github/readme/lang/README_de.md">Deutsch</a> · <a href=".github/readme/lang/README_ja.md">日本語</a> · <a href=".github/readme/lang/README_sw.md">Kiswahili</a> · <a href=".github/readme/lang/README_mr.md">मराठी</a> · <a href=".github/readme/lang/README_te.md">తెలుగు</a> · <a href=".github/readme/lang/README_tr.md">Türkçe</a> · <a href=".github/readme/lang/README_ta.md">தமிழ்</a> · <a href=".github/readme/lang/README_vi.md">Tiếng Việt</a> · <a href=".github/readme/lang/README_ko.md">한국어</a></sub>
 
-<br>
+<a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Add to Chrome" height="40" src="https://img.shields.io/badge/Add%20to%20Chrome-free-4497da?style=for-the-badge&logo=googlechrome&logoColor=white"></a> <a href="https://kiyomasanaki.github.io/airlock/demo.html"><img alt="Try the demo" height="40" src="https://img.shields.io/badge/Try%20the%20demo-in%20your%20browser-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white"></a> <a href="https://kiyomasanaki.github.io/airlock/translate.html"><img alt="Improve the translation" height="40" src="https://img.shields.io/badge/Improve%20the%20translation-line%20by%20line-d946ef?style=for-the-badge"></a>
 
-<p align="center">
-  <img src=".github/readme/demo.webp" alt="Airlock in action: an idea is captured with Ctrl+Shift+E, Airlock asks whether it goes first, key 2 queues it, key 3 drops the next one" width="100%">
-  <br><sub>The real popup, not a mock-up. Capture, decide, back to work.</sub>
-</p>
+<br />
+
+<img src=".github/readme/demo.webp" alt="Airlock in action: an idea is captured with Ctrl+Shift+E, Airlock asks whether it goes first, key 2 queues it, key 3 drops the next one" width="1000" />
+
+<sub>The real popup, not a mock-up. Capture, decide, back to work.</sub>
+
+<br />
+
+<a href="#why">🧠 Why</a> &nbsp;·&nbsp;
+<a href="#play">🎮 Play</a> &nbsp;·&nbsp;
+<a href="#features">✨ Features</a> &nbsp;·&nbsp;
+<a href="#install">🚀 Install</a> &nbsp;·&nbsp;
+<a href="#faq">💬 FAQ</a> &nbsp;·&nbsp;
+<a href="#code">🛠️ Code</a>
+
+</div>
 
 ---
+
+<a id="why"></a>
 
 ## 🧠 Sound familiar?
 
@@ -50,9 +49,11 @@ With ADHD, a new idea doesn't feel like a distraction. It feels like **the most 
 Airlock doesn't fight that feeling. It gives the idea a door to knock on: caught in two seconds, written down, ranked against what you're doing. Then you get back to it.
 
 > [!NOTE]
-> **Why "Airlock"?** On a spaceship, the airlock is the small chamber between two doors. Nothing gets from outside to inside without passing through it first. Your focus is the inside.
+> **Why “Airlock”?** On a spaceship, the airlock is the small chamber between two doors. Nothing gets from outside to inside without passing through it first. Your focus is the inside.
 
 ---
+
+<a id="play"></a>
 
 ## 🎮 Play it right here
 
@@ -82,11 +83,11 @@ Airlock doesn't fight that feeling. It gives the idea a door to knock on: caught
 <summary><kbd>&nbsp;3&nbsp;</kbd> &nbsp;<b>drop</b>: it was just a passing thought</summary>
 <br>
 
-🫧 Poof. Gone, and that's a perfectly good answer. No guilt, no streak to break, no "you abandoned 12 ideas this week". Changed your mind? **undo** stays on screen for a few seconds.
+🫧 Poof. Gone, and that's a perfectly good answer. No guilt, no streak to break, no “you abandoned 12 ideas this week”. Changed your mind? **undo** stays on screen for a few seconds.
 
 </details>
 
-<sub>Didn't pick anything? In Airlock, after 20 seconds without an answer (or if you close the popup), the idea goes to the queue. Nothing captured is ever lost.</sub>
+<sub>Didn't pick anything? After 20 seconds without an answer (or if you close the popup), the idea goes to the queue. Nothing captured is ever lost.</sub>
 
 ### The whole loop, in one picture
 
@@ -111,6 +112,8 @@ flowchart LR
 
 ---
 
+<a id="features"></a>
+
 ## ✨ What it does
 
 <table>
@@ -124,13 +127,13 @@ flowchart LR
 <td width="33%" valign="top">
 
 ### 🎯 One focus
-Exactly one thing is "now". It stays in sight: in the popup, in the toolbar tooltip, on the reminder card.
+Exactly one thing is “now”. It stays in sight: in the popup, in the toolbar tooltip, on the reminder card.
 
 </td>
 <td width="33%" valign="top">
 
 ### 🚦 Three answers
-**switch**, **queue** or **drop**, on keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>. The whole loop works without the mouse.
+**switch**, **queue** or **drop**, on keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>. The question appears as soon as you start typing, and the whole loop works without the mouse.
 
 </td>
 </tr>
@@ -138,13 +141,13 @@ Exactly one thing is "now". It stays in sight: in the popup, in the toolbar tool
 <td valign="top">
 
 ### 🏷️ Tags, no fields
-Type `#admin` anywhere in an idea. Click the tag to see only those. That's the whole system.
+Type `#admin` anywhere in an idea. Click the tag to see only those. Drag the dots of an idea to put it where it belongs.
 
 </td>
 <td valign="top">
 
 ### 🪜 Action plan
-Too big to start? Split the focus into tiny steps. The next one follows you everywhere the focus shows.
+Too big to start? Split the focus into tiny steps and tick them one at a time.
 
 </td>
 <td valign="top">
@@ -157,7 +160,7 @@ A small card shows your focus on claude.ai, or on every site if you want. 30 sec
 <tr>
 <td valign="top">
 
-### ↩️ Undo, not "are you sure?"
+### ↩️ Undo, not “are you sure?”
 Drop, delete, done, reset: all undoable for a few seconds, <kbd>Ctrl</kbd>+<kbd>Z</kbd> included. A misclick never costs an idea.
 
 </td>
@@ -169,8 +172,8 @@ The popup shows the first 10 ideas. The wide view shows the whole queue for the 
 </td>
 <td valign="top">
 
-### 🌍 20 languages
-Switch live from a flag, right-to-left included. Light or dark, your call.
+### 🎨 20 languages, 4 themes
+Switch language live from a flag, right-to-left included. Four themes, two light and two dark, or follow the system.
 
 </td>
 </tr>
@@ -180,15 +183,15 @@ Switch live from a flag, right-to-left included. Light or dark, your call.
 
 <table>
 <tr>
-<td width="50%"><img src=".github/readme/tags.webp" alt="Tags: click #admin to see only those ideas"><p align="center"><sub>🏷️ One click on a tag filters the queue</sub></p></td>
-<td width="50%"><img src=".github/readme/steps.webp" alt="Action plan: the focus split into small steps"><p align="center"><sub>🪜 The action plan, one small step at a time</sub></p></td>
+<td width="50%"><img src=".github/readme/tags.webp" alt="One click on a tag filters the queue"><p align="center"><sub>🏷️ One click on a tag filters the queue</sub></p></td>
+<td width="50%"><img src=".github/readme/steps.webp" alt="The action plan, one small step at a time"><p align="center"><sub>🪜 The action plan, one small step at a time</sub></p></td>
 </tr>
 <tr>
-<td><img src=".github/readme/wide-view.webp" alt="Wide view: the whole queue at once"><p align="center"><sub>🖥️ The wide view, for long queues</sub></p></td>
-<td><img src=".github/readme/reminder.webp" alt="Reminder card in the corner of a web page"><p align="center"><sub>📌 The reminder card, in a corner of the page</sub></p></td>
+<td><img src=".github/readme/wide-view.webp" alt="The wide view, for long queues"><p align="center"><sub>🖥️ The wide view, for long queues</sub></p></td>
+<td><img src=".github/readme/reminder.webp" alt="The reminder card, in a corner of the page"><p align="center"><sub>📌 The reminder card, in a corner of the page</sub></p></td>
 </tr>
 <tr>
-<td colspan="2" align="center"><img src=".github/readme/languages.webp" alt="Language menu with 20 flags" width="50%"><p align="center"><sub>🌍 20 languages, switched live</sub></p></td>
+<td colspan="2" align="center"><img src=".github/readme/languages.webp" alt="20 languages, switched live" width="50%"><p align="center"><sub>🌍 20 languages, switched live</sub></p></td>
 </tr>
 </table>
 
@@ -196,16 +199,17 @@ Switch live from a flag, right-to-left included. Light or dark, your call.
 
 | You want to... | Do this |
 |---|---|
-| Capture an idea | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, type, <kbd>Enter</kbd> |
-| Answer "does this go first?" | <kbd>1</kbd> switch · <kbd>2</kbd> queue · <kbd>3</kbd> drop |
+| Capture an idea | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Enter</kbd> |
+| Answer “does this go first?” | <kbd>1</kbd> switch · <kbd>2</kbd> queue · <kbd>3</kbd> drop |
 | Finish your focus | ✓ (the next idea in the queue takes over by itself) |
 | Take an idea from the queue now | `→` |
-| Move an idea up | `↑` |
-| Fix a typo | ✏️ (works on the focus too) |
+| Reorder the queue | drag the dots of an idea, or use ↑ ↓ on them |
+| Fix a typo (works on the focus too) | ✏️ |
 | Delete an idea | `×` |
-| Oops | **undo**, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> |
+| Oops | **undo** / <kbd>Ctrl</kbd>+<kbd>Z</kbd> |
 | Break the focus into steps | 🪜 **action plan** |
 | See the whole queue | 🖥️ **wide view** |
+| Change the look | 🎨 **theme** |
 | Report a bug, share an idea | 💬 **support** |
 
 ---
@@ -231,23 +235,25 @@ Switch live from a flag, right-to-left included. Light or dark, your call.
 | An AI reshuffling your day | You decide. In two seconds, with three keys |
 | A cloud account | Your ideas are nobody's business |
 
-**One focus. One queue. Today's wins.** That's it, and it's on purpose.
+**One focus. One queue. Today's wins. That's it, and it's on purpose.**
 
 > Airlock is not a medical device or a therapy. It's an ordinary productivity tool, designed *for* ADHD brains from day one rather than adapted afterwards. It works fine without ADHD too.
 
 ---
 
+<a id="install"></a>
+
 ## 🚀 Install
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Add to Chrome, free" src="https://img.shields.io/badge/Add%20to%20Chrome-free-4497da?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0a0c"></a>
+  <a href="https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl"><img alt="Add to Chrome" height="40" src="https://img.shields.io/badge/Add%20to%20Chrome-free-4497da?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
 </p>
 
 1. Add Airlock from the **[Chrome Web Store](https://chromewebstore.google.com/detail/airlock-capture-prioritis/cglobkabnahkkfhliljpipdneaijadcl)**
 2. Pin it to the toolbar: puzzle icon, then the 📌
 3. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> and type the first thing on your mind
 
-Updates arrive on their own.
+Updates arrive on their own. Want to look first? Try the [demo in your browser](https://kiyomasanaki.github.io/airlock/demo.html).
 
 <details>
 <summary><b>Run it from source instead (developers)</b></summary>
@@ -267,24 +273,20 @@ To update: `git pull` in the folder **already loaded**, then **Reload** on the e
 
 ---
 
+<a id="faq"></a>
+
 ## 💬 FAQ
 
 <details>
 <summary><b>⌨️ The shortcut does nothing</b></summary>
 <br>
 
-Chrome only binds the shortcut at install, and silently skips it if something else already uses it. Airlock tells you, without any extra permission:
-
-- **At install:** the Options page opens once, with a button to `chrome://extensions/shortcuts`
-- **On the icon:** a `!` badge stays until a shortcut is bound
-- **On claude.ai:** pressing the unbound shortcut shows a small warning, which also proves the extension itself works
-
-Chrome only listens to the shortcut while Chrome is the active app. Meanwhile, one click on the icon does the same.
+Chrome only binds the shortcut at install, and silently skips it if something else already uses it. Airlock tells you: the Options page opens once with a button to `chrome://extensions/shortcuts`, and a `!` badge stays on the icon until a shortcut is bound. Chrome only listens to the shortcut while it is the active app; one click on the icon does the same.
 
 </details>
 
 <details>
-<summary><b>🛡️ Chrome says "not trusted by Enhanced Safe Browsing"</b></summary>
+<summary><b>🛡️ Chrome says “not trusted by Enhanced Safe Browsing”</b></summary>
 <br>
 
 That message only shows if you turned on Enhanced Safe Browsing. Chrome shows it for extensions from developers who are new to the Web Store, until they have followed its policies for a few months. It isn't a report about Airlock's code, and it goes away on its own.
@@ -295,11 +297,7 @@ That message only shows if you turned on Enhanced Safe Browsing. Chrome shows it
 <summary><b>📌 When does the reminder card show up?</b></summary>
 <br>
 
-- **claude.ai, new conversation or home:** always, so you remember your focus before starting something new
-- **An existing claude.ai conversation:** only if a focus is set
-- **Every other site:** only if you turn on "Focus reminder on every site" in Options (turning it off removes the permission)
-
-It shows for 30 seconds, rests for 2 minutes, and never leaves while your mouse is on it. Drag it anywhere. When you type in a field it covers, it steps aside. The × hides it on every tab until your focus changes. It never reads the page.
+On claude.ai it shows on a new conversation or the home page, and on an existing conversation only if a focus is set. On every other site, only if you turn on “Focus reminder on every site” in Options (turning it off removes the permission). It shows for 30 seconds, rests for 2 minutes, never leaves while your mouse is on it, and you can drag it anywhere. When you type in a field it covers, it steps aside. The × hides it on every tab until your focus changes. It never reads the page.
 
 </details>
 
@@ -323,25 +321,13 @@ No. Airlock works fully on its own and you write your steps by hand. The **Gener
 <summary><b>📐 Why so few features?</b></summary>
 <br>
 
-Each rule below is a constraint, not a preference: it's what keeps the tool usable on a bad day.
-
-| Rule | Why |
-|---|---|
-| One shortcut, one field, Enter | Capture must cost less than acting on the impulse |
-| Exactly one active focus | The decision is always "this one, or that one" |
-| Three answers: switch, queue, drop | A bounded choice, not a planning session |
-| `drop` is legitimate | Letting go is a valid outcome, not a failure |
-| Tags are only `#words` in the text | Every extra field is a place to stall |
-| Heavy things live on the Options page | The popup stays usable without thinking |
-| Next idea promoted on ✓ | Finishing shouldn't require deciding what's next |
-| Undo instead of confirmation dialogs | A misclick never costs an idea |
-| Nothing captured is ever lost | An unanswered capture goes to the queue after 20 s or when the popup closes |
-
-New features arrive on proof of real need from actual use, never "just in case". The [roadmap](https://kiyomasanaki.github.io/airlock/roadmap.html) lists what's done and what's next.
+Each rule is a constraint, not a preference: one shortcut, one field, exactly one focus, three answers, `drop` is a legitimate answer, heavy things live on the Options page. New features arrive on proof of real need from actual use, never “just in case”. The [roadmap](https://kiyomasanaki.github.io/airlock/roadmap.html) lists what is done and what is next.
 
 </details>
 
 ---
+
+<a id="code"></a>
 
 ## 🛠️ Under the hood
 
@@ -350,22 +336,23 @@ Plain HTML, CSS and JavaScript. **Zero dependencies, zero build step**: edit a f
 ```text
 airlock/
 ├── extension/          everything Chrome loads (manifest.json at its root)
-│   ├── pages/          popup, wide view, options, action plan, credits
-│   ├── js/             one script per page, plus state.js, i18n.js,
+│   ├── pages/          popup, wide view, options, action plan, themes, credits
+│   ├── js/             one script per page, plus state.js, i18n.js, theme.js,
 │   │   │               background.js (service worker), content.js (reminder card)
 │   │   └── locales/    19 translations (English lives in i18n.js)
-│   ├── css/            tokens.css (the design system) + one sheet per page
+│   ├── css/            tokens.css (the design system and the 4 themes) + one sheet per page
 │   ├── _locales/       Store name and description, per language
 │   ├── icons/          toolbar icons and language flags
-│   └── fonts/          JetBrains Mono, bundled (no network call)
-├── docs/               the website on GitHub Pages: roadmap, privacy, support, translations
+│   └── fonts/          Inter and JetBrains Mono, bundled (no network call)
+├── docs/               the website on GitHub Pages: demo, roadmap, privacy, support, translations
 ├── dev/
-│   ├── tools/          gen-strings.py: run it after any string change
-│   └── notes/          Store listing copy and publishing guide
-└── .github/readme/     the images on this page
+│   ├── tools/          gen-strings.py, gen-readme.py: run them after any string change
+│   ├── readme/         the README template and its strings, one file per language
+│   └── notes/          Store listing copy, publishing guide, the 3.0 design draft
+└── .github/readme/     the images on this page, and the translated READMEs (lang/)
 ```
 
-After changing a string: `python3 dev/tools/gen-strings.py`, then `python3 docs/build.py` to refresh the website.
+After changing a string: `python3 dev/tools/gen-strings.py`, then `python3 docs/build.py` to refresh the website. After changing this README: edit `dev/readme/template.md` or `dev/readme/<code>.json`, then `python3 dev/tools/gen-readme.py`: it writes the 20 READMEs.
 
 ---
 
