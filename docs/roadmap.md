@@ -252,7 +252,8 @@ problem actually experienced during Phase 1.
   in the queue
 - [x] **Editing an existing item** `2.2.0`: pencil on the focus and on every queued idea, Enter saves, Esc cancels; the steps follow the new text
 - [x] **Drag-and-drop reordering** `3.0.0` of the queue: a grip of dots on each idea, drag it where it
-  belongs, or ↑ ↓ on the grip from the keyboard; replaces the "move up" button
+  belongs, or ↑ ↓ on the grip from the keyboard; replaces the "move up" button. `3.0.1`: the other
+  ideas glide out of the way while you drag
 - [ ] **Search** across captured items
 - [x] **Themes** (light/dark, following the system, toggle in the popup). `3.0.0`: new
   neumorphic look in four themes, Aurora and Amber (light), Dusk and Plum (dark), or

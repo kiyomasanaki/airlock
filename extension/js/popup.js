@@ -691,8 +691,38 @@ function moveIdea(from, to, after) {
   return true;
 }
 
+// Rows glide to their new place (FLIP): note where each row is, change the
+// DOM, then play each row from its old spot to the new one. Rows are matched
+// by the text they show (and rank among equal texts), so it also works across
+// render(), which rebuilds them.
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
+function rowKeys() {
+  const seen = {};
+  return [...$('queue').querySelectorAll('.queue-item')].map(r => {
+    // the text shown, not state.queue: the state may already hold the new order
+    const t = (r.querySelector('.qtext') || r).textContent;
+    const k = t + '\u0000' + (seen[t] = (seen[t] || 0) + 1);
+    return [k, r];
+  });
+}
+function flip(change) {
+  if (REDUCED_MOTION.matches) { change(); return; }
+  const before = new Map();
+  for (const [k, r] of rowKeys()) before.set(k, r.getBoundingClientRect().top);
+  change();
+  for (const [k, r] of rowKeys()) {
+    if (!before.has(k)) continue;
+    const dy = before.get(k) - r.getBoundingClientRect().top;
+    if (Math.abs(dy) < 1) continue;
+    r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }],
+      { duration: 200, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+  }
+}
+
 // The row is draggable only while its grip is held: text stays selectable.
-let dragFrom = null;
+// While it is dragged, the row itself moves through the list (the others make
+// room for it); the drop then saves the order shown.
+let dragFrom = null, dragRow = null, dropped = false;
 $('queue').addEventListener('pointerdown', e => {
   const g = e.target.closest('.qgrip');
   if (g && !editing) g.closest('.queue-item').draggable = true;
@@ -701,36 +731,45 @@ $('queue').addEventListener('dragstart', e => {
   const row = e.target.closest('.queue-item');
   if (!row || !row.draggable) return;
   dragFrom = parseInt(row.dataset.i, 10);
-  row.classList.add('dragging');
+  dragRow = row;
+  dropped = false;
   e.dataTransfer.effectAllowed = 'move';
   e.dataTransfer.setData('text/plain', state.queue[dragFrom] || '');
+  // after the browser took its drag image of the full row
+  requestAnimationFrame(() => row.classList.add('dragging'));
 });
-function clearDropMarks() {
-  for (const r of $('queue').querySelectorAll('.drop-before, .drop-after')) r.classList.remove('drop-before', 'drop-after');
-}
-function dropSide(row, e) {
-  const r = row.getBoundingClientRect();
-  return e.clientY > r.top + r.height / 2 ? 'after' : 'before';
-}
 $('queue').addEventListener('dragover', e => {
-  const row = e.target.closest('.queue-item');
-  if (dragFrom === null || !row) return;
+  if (dragFrom === null) return;
   e.preventDefault();
   e.dataTransfer.dropEffect = 'move';
-  clearDropMarks();
-  if (parseInt(row.dataset.i, 10) !== dragFrom) row.classList.add('drop-' + dropSide(row, e));
+  const row = e.target.closest('.queue-item');
+  if (!row || row === dragRow || row.getAnimations().length) return;
+  // (a row still gliding is skipped above, so its box is its resting place)
+  const r = row.getBoundingClientRect();
+  const ref = e.clientY > r.top + r.height / 2 ? row.nextElementSibling : row;
+  if (ref === dragRow || ref === dragRow.nextElementSibling && ref !== null) return;
+  if (ref === null && dragRow === row.parentNode.lastElementChild) return;
+  flip(() => row.parentNode.insertBefore(dragRow, ref));
 });
 $('queue').addEventListener('drop', e => {
-  const row = e.target.closest('.queue-item');
-  if (dragFrom === null || !row) return;
+  if (dragFrom === null) return;
   e.preventDefault();
-  const to = parseInt(row.dataset.i, 10);
-  if (moveIdea(dragFrom, to, dropSide(row, e) === 'after')) { save(); render(); }
+  dropped = true;
+  // the order shown: dragRow sits before its next row, or after the last one
+  const next = dragRow.nextElementSibling, prev = dragRow.previousElementSibling;
+  const moved = next ? moveIdea(dragFrom, parseInt(next.dataset.i, 10), false)
+    : prev ? moveIdea(dragFrom, parseInt(prev.dataset.i, 10), true) : false;
+  dragFrom = null; dragRow = null;
+  if (moved) save();
+  render();
 });
 $('queue').addEventListener('dragend', () => {
-  dragFrom = null;
-  clearDropMarks();
-  for (const r of $('queue').querySelectorAll('.queue-item')) { r.draggable = false; r.classList.remove('dragging'); }
+  const row = dragRow;
+  dragFrom = null; dragRow = null;
+  if (row) row.classList.remove('dragging');
+  // cancelled (Esc, dropped outside): the rows glide back
+  if (!dropped) flip(render);
+  for (const r of $('queue').querySelectorAll('.queue-item')) r.draggable = false;
 });
 
 // Keyboard: ↑ / ↓ on a grip move the idea one place among the ones shown,
@@ -746,7 +785,7 @@ $('queue').addEventListener('keydown', e => {
   if (j === undefined) return;
   const moved = state.queue[i];
   if (!moveIdea(i, j, e.key === 'ArrowDown')) return;
-  save(); render();
+  save(); flip(render);
   const k = state.queue.indexOf(moved);
   const next = $('queue').querySelector(`.qgrip[data-i="${k}"]`);
   if (next) next.focus();
