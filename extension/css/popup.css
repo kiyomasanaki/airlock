@@ -6,9 +6,20 @@
  */
 
 body {
+  position: relative;
   width: 380px;
   padding: 10px 12px 10px;
   background-attachment: scroll;
+}
+/* the hull's mesh again at the foot of the page, fading out upwards: anchored
+   to the bottom of the page, not to the footer, so it stays behind whatever
+   ends the popup (the footer, or the language / theme picker unfolded under it) */
+body::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset-inline: 0; bottom: 0; height: 96px;
+  background-image: var(--hex); background-size: 28px 48.5px; background-position: 0 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 30%, transparent 100%);
+          mask-image: linear-gradient(to top, #000 0, #000 30%, transparent 100%);
 }
 
 /* ─── top bar ────────────────────────────────────────────────────────── */
@@ -460,9 +471,9 @@ body {
 .queue-item.top .qgrip::before { background-image: radial-gradient(circle, var(--queue) 1.1px, transparent 1.5px); }
 .queue-item:hover .qgrip, .qgrip:focus-visible { opacity: 1; }
 .qgrip:active { cursor: grabbing; }
-.queue-item.dragging { opacity: .45; }
-.queue-item.drop-before { box-shadow: var(--neo-out-sm), 0 -3px 0 -1px var(--queue); }
-.queue-item.drop-after { box-shadow: var(--neo-out-sm), 0 3px 0 -1px var(--queue); }
+/* the dragged row stays in the list as an empty slot, outlined in queue blue */
+.queue-item.dragging { box-shadow: none; border: 1px dashed var(--queue-line); background: transparent; }
+.queue-item.dragging > * { visibility: hidden; }
 
 .qnum {
   align-self: center;
@@ -519,7 +530,10 @@ body {
   padding: 3px 2px;
   font-size: 12px; color: var(--text-3);
 }
-.done-item span:last-child { text-decoration: line-through; text-decoration-color: var(--line-strong); }
+.done-item span:last-child {
+  text-decoration: line-through; text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 75%, transparent);
+}
 .done-item .check { color: var(--ok); font-weight: 700; }
 
 /* ─── toast ──────────────────────────────────────────────────────────── */
@@ -557,14 +571,6 @@ body {
 .footer::before {
   content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px; border-radius: 2px;
   box-shadow: var(--neo-in);
-}
-/* the hull's mesh again at the foot, fading out before that line */
-.footer::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  top: 10px; bottom: -12px; inset-inline: -14px;
-  background-image: var(--hex); background-size: 28px 48.5px; background-position: 0 100%;
-  -webkit-mask-image: linear-gradient(to top, #000 0, #000 30%, transparent 100%);
-          mask-image: linear-gradient(to top, #000 0, #000 30%, transparent 100%);
 }
 .footer button {
   display: inline-flex; align-items: center; gap: 5px;
