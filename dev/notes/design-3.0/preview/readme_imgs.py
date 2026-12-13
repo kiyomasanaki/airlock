@@ -1,4 +1,5 @@
-# Builds the README images (1280x800 webp) from the 3.0 screenshot set.
+# Builds the README gallery images (1280x800 webp) from the 3.0 screenshot set.
+# The header animation (demo.webp) is made by readme-video.mjs, not here.
 import sys
 from PIL import Image
 ROOT = sys.argv[1]
@@ -17,9 +18,4 @@ for lang, out in (('en', ROOT + '/.github/readme'), ('fr', ROOT + '/.github/read
     canvas = Image.new('RGB', (r.width, r.width * 10 // 16), r.getpixel((5, 5)))
     canvas.paste(r, (0, canvas.height - r.height))
     canvas.resize((W, H), Image.LANCZOS).save(f'{out}/reminder.webp', quality=85, method=6)
-    # demo: the six Store slides as a slideshow
-    names = ['1-capture', '2-decision', '3-queue', '4-themes', '5-languages', '6-wide-view']
-    frames = [fit(f'{s}/store/{n}.png') for n in names]
-    frames[0].save(f'{out}/demo.webp', save_all=True, append_images=frames[1:], duration=3000, loop=0,
-                   quality=80, method=6)
     print(lang, 'ok')
