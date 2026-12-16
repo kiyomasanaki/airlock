@@ -1,0 +1,104 @@
+Çalışıyorsun. Bir fikir geliyor. Hemen ona dalıyorsun. İki saat sonra daha acil bir şeyi bıraktığını fark ediyorsun.
+
+Airlock, dürtü ile eylem arasına bir tampon bölge koyar. Öncelikle DEHB'si olan insanlar için tasarlandı: bir fikir gelir, acil hissettirir, ve yüzeye çıktığında yaptığın şey çoktan gitmiştir.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+NASIL ÇALIŞIR
+
+Herhangi bir sekmeden Ctrl+Shift+E (Mac'te Cmd+Shift+E). Dürtüyü yaz.
+
+• Şu anda bir odağın yoksa, Enter'a bastığında dürtü odağın olur.
+• Zaten bir odağın varsa, yazmaya başlar başlamaz Airlock önemli olan tek soruyu sorar: bu öne mi geçsin?
+
+Üç olası cevap:
+→ geç: yeni dürtü hemen odak olur, eski odak sıranın önünde bekler
+→ sıraya al: sırasını bekler, şu anki odağın korunur
+→ bırak: vazgeçilir, ve bu tamamen normaldir
+
+Bir cevaba tıkladığında dürtü tek hamlede hem yakalanır hem de yerine konur. Ya da Enter'a, ardından 1, 2 veya 3'e bas: fareye dokunmadan. 20 saniye içinde cevap yoksa, ya da popup kapatılırsa? Dürtü sıraya geçer: yakalanan hiçbir şey asla kaybolmaz.
+
+Bir odağı bitirdiğinde, ✓ üzerine bir tıklama onu arşivler ve sıradaki ilk öğe otomatik olarak onun yerini alır. Yanlış tıkladın mı? Her silme işlemi birkaç saniye için geri alınabilir.
+
+Sıran, senin istediğin düzende: bir fikri noktalarından tutup sürükle, diğerleri kendiliğinden yol versin; noktaların üzerinde ok tuşları da iş görür. Popup, sıradaki ilk on fikri gösterir. Bunun ötesinde, bir tıklama geniş görünümü açar: Airlock'un tamamı, bir sekmede tam ekran, her fikir gözünün önünde, popup'la eşzamanlı. Odak dahil her fikir, yerinde de düzenlenebilir: bir kalem düğmesi, kaydetmek için Enter, iptal için Esc. Bir fikrin metninde herhangi bir #kelime etikete dönüşür, mesela "#admin": üzerine tıklamak sadece o etikete sahip fikirleri gösterir, "tümünü gör" ise hepsini geri getirir.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+"NEREDEN BAŞLAMALI?" SORUSUNDA SIKIŞTIN MI
+
+Odağını küçük, somut adımlara böl; ilki on dakikadan kısa sürede yapılabilsin ve ilerledikçe adımları tek tek işaretle. Sıradaki adım ikonun ipucunda görünür, böylece nereden devam edeceğini bilirsin. Yapay zekâ gerekmez; isteğe bağlı yerel Claude Code bağlantısı adımları senin için, arayüz dilinde taslak hâline getirebilir.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+DÖRT TEMA, HER RENGE TEK ANLAM
+
+İki açık tema (Şafak, Kehribar), iki koyu tema (Alacakaranlık, Erik) ya da sistemini takip et. Yumuşak, kabarık yüzeyler ve uzantıyla birlikte gelen yazı tipleri: tek bir ağ isteği bile yok. Her renk tek bir şey anlatır: yeşil geçmek, mavi sıraya almak, nötr gri bırakmak için. Bir fikri bırakmak asla bir başarısızlık gibi gösterilmez.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+NEDEN FARKLI
+
+Sürtünme, verimlilik araçlarını öldüren şeydir. Bir düşünceyi yakalamak bir uygulama açmak, bir proje seçmek ve üç alanı doldurmak demekse, bunu yapmazsın. Bunun yerine dürtüye dalarsın.
+
+Airlock Chrome içinde yaşar, klavyeden açılır ve sadece bir şey ister: dürtünün metni. Seçilecek proje yok, bitiş tarihi yok, atanacak öncelik yok, oluşturulacak hesap yok.
+
+Bu bir görev yöneticisi değil. Bir hava kilidi.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+VERİLERİN YERİNDE KALIR
+
+• chrome.storage.local üzerinden %100 yerel depolama
+• Sunucu yok, hesap yok, senkronizasyon yok
+• Telemetri yok, analiz yok, takip yok, "anonimleştirilmiş" olsa bile
+• Kurulumda minimal izinler; diğer sitelere erişim sadece her yerde hatırlatıcıyı açtığında istenir
+• Bir istisna, sadece kendin açarsan: "Claude ile oluştur", tek bir dürtünün metnini, kendi hesabın altında makinene kurulu olan Claude Code'a gönderir. Sıra asla, geçmiş asla.
+
+Bir Seçenekler sayfası verilerini her an JSON olarak dışa aktarmanı ve geri içe aktarmanı sağlar. Yedekleme senin kontrolünde kalır.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASİF HATIRLATICI: CLAUDE.AI'DE, YA DA HER YERDE
+
+Gözden ırak, akıldan ırak. Gizli, sürüklenebilir bir kart sana şu anki odağını hatırlatır. claude.ai'de, yeni bir konuşma açtığında, bağlam değişiminin tam olarak gerçekleştiği anda varsayılan olarak görünür. Seçenekler sayfasında "her sitede hatırlatıcı"yı aç, seni e-postaya, sosyal medyaya, video sitelerine takip etsin: dikkatinin gerçekten kaçtığı her yere.
+
+Bir tıkla kapatılabilir. Sayfa içeriği asla okunmaz.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+AIRLOCK'UN YAPMADIKLARI
+
+• Seni bölen bildirimler yok
+• Oyunlaştırma yok, seri yok, puan yok
+• Zaman takibi yok
+• Verimlilik raporları yok
+• Önceliklerini senin yerine karıştıran bir yapay zekâ yok
+
+Kararlar senin kalır. Airlock sadece birini vermeni zorunlu kılar.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+DİL
+
+20 dil: İngilizce, Basitleştirilmiş Çince, Hintçe, İspanyolca, Fransızca, Arapça, Bengalce, Brezilya Portekizcesi, Rusça, Urduca, Endonezce, Almanca, Japonca, Swahili, Marathi, Telugu, Türkçe, Tamil, Vietnamca ve Korece; Arapça ve Urduca için sağdan sola düzen. Airlock varsayılan olarak tarayıcı dilini takip eder; popup'taki bayrak düğmesinden veya Seçenekler sayfasından başka bir dil seç, her yerde anında, yeniden yükleme olmadan değişir.
+
+Çeviriler otomatik olarak üretildi. Dilinde bir cümle yanlış geliyorsa, proje web sitesinde satır satır düzeltebilirsin: https://kiyomasanaki.github.io/airlock/translate.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+KISAYOL
+
+Varsayılan olarak Ctrl+Shift+E (Mac'te Cmd+Shift+E), chrome://extensions/shortcuts adresinden değiştirilebilir. Bu kombinasyon makinende zaten alınmışsa Chrome onu bağlamaz: Airlock sana bunu söyler (kurulumda Seçenekler sayfası, ikonda "!" rozeti) ve seni doğru ayara yönlendirir. Bu arada, ikona tek bir tıklama aynı işi yapar.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Kurmadan önce dene: gerçek popup web sitesinde çalışıyor, kurulacak bir şey yok, gönderilen bir şey yok: https://kiyomasanaki.github.io/airlock/demo.html
+
+Açık kaynak, MIT lisansı: https://github.com/kiyomasanaki/airlock
+
+Yardıma mı ihtiyacın var, yoksa bize ulaşmak mı istiyorsun? https://kiyomasanaki.github.io/airlock/support.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Kurulum uyarısı hakkında
+Chrome'un Gelişmiş Güvenli Tarama özelliği açıksa, "Bu uzantı Gelişmiş Güvenli Tarama tarafından güvenilir bulunmuyor" mesajını görebilirsin. Bu, geliştirici hesabının yeni olmasıyla ilgilidir, Airlock'un kendisiyle değil; Airlock, Chrome Web Mağazası tarafından incelenmiş ve onaylanmıştır. Mesaj birkaç ay içinde kendiliğinden kaybolur. "Yüklemeye devam et"e güvenle tıklayabilirsin.
