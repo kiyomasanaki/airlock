@@ -1,0 +1,99 @@
+Kamu sedang bekerja. Sebuah ide muncul. Kamu langsung terjun ke dalamnya. Dua jam kemudian kamu sadar sudah melewatkan sesuatu yang lebih mendesak.
+
+Airlock menciptakan zona penyangga antara impuls dan tindakan. Dirancang pertama-tama untuk orang dengan ADHD: sebuah ide muncul, terasa mendesak, dan begitu kamu kembali fokus, apa yang sedang kamu kerjakan sudah hilang.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+CARA KERJANYA
+
+Ctrl+Shift+E (Cmd+Shift+E di Mac, Alt+Shift+E di Firefox) dari tab mana saja. Ketik idenya.
+
+• Jika kamu belum punya fokus saat ini, tekan Enter dan impuls itu menjadi fokusmu.
+• Jika kamu sudah punya fokus, begitu kamu mulai mengetik Airlock mengajukan satu-satunya pertanyaan yang penting: apakah ini lebih penting?
+
+Tiga jawaban yang mungkin:
+→ ganti: impuls baru langsung menjadi fokus, yang lama menunggu di depan antrean
+→ antre: ia menunggu gilirannya, fokusmu saat ini tetap terjaga
+→ lepas: dibuang, dan itu sama sekali tidak masalah
+
+Klik salah satu jawaban dan impuls itu langsung tertangkap sekaligus tersortir. Atau tekan Enter, lalu 1, 2, atau 3, tanpa menyentuh mouse. Tidak ada jawaban setelah 20 detik, atau popup ditutup? Impuls masuk ke antrean: tidak ada yang ditangkap akan pernah hilang.
+
+Saat kamu menyelesaikan sebuah fokus, satu klik pada ✓ mengarsipkannya dan item pertama di antrean otomatis mengambil alih. Salah klik? Setiap penghapusan bisa diurungkan selama beberapa detik.
+
+Antreanmu, dengan urutanmu sendiri: seret sebuah ide lewat titik-titiknya dan ide lain menyingkir dengan sendirinya; tombol panah di titik-titik itu juga berfungsi. Popup menampilkan sepuluh ide pertama di antrean. Lebih dari itu, satu klik membuka tampilan luas: seluruh Airlock, layar penuh di satu tab, setiap ide terlihat, tetap sinkron dengan popup. Setiap ide, termasuk fokus, juga bisa diedit langsung di tempatnya: tombol pensil, Enter untuk menyimpan, Esc untuk membatalkan. Kata apa pun yang diawali # di dalam teks sebuah ide menjadi tag, seperti "#admin": mengkliknya hanya menampilkan ide dengan tag itu, dan "lihat semua" mengembalikan semuanya.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+BINGUNG "HARUS MULAI DARI MANA?"
+
+Pecah fokusmu menjadi langkah-langkah kecil dan konkret, langkah pertama bisa dilakukan dalam kurang dari sepuluh menit, lalu centang satu per satu sambil kamu maju. Langkah berikutnya muncul di tooltip ikon, jadi kamu tahu harus melanjutkan dari mana. Tidak perlu AI; jembatan opsional dan lokal dengan Claude Code bisa menyusun langkah-langkahnya untukmu, dalam bahasa antarmukamu.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+EMPAT TEMA, SATU MAKNA PER WARNA
+
+Dua tema terang (Fajar, Ambar), dua tema gelap (Senja, Plum), atau ikuti sistemmu. Permukaan lembut yang terangkat dan font yang disertakan bersama ekstensi: tanpa satu pun panggilan jaringan. Setiap warna berarti satu hal: hijau untuk ganti, biru untuk antre, abu-abu netral untuk lepas. Melepaskan sebuah ide tidak pernah ditampilkan sebagai kegagalan.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+MENGAPA INI BERBEDA
+
+Friksi adalah yang membunuh alat produktivitas. Jika mencatat sebuah pikiran berarti membuka aplikasi, memilih proyek, dan mengisi tiga kolom, kamu tidak akan melakukannya. Kamu akan langsung terjun ke impuls itu.
+
+Airlock hidup di browsermu, terbuka dari keyboard, dan hanya meminta satu hal: teks dari impuls itu. Tidak ada proyek untuk dipilih, tidak ada tanggal jatuh tempo, tidak ada prioritas untuk ditentukan, tidak ada akun untuk dibuat.
+
+Ini bukan pengelola tugas. Ini adalah airlock.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+DATAMU TETAP DI TEMPATNYA
+
+• Penyimpanan 100% lokal, di ruang penyimpanan ekstensi milik browser itu sendiri
+• Tanpa server, tanpa akun, tanpa sinkronisasi
+• Tanpa telemetri, tanpa analitik, tanpa pelacakan, bahkan yang "anonim" pun tidak
+• Izin minimal saat instalasi; akses ke situs lain hanya diminta jika kamu mengaktifkan pengingat di semua situs
+• Satu pengecualian, dan hanya jika kamu sendiri mengaktifkannya: "Buat dengan Claude" mengirim teks dari satu impuls ke Claude Code, yang terpasang di perangkatmu dengan akunmu sendiri. Tidak pernah antrean, tidak pernah riwayat.
+
+Halaman Opsi memungkinkanmu mengekspor datamu sebagai JSON kapan saja, dan mengimpornya kembali. Cadangan tetap berada di bawah kendalimu.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+PENGINGAT PASIF: DI CLAUDE.AI, ATAU DI MANA SAJA
+
+Yang tidak terlihat, mudah terlupakan. Kartu diskret yang bisa digeser mengingatkanmu pada fokusmu saat ini. Di claude.ai, kartu ini muncul secara default saat kamu membuka percakapan baru, tepat saat context-switching terjadi. Aktifkan "pengingat di semua situs" di halaman Opsi dan kartu ini akan mengikutimu ke email, media sosial, situs video: di mana pun perhatian benar-benar teralihkan.
+
+Bisa ditutup dengan satu klik. Isi halaman tidak pernah dibaca.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+APA YANG TIDAK DILAKUKAN AIRLOCK
+
+• Tidak ada notifikasi yang mengganggumu
+• Tidak ada gamifikasi, tidak ada rentetan, tidak ada skor
+• Tidak ada pelacakan waktu
+• Tidak ada laporan produktivitas
+• Tidak ada AI yang mengatur ulang prioritasmu untukmu
+
+Keputusan tetap di tanganmu. Airlock hanya memaksamu untuk membuat satu keputusan.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+BAHASA
+
+20 bahasa: Inggris, Tionghoa Sederhana, Hindi, Spanyol, Prancis, Arab, Bengali, Portugis Brasil, Rusia, Urdu, Indonesia, Jerman, Jepang, Swahili, Marathi, Telugu, Turki, Tamil, Vietnam, dan Korea, dengan tata letak kanan-ke-kiri untuk Arab dan Urdu. Airlock mengikuti bahasa browsermu secara default; pilih bahasa lain dari tombol bendera di popup atau di halaman Opsi, dan bahasa berubah di semua tempat sekaligus, tanpa memuat ulang.
+
+Terjemahan ini dibuat secara otomatis. Jika sebuah kalimat terdengar aneh dalam bahasamu, kamu bisa memperbaikinya baris demi baris di situs proyek ini: https://kiyomasanaki.github.io/airlock/translate.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+PINTASAN
+
+Ctrl+Shift+E secara default (Cmd+Shift+E di Mac; Alt+Shift+E di Firefox, di mana Ctrl+Shift+E membuka alat pengembang), bisa diubah di pengaturan pintasan ekstensi browser. Jika kombinasi itu sudah dipakai di perangkatmu, browser tidak akan mengaitkannya: Airlock memberitahumu (halaman Opsi saat instalasi, lencana "!" di ikon) dan membawamu ke pengaturan yang tepat. Sementara itu, satu klik pada ikon melakukan hal yang sama.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Coba dulu sebelum memasang: popup yang sebenarnya berjalan di situs web, tidak ada yang perlu dipasang, tidak ada yang dikirim: https://kiyomasanaki.github.io/airlock/demo.html
+
+Sumber terbuka, lisensi MIT: https://github.com/kiyomasanaki/airlock
+
+Butuh bantuan atau ingin menghubungi kami? https://kiyomasanaki.github.io/airlock/support.html

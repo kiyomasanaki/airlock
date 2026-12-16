@@ -86,9 +86,7 @@ $('chkShortcutDismiss').addEventListener('change', e => {
 // back from chrome://extensions/shortcuts: show the new state without a reload
 document.addEventListener('visibilitychange', () => { if (!document.hidden) renderShortcut(); });
 
-$('btnShortcut').onclick = () => {
-  chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
-};
+$('btnShortcut').onclick = () => airlockOpenShortcutSettings();
 
 // ─── reminder on every site ─────────────────────────────────────────────
 
