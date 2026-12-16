@@ -1,0 +1,99 @@
+Unafanya kazi. Wazo linafika. Unazama ndani yake moja kwa moja. Masaa mawili baadaye unagundua ulipuuza kitu cha dharura zaidi.
+
+Airlock inaweka eneo la kizuizi kati ya wazo na kitendo. Imebuniwa kwanza kwa watu wenye ADHD: wazo linafika, linasikika kuwa la dharura, na kufikia wakati unaporudi kwenye uhalisia, kile ulichokuwa unafanya kimepotea.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+JINSI INAVYOFANYA KAZI
+
+Ctrl+Shift+E (Cmd+Shift+E kwenye Mac, Alt+Shift+E kwenye Firefox) kutoka kichupo chochote. Andika wazo.
+
+• Kama hamna lengo la sasa, Enter hufanya wazo kuwa lengo lako.
+• Kama una lengo tayari, Airlock huuliza swali pekee linalohusika mara tu unapoanza kuandika: je hili litangulie?
+
+Majibu matatu yanayowezekana:
+→ badili: wazo jipya linakuwa lengo papo hapo, la zamani linasubiri mstari wa mbele wa foleni
+→ wekea foleni: linasubiri zamu yake, lengo lako la sasa linabaki
+→ acha: linapuuzwa, na hilo ni sawa kabisa
+
+Bofya jibu na wazo linanaswa na kupangwa kwa mkupuo mmoja. Au bonyeza Enter, kisha 1, 2 au 3, bila kugusa kipanya. Hakuna jibu baada ya sekunde 20, au dirisha-ibukizi limefungwa? Wazo linahamia kwenye foleni: hakuna kilichonaswa kinachopotea.
+
+Unapokamilisha lengo, mbofyo mmoja kwenye ✓ hulihifadhi kwenye kumbukumbu, na kipengele cha kwanza kwenye foleni hukichukua nafasi yake kiotomatiki. Umebonyeza kimakosa? Kila ufutaji unaweza kutenduliwa kwa sekunde chache.
+
+Foleni yako, kwa mpangilio wako: vuta wazo kwa vitone vyake na mengine yanajipisha; vitufe vya mishale vikiwa kwenye vitone navyo hufanya kazi. Dirisha-ibukizi linaonyesha mawazo kumi ya kwanza kwenye foleni. Baada ya hapo, mbofyo mmoja hufungua mwonekano mpana: Airlock yote, kwa skrini nzima kwenye kichupo, kila wazo mbele yako, likiwa sawa na dirisha-ibukizi. Kila wazo, likiwemo lengo, linaweza kuhaririwa papo hapo: kitufe cha kalamu, Enter kuhifadhi, Esc kughairi. Neno lolote lenye # ndani ya maandishi ya wazo linakuwa tagi, kama "#admin": kubofya hilo huonyesha tu mawazo ya tagi hiyo, na "tazama yote" hurudisha yote.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+UMEKWAMA KWENYE "NIANZIE WAPI?"
+
+Gawa lengo lako katika hatua ndogo na madhubuti, ya kwanza ikiwa inawezekana kwa chini ya dakika kumi, na uziweke alama unapoendelea. Hatua inayofuata huonekana kwenye kidadisi cha ikoni, ili ujue pa kuanzia tena. Hauhitaji AI; kiungo cha hiari cha Claude Code cha ndani kinaweza kuandaa hatua kwa niaba yako, kwa lugha ya kiolesura chako.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+MANDHARI NNE, MAANA MOJA KWA KILA RANGI
+
+Mandhari mawili meupe (Alfajiri, Kaharabu), mawili meusi (Machweo, Plamu), au fuata mpangilio wa mfumo wako. Nyuso laini zilizoinuliwa na fonti zilizofungashwa ndani ya kiendelezi chenyewe: hamna mwito wowote wa mtandao. Kila rangi ina maana moja tu: kijani kwa kubadili, bluu kwa kuwekea foleni, kijivu cha kawaida kwa kuacha. Kuachilia wazo hakuoneshwi kamwe kama kushindwa.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+KWA NINI HII NI TOFAUTI
+
+Msuguano ndio unaua vyombo vya tija. Kama kunasa wazo kunamaanisha kufungua programu, kuchagua mradi na kujaza sehemu tatu, hutafanya hivyo. Utazama kwenye wazo badala yake.
+
+Airlock inaishi ndani ya kivinjari chako, hufunguka kutoka kibodi, na huhitaji kitu kimoja tu: maandishi ya wazo. Hamna mradi wa kuchagua, hamna tarehe ya mwisho, hamna kipaumbele cha kuweka, hamna akaunti ya kufungua.
+
+Hii si kidhibiti cha majukumu. Ni kizuizi cha hewa.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+DATA YAKO INABAKI PENYE ULIPO
+
+• Uhifadhi 100% wa ndani, katika hifadhi ya viendelezi ya kivinjari chenyewe
+• Hamna seva, hamna akaunti, hamna usawazishaji
+• Hamna utelemetri, hamna uchambuzi, hamna ufuatiliaji, hata "usiotambulika"
+• Ruhusa ndogo wakati wa kusakinisha; ufikiaji wa tovuti nyingine huombwa tu ukiwasha kikumbusho kila mahali
+• Isipokuwa moja, na tu kama umeiwasha wewe mwenyewe: "Tengeneza na Claude" hutuma maandishi ya wazo moja kwa Claude Code, iliyosakinishwa kwenye kompyuta yako chini ya akaunti yako mwenyewe. Si foleni kamwe, si historia kamwe.
+
+Ukurasa wa Chaguzi hukuruhusu kuhamisha nje data yako kama JSON wakati wowote, na kuihamisha ndani tena. Nakala rudufu inabaki chini ya udhibiti wako.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+KIKUMBUSHO TULIVU: KWENYE CLAUDE.AI, AU KILA MAHALI
+
+Ukitoweka machoni, unapotea akilini. Kadi ya busara, inayoweza kuvutwa, hukukumbusha lengo lako la sasa. Kwenye claude.ai huonekana kwa kawaida unapofungua mazungumzo mapya, hasa wakati ule ambapo kubadilisha mazingira hutokea. Washa "kikumbusho kwenye tovuti zote" kwenye ukurasa wa Chaguzi na itakufuata hadi barua pepe, mitandao ya kijamii, tovuti za video: popote ambapo umakini hupotea kwa kweli.
+
+Inaweza kufungwa kwa mbofyo mmoja. Maudhui ya ukurasa hayasomwi kamwe.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+AMBAYO AIRLOCK HAIFANYI
+
+• Hamna arifa zinazokukatiza
+• Hamna mchezo wa alama, hamna mfululizo, hamna pointi
+• Hamna ufuatiliaji wa muda
+• Hamna ripoti za tija
+• Hamna AI inayopanga upya vipaumbele vyako kwa niaba yako
+
+Maamuzi yanabaki yako. Airlock inakulazimisha kufanya moja tu.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+LUGHA
+
+Lugha 20: Kiingereza, Kichina Kilichorahisishwa, Kihindi, Kihispania, Kifaransa, Kiarabu, Kibengali, Kireno cha Brazili, Kirusi, Kiurdu, Kiindonesia, Kijerumani, Kijapani, Kiswahili, Kimarathi, Kitelugu, Kituruki, Kitamil, Kivietinamu na Kikorea, likiwa na mpangilio wa kulia kwenda kushoto kwa Kiarabu na Kiurdu. Airlock hufuata lugha ya kivinjari chako kwa kawaida; chagua lugha nyingine kutoka kitufe cha bendera kwenye dirisha-ibukizi au kwenye ukurasa wa Chaguzi, na itabadilika kila mahali papo hapo, bila kupakia upya.
+
+Tafsiri zilitengenezwa kiotomatiki. Kama sentensi inasikika vibaya katika lugha yako, unaweza kuirekebisha mstari kwa mstari kwenye tovuti ya mradi: https://kiyomasanaki.github.io/airlock/translate.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+MKATO
+
+Ctrl+Shift+E kwa kawaida (Cmd+Shift+E kwenye Mac; Alt+Shift+E kwenye Firefox, ambapo Ctrl+Shift+E hufungua zana za wasanidi), unaobadilika kwenye mipangilio ya njia za mkato za viendelezi ya kivinjari. Kama mchanganyiko huo tayari umechukuliwa kwenye kompyuta yako, kivinjari hakitauunganisha: Airlock itakueleza hivyo (ukurasa wa Chaguzi wakati wa kusakinisha, alama ya "!" kwenye ikoni) na kukuongoza kwenye mpangilio sahihi. Wakati huo huo, mbofyo mmoja kwenye ikoni hufanya kitu kile kile.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ijaribu kabla ya kusakinisha: dirisha-ibukizi halisi hufanya kazi kwenye tovuti yenyewe, hamna cha kusakinisha, hamna kinachotumwa: https://kiyomasanaki.github.io/airlock/demo.html
+
+Chanzo huria, leseni ya MIT: https://github.com/kiyomasanaki/airlock
+
+Unahitaji msaada au unataka kuwasiliana? https://kiyomasanaki.github.io/airlock/support.html

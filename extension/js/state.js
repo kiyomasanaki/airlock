@@ -128,6 +128,17 @@ function airlockSuggestedShortcut() {
   } catch (e) { return ''; }
 }
 
+// Opens the browser's keyboard-shortcut settings for extensions. Firefox has
+// an API for it (no chrome:// page there); Chrome, Edge and Opera accept the
+// chrome://extensions/shortcuts address.
+function airlockOpenShortcutSettings() {
+  if (chrome.commands && chrome.commands.openShortcutSettings) {
+    chrome.commands.openShortcutSettings();
+  } else {
+    chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+  }
+}
+
 // Shortcut actually bound to the popup, or '' when Chrome left it unassigned
 // (the suggested key is skipped if the browser or another extension holds it).
 // Never hardcode it in UI text: the user can change it at any time.

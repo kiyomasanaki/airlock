@@ -1,0 +1,99 @@
+Du arbeitest. Eine Idee taucht auf. Du stürzt dich direkt hinein. Zwei Stunden später merkst du, dass du etwas Dringenderes fallen gelassen hast.
+
+Airlock legt eine Pufferzone zwischen den Impuls und die Handlung. Es ist in erster Linie für Menschen mit ADHS gemacht: Eine Idee taucht auf, fühlt sich dringend an, und wenn du wieder auftauchst, ist das, was du gerade gemacht hast, verschwunden.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+SO FUNKTIONIERT ES
+
+Ctrl+Shift+E (Cmd+Shift+E auf dem Mac, Alt+Shift+E in Firefox) aus jedem Tab. Den Impuls eintippen.
+
+• Hast du gerade keinen Fokus, macht Enter den Impuls zu deinem Fokus.
+• Hast du schon einen Fokus, stellt Airlock die einzige Frage, die zählt, sobald du zu tippen beginnst: geht das vor?
+
+Drei mögliche Antworten:
+→ wechseln: der neue Impuls wird sofort zum Fokus, der alte wartet vorn in der Warteschlange
+→ einreihen: er wartet, bis er an der Reihe ist, dein aktueller Fokus bleibt erhalten
+→ loslassen: verworfen, und das ist völlig in Ordnung
+
+Klickst du eine Antwort an, wird der Impuls in einem Zug erfasst und einsortiert. Oder drücke Enter und dann 1, 2 oder 3, ganz ohne Maus. Keine Antwort nach 20 Sekunden, oder das Popup geschlossen? Der Impuls wandert in die Warteschlange: Nichts Erfasstes geht je verloren.
+
+Beendest du einen Fokus, archiviert ein Klick auf ✓ ihn, und der erste Eintrag der Warteschlange nimmt automatisch seinen Platz ein. Falsch geklickt? Jede Entfernung lässt sich ein paar Sekunden lang rückgängig machen.
+
+Deine Warteschlange, in deiner Reihenfolge: Zieh eine Idee an ihren Punkten, und die anderen weichen ihr aus; die Pfeiltasten auf den Punkten tun es auch. Das Popup zeigt die ersten zehn Ideen der Warteschlange. Darüber hinaus öffnet ein Klick die breite Ansicht: der ganze Airlock, im Vollbild in einem Tab, jede Idee im Blick, synchron mit dem Popup. Jede Idee, auch der Fokus, lässt sich zudem direkt vor Ort bearbeiten: eine Stift-Schaltfläche, Enter speichert, Esc bricht ab. Ein #Wort irgendwo im Text einer Idee wird zum Tag, etwa "#admin": ein Klick darauf zeigt nur die Ideen mit diesem Tag, und „Alle anzeigen“ bringt wieder alle zurück.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+FESTGEFAHREN BEI „WO FANGE ICH AN?“
+
+Zerlege deinen Fokus in kleine, konkrete Schritte, der erste davon machbar in unter zehn Minuten, und hake sie nach und nach ab. Der nächste Schritt erscheint im Tooltipp des Symbols, damit du weißt, wo du wieder einsteigst. Keine KI nötig; eine optionale lokale Claude-Code-Brücke kann die Schritte für dich entwerfen, in deiner Oberflächensprache.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+VIER THEMES, EINE BEDEUTUNG PRO FARBE
+
+Zwei helle Themes (Morgenrot, Bernstein), zwei dunkle (Dämmerung, Pflaume), oder folge deinem System. Weiche, erhabene Flächen und Schriften, die der Erweiterung beiliegen: kein Netzwerkaufruf. Jede Farbe bedeutet genau eines: Grün fürs Wechseln, Blau fürs Einreihen, neutrales Grau fürs Loslassen. Eine Idee loszulassen wird nie als Scheitern dargestellt.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+WARUM DAS ANDERS IST
+
+Reibung ist es, was Produktivitätstools tötet. Bedeutet das Erfassen eines Gedankens, eine App zu öffnen, ein Projekt auszuwählen und drei Felder auszufüllen, wirst du es nicht tun. Du wirst dich stattdessen in den Impuls stürzen.
+
+Airlock lebt in deinem Browser, öffnet sich über die Tastatur und verlangt nur eine Sache: den Text des Impulses. Kein Projekt zum Auswählen, kein Fälligkeitsdatum, keine Priorität zum Zuweisen, kein Konto zum Erstellen.
+
+Das ist kein Aufgabenmanager. Es ist eine Schleuse.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEINE DATEN BLEIBEN, WO SIE SIND
+
+• 100% lokale Speicherung, im Erweiterungsspeicher des Browsers selbst
+• Kein Server, kein Konto, keine Synchronisierung
+• Keine Telemetrie, keine Analyse, kein Tracking, nicht einmal „anonymisiert“
+• Minimale Berechtigungen bei der Installation; Zugriff auf andere Websites wird nur angefragt, wenn du die Erinnerung überall aktivierst
+• Eine Ausnahme, und nur wenn du sie selbst aktivierst: „Mit Claude erstellen“ sendet den Text eines einzelnen Impulses an Claude Code, installiert auf deinem Rechner unter deinem eigenen Konto. Niemals die Warteschlange, niemals den Verlauf.
+
+Eine Optionsseite erlaubt es dir, deine Daten jederzeit als JSON zu exportieren und wieder zu importieren. Die Sicherung bleibt unter deiner Kontrolle.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASSIVE ERINNERUNG: AUF CLAUDE.AI ODER ÜBERALL
+
+Aus den Augen, aus dem Sinn. Eine dezente, verschiebbare Karte erinnert dich an deinen aktuellen Fokus. Auf claude.ai erscheint sie standardmäßig, wenn du eine neue Unterhaltung öffnest, genau in dem Moment, in dem der Kontextwechsel passiert. Aktiviere „Erinnerung auf jeder Seite“ in den Optionen, und sie folgt dir zu E-Mails, sozialen Netzwerken, Videoseiten: überall dort, wo die Aufmerksamkeit tatsächlich entschwindet.
+
+Mit einem Klick zu schließen. Der Seiteninhalt wird nie gelesen.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+WAS AIRLOCK NICHT TUT
+
+• Keine Benachrichtigungen, die dich unterbrechen
+• Keine Gamification, keine Serien, keine Punktzahl
+• Keine Zeiterfassung
+• Keine Produktivitätsberichte
+• Keine KI, die deine Prioritäten für dich umsortiert
+
+Die Entscheidungen bleiben deine. Airlock zwingt dich nur dazu, eine zu treffen.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+SPRACHE
+
+20 Sprachen: Englisch, vereinfachtes Chinesisch, Hindi, Spanisch, Französisch, Arabisch, Bengalisch, brasilianisches Portugiesisch, Russisch, Urdu, Indonesisch, Deutsch, Japanisch, Swahili, Marathi, Telugu, Türkisch, Tamil, Vietnamesisch und Koreanisch, mit Rechts-nach-links-Layout für Arabisch und Urdu. Airlock folgt standardmäßig deiner Browsersprache; wähle eine andere über die Flaggen-Schaltfläche im Popup oder in den Optionen, und sie wechselt überall gleichzeitig, ohne Neuladen.
+
+Die Übersetzungen wurden automatisch erstellt. Klingt ein Satz in deiner Sprache falsch, kannst du ihn Zeile für Zeile auf der Projektwebsite korrigieren: https://kiyomasanaki.github.io/airlock/translate.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+KÜRZEL
+
+Standardmäßig Ctrl+Shift+E (Cmd+Shift+E auf dem Mac; Alt+Shift+E in Firefox, wo Ctrl+Shift+E die Entwicklertools öffnet), änderbar in den Tastenkürzel-Einstellungen für Erweiterungen des Browsers. Ist diese Kombination auf deinem Rechner bereits belegt, bindet der Browser sie nicht: Airlock sagt dir das (Optionsseite bei der Installation, „!“-Badge auf dem Symbol) und führt dich zur richtigen Einstellung. In der Zwischenzeit tut ein Klick auf das Symbol dasselbe.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Probier es aus, bevor du es installierst: Das echte Popup läuft auf der Website, nichts zu installieren, nichts wird gesendet: https://kiyomasanaki.github.io/airlock/demo.html
+
+Open Source, MIT-Lizenz: https://github.com/kiyomasanaki/airlock
+
+Brauchst du Hilfe oder möchtest du Kontakt aufnehmen? https://kiyomasanaki.github.io/airlock/support.html

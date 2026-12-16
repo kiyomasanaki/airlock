@@ -1,0 +1,99 @@
+Estás trabajando. Llega una idea. Te lanzas directamente a ella. Dos horas después te das cuenta de que dejaste algo más urgente sin hacer.
+
+Airlock pone una zona de amortiguación entre el impulso y la acción. Está pensado primero para personas con TDAH: una idea llega, se siente urgente, y para cuando vuelves a la superficie, lo que estabas haciendo ya ha desaparecido.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+CÓMO FUNCIONA
+
+Ctrl+Shift+E (Cmd+Shift+E en Mac, Alt+Shift+E en Firefox) desde cualquier pestaña. Escribe el impulso.
+
+• Si no tienes ningún foco actual, Intro convierte el impulso en tu foco.
+• Si ya tienes un foco, Airlock hace la única pregunta que importa en cuanto empiezas a escribir: ¿esto pasa primero?
+
+Tres respuestas posibles:
+→ cambiar: el nuevo impulso se convierte en el foco al instante, el anterior espera al frente de la cola
+→ en cola: espera su turno, tu foco actual se mantiene
+→ dejarlo: se descarta, y está perfectamente bien
+
+Haz clic en una respuesta y el impulso queda capturado y clasificado de una sola vez. O pulsa Intro y luego 1, 2 o 3, sin tocar el ratón. ¿Sin respuesta tras 20 segundos, o popup cerrado? El impulso pasa a la cola: nada capturado se pierde nunca.
+
+Cuando terminas un foco, un clic en ✓ lo archiva y el primero de la cola ocupa automáticamente su lugar. ¿Clic equivocado? Cualquier eliminación se puede deshacer durante unos segundos.
+
+Tu cola, en tu orden: arrastra una idea por sus puntos y las demás se apartan a su paso; las teclas de flecha sobre los puntos también funcionan. El popup muestra las diez primeras ideas en cola. Más allá, un clic abre la vista amplia: todo Airlock, a pantalla completa en una pestaña, con cada idea a la vista, sincronizada con el popup. Cada idea, incluido el foco, también se puede editar en el momento: un botón de lápiz, Intro para guardar, Esc para cancelar. Una #palabra en cualquier parte del texto de una idea se convierte en una etiqueta, como "#admin": al hacer clic en ella solo se muestran las ideas con esa etiqueta, y "ver todas" las devuelve todas.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+ATASCADO EN "¿POR DÓNDE EMPIEZO?"
+
+Divide tu foco en pasos pequeños y concretos, el primero realizable en menos de diez minutos, y ve marcándolos a medida que avanzas. El siguiente paso aparece en la información del icono, así sabes por dónde retomar. No necesita IA; un puente opcional y local con Claude Code puede redactar los pasos por ti, en tu idioma de interfaz.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+CUATRO TEMAS, UN SIGNIFICADO POR COLOR
+
+Dos temas claros (Aurora, Ámbar), dos oscuros (Penumbra, Ciruela), o sigue el de tu sistema. Superficies suaves y en relieve, y tipografías incluidas en la extensión: ninguna llamada a la red. Cada color significa una sola cosa: verde para cambiar, azul para poner en cola, gris neutro para dejarlo. Soltar una idea nunca se presenta como un fracaso.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+POR QUÉ ES DIFERENTE
+
+La fricción es lo que mata las herramientas de productividad. Si capturar un pensamiento significa abrir una app, elegir un proyecto y rellenar tres campos, no lo harás. Te lanzarás al impulso en su lugar.
+
+Airlock vive en tu navegador, se abre desde el teclado y pide una sola cosa: el texto del impulso. Sin proyecto que elegir, sin fecha límite, sin prioridad que asignar, sin cuenta que crear.
+
+Esto no es un gestor de tareas. Es un airlock.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+TUS DATOS SE QUEDAN DONDE ESTÁN
+
+• Almacenamiento 100% local, en el espacio reservado a las extensiones del navegador
+• Sin servidor, sin cuenta, sin sincronización
+• Sin telemetría, sin analítica, sin seguimiento, ni siquiera "anonimizado"
+• Permisos mínimos en la instalación; el acceso a otros sitios solo se pide si activas el recordatorio en todos los sitios
+• Una excepción, y solo si la activas tú mismo: "Generar con Claude" envía el texto de un único impulso a Claude Code, instalado en tu máquina con tu propia cuenta. Nunca la cola, nunca el historial.
+
+Una página de Opciones te permite exportar tus datos como JSON en cualquier momento, e importarlos de vuelta. La copia de seguridad queda bajo tu control.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+RECORDATORIO PASIVO: EN CLAUDE.AI, O EN TODOS LOS SITIOS
+
+Lo que no se ve, se olvida. Una tarjeta discreta y arrastrable te recuerda tu foco actual. En claude.ai aparece por defecto cuando abres una nueva conversación, justo el momento en que ocurre el cambio de contexto. Activa "recordatorio en todos los sitios" en la página de Opciones y te seguirá al correo, las redes sociales, los sitios de vídeo: donde la atención realmente se escapa.
+
+Se puede cerrar con un clic. Nunca se lee el contenido de la página.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+LO QUE AIRLOCK NO HACE
+
+• Sin notificaciones que te interrumpan
+• Sin gamificación, sin rachas, sin puntuación
+• Sin seguimiento del tiempo
+• Sin informes de productividad
+• Sin IA que reordene tus prioridades por ti
+
+Las decisiones siguen siendo tuyas. Airlock solo te obliga a tomar una.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+IDIOMA
+
+20 idiomas: inglés, chino simplificado, hindi, español, francés, árabe, bengalí, portugués de Brasil, ruso, urdu, indonesio, alemán, japonés, swahili, maratí, telugu, turco, tamil, vietnamita y coreano, con disposición de derecha a izquierda para árabe y urdu. Airlock sigue el idioma de tu navegador por defecto; elige otro desde el botón de bandera en el popup o en la página de Opciones, y cambia en todas partes a la vez, sin recargar.
+
+Las traducciones se generaron automáticamente. Si una frase suena mal en tu idioma, puedes corregirla línea por línea en el sitio del proyecto: https://kiyomasanaki.github.io/airlock/translate.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+ATAJO
+
+Ctrl+Shift+E por defecto (Cmd+Shift+E en Mac; Alt+Shift+E en Firefox, donde Ctrl+Shift+E abre las herramientas de desarrollo), modificable en los ajustes de atajos de extensiones del navegador. Si esa combinación ya está en uso en tu máquina, el navegador no la asigna: Airlock te avisa (página de Opciones al instalar, insignia "!" en el icono) y te lleva al ajuste correcto. Mientras tanto, un clic en el icono hace lo mismo.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pruébalo antes de instalarlo: el popup real funciona en el sitio web, nada que instalar, nada que se envíe: https://kiyomasanaki.github.io/airlock/demo.html
+
+Código abierto, licencia MIT: https://github.com/kiyomasanaki/airlock
+
+¿Necesitas ayuda o quieres escribirnos? https://kiyomasanaki.github.io/airlock/support.html

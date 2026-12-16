@@ -1,0 +1,99 @@
+Tu travailles. Une idée arrive. Tu plonges dedans. Deux heures plus tard, tu réalises que tu as lâché quelque chose de plus urgent.
+
+Airlock place un sas entre l'impulsion et l'action. Il est pensé d'abord pour les personnes avec un TDAH : une idée arrive, elle semble urgente, et le temps de refaire surface, ce que tu faisais a disparu.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+COMMENT ÇA MARCHE
+
+Ctrl+Shift+E (Cmd+Shift+E sur Mac, Alt+Shift+E dans Firefox) depuis n'importe quel onglet. Tape l'impulsion.
+
+• Si tu n'as pas de focus en cours, Entrée en fait ton focus.
+• Si tu as déjà un focus, Airlock pose la seule question qui compte dès que tu commences à taper : est-ce que ça passe en premier ?
+
+Trois réponses possibles :
+→ je switch : la nouvelle impulsion devient le focus tout de suite, l'ancien attend en tête de file
+→ file d'attente : elle attend son tour, ton focus actuel est préservé
+→ laisser tomber : écartée, et c'est très bien comme ça
+
+Un clic sur une réponse, et l'impulsion est capturée et rangée d'un coup. Ou bien Entrée, puis 1, 2 ou 3, sans toucher la souris. Pas de réponse après 20 secondes, ou popup fermé ? L'impulsion part dans la file : rien de capturé n'est jamais perdu.
+
+Quand tu termines un focus, un clic sur ✓ l'archive et la première idée de la file prend automatiquement sa place. Un clic de travers ? Chaque suppression peut être annulée pendant quelques secondes.
+
+Ta file, dans ton ordre : fais glisser une idée par ses points et les autres s'écartent pour lui faire de la place ; les flèches du clavier sur les points marchent aussi. Le popup affiche les dix premières idées de la file. Au-delà, un clic ouvre la vue large : tout Airlock en plein écran dans un onglet, toutes les idées sous les yeux, synchronisées avec le popup. Chaque idée, y compris le focus, peut aussi être modifiée sur place : un bouton crayon, Entrée pour valider, Échap pour annuler. Un mot avec # dans le texte d'une idée devient un tag, comme « #admin » : cliquer dessus n'affiche plus que les idées de ce tag, et « tout afficher » remet tout.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+BLOQUÉ SUR « PAR OÙ JE COMMENCE ? »
+
+Découpe ton focus en petites étapes concrètes, la première faisable en moins de dix minutes, et coche-les au fur et à mesure. L'étape suivante s'affiche dans l'infobulle de l'icône, pour savoir où reprendre. Aucune IA nécessaire ; un pont local optionnel vers Claude Code peut rédiger les étapes pour toi, dans la langue de ton interface.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+QUATRE THÈMES, UNE COULEUR POUR UN SENS
+
+Deux thèmes clairs (Aurore, Ambre), deux sombres (Pénombre, Prune), ou suivre ton système. Des surfaces douces en relief et des polices embarquées dans l'extension : aucun appel réseau. Chaque couleur a un seul sens : vert pour switcher, bleu pour la file, gris neutre pour laisser tomber. Lâcher une idée n'est jamais présenté comme un échec.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+POURQUOI C'EST DIFFÉRENT
+
+C'est la friction qui tue les outils de productivité. Si noter une pensée veut dire ouvrir une appli, choisir un projet et remplir trois champs, tu ne le feras pas. Tu plongeras dans l'impulsion à la place.
+
+Airlock vit dans ton navigateur, s'ouvre au clavier et ne demande qu'une chose : le texte de l'impulsion. Pas de projet à choisir, pas d'échéance, pas de priorité à attribuer, pas de compte à créer.
+
+Ce n'est pas un gestionnaire de tâches. C'est un sas.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+TES DONNÉES RESTENT CHEZ TOI
+
+• Stockage 100 % local, dans l'espace réservé aux extensions du navigateur
+• Pas de serveur, pas de compte, pas de synchronisation
+• Aucune télémétrie, aucune statistique, aucun pistage, même « anonymisé »
+• Permissions minimales à l'installation ; l'accès aux autres sites n'est demandé que si tu actives le rappel partout
+• Une exception, et seulement si tu l'actives toi-même : « Générer avec Claude » envoie le texte d'une seule impulsion à Claude Code, installé sur ta machine sous ton propre compte. Jamais la file, jamais l'historique.
+
+Une page Options permet d'exporter tes données en JSON à tout moment, et de les réimporter. La sauvegarde reste sous ton contrôle.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+RAPPEL DISCRET : SUR CLAUDE.AI, OU PARTOUT
+
+Loin des yeux, loin du cœur. Une carte discrète et déplaçable te rappelle ton focus actuel. Sur claude.ai, elle s'affiche par défaut quand tu ouvres une nouvelle conversation, exactement au moment où l'on change de contexte. Active « rappel sur tous les sites » dans la page Options et elle te suit dans tes mails, sur les réseaux sociaux, les sites de vidéos : partout où l'attention s'échappe vraiment.
+
+Elle se ferme d'un clic. Le contenu des pages n'est jamais lu.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+CE QU'AIRLOCK NE FAIT PAS
+
+• Pas de notifications qui t'interrompent
+• Pas de gamification, pas de séries, pas de score
+• Pas de suivi du temps
+• Pas de rapports de productivité
+• Pas d'IA qui réorganise tes priorités à ta place
+
+Les décisions restent les tiennes. Airlock te pousse seulement à en prendre une.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+LANGUE
+
+20 langues : anglais, chinois simplifié, hindi, espagnol, français, arabe, bengali, portugais du Brésil, russe, ourdou, indonésien, allemand, japonais, swahili, marathi, télougou, turc, tamoul, vietnamien et coréen, avec une mise en page de droite à gauche pour l'arabe et l'ourdou. Airlock suit la langue de ton navigateur par défaut ; choisis-en une autre avec le bouton drapeau du popup ou dans la page Options, et tout change d'un coup, sans recharger.
+
+Les traductions ont été générées automatiquement. Si une phrase sonne faux dans ta langue, tu peux la corriger ligne par ligne sur le site du projet : https://kiyomasanaki.github.io/airlock/translate.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+RACCOURCI
+
+Ctrl+Shift+E par défaut (Cmd+Shift+E sur Mac ; Alt+Shift+E dans Firefox, où Ctrl+Shift+E ouvre les outils de développement), modifiable dans les réglages des raccourcis d'extensions du navigateur. Si cette combinaison est déjà prise sur ta machine, le navigateur ne l'attribue pas : Airlock te le signale (page Options à l'installation, badge « ! » sur l'icône) et t'emmène au bon réglage. En attendant, un clic sur l'icône fait la même chose.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Essaie avant d'installer : la vraie popup tourne sur le site, rien à installer, rien n'est envoyé : https://kiyomasanaki.github.io/airlock/demo.html
+
+Open source, licence MIT : https://github.com/kiyomasanaki/airlock
+
+Besoin d'aide ou envie d'écrire ? https://kiyomasanaki.github.io/airlock/support.html
