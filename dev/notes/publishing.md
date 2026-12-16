@@ -138,7 +138,7 @@ Copy from [`store-listing.md`](store-listing.md).
 |---|---|
 | **Name** | `Airlock: Capture & prioritise` |
 | **Short description** | see `store-listing.md` (110 chars, under the 132 limit) |
-| **Detailed description** | see `store-listing.md` |
+| **Detailed description** | `store-description/<code>.txt`, one file per language (3.0.x) |
 | **Category** | Productivity → Workflow & Planning |
 | **Language** | English (default), French |
 | **Screenshots** | the 5 PNGs in `screenshots/`, 1280×800, in file-name order |
