@@ -7,7 +7,7 @@ posté nulle part.
 **Choix de date** : le lancement public est prévu la **semaine du 4 janvier 2027**. Entre le
 21 décembre et le 2 janvier, les sites comme Hacker News, Product Hunt et Reddit tournent au
 ralenti : un lancement y passerait inaperçu. D'ici là, il y a juste le temps de faire valider
-la 3.0.1 par le Store (quelques jours) et de préparer les comptes.
+la 3.0.2 par les boutiques (quelques jours) et de préparer les comptes.
 
 Légende : **[toi]** une action à faire toi-même, **[moi]** ce que je fais.
 
@@ -18,12 +18,15 @@ Légende : **[toi]** une action à faire toi-même, **[moi]** ce que je fais.
 - [ ] **[moi]** Commiter les fichiers encore en local (descriptions du Store en 20 langues,
       dossier `dev/promo-3.0/`, notes) sur une branche, pousser, ouvrir la PR.
 - [ ] **[toi]** Fusionner cette PR.
-- [ ] **[toi]** Envoyer la 3.0.1 au Chrome Web Store
+- [ ] **[toi]** Envoyer la **3.0.2** aux autres boutiques le même jour (Edge, Firefox,
+      Opera) : tout est dans `dev/notes/stores/README.md`. Opera relit lentement :
+      envoie-le en premier.
+- [ ] **[toi]** Envoyer la 3.0.2 (au lieu de la 3.0.1) au Chrome Web Store
       (https://chrome.google.com/webstore/devconsole), en suivant
       `dev/notes/publishing.md` :
-  - onglet **Package** : « Upload new package », fichier `releases/airlock-3.0.1.zip` ;
+  - onglet **Package** : « Upload new package », fichier `releases/airlock-3.0.2.zip` ;
   - onglet **Store listing**, en anglais : la description `dev/notes/store-description/en.txt`,
-    les 5 captures `releases/airlock-3.0.1-screenshots/en/1-capture.png` à `5-languages.png`
+    les 5 captures `releases/airlock-3.0.2-screenshots/en/1-capture.png` à `5-languages.png`
     (supprimer les anciennes), la petite vignette `promo-small-440x280.png`, la bannière
     `promo-marquee-1400x560.png` ;
   - même onglet, langue **French** : `fr.txt` et les images du dossier `fr/` ;
@@ -50,7 +53,7 @@ Créer les comptes maintenant : plusieurs sites limitent ce que peut faire un co
 
 ## Étape 3 : du 19 décembre au 3 janvier, attendre le Store
 
-- [ ] **[moi]** Vérifier chaque jour si la 3.0.1 est en ligne sur le Store, et te prévenir.
+- [ ] **[moi]** Vérifier chaque jour si la 3.0.2 est en ligne sur chaque boutique, et te prévenir.
       Si elle est refusée, je lis le motif et je prépare la correction.
 - [ ] **[toi]** Rien d'autre à faire. Si tu as un moment : publier la fiche AlternativeTo
       (`texts/alternativeto.md`). Elle passe par une modération qui peut prendre des jours, et
@@ -58,7 +61,7 @@ Créer les comptes maintenant : plusieurs sites limitent ce que peut faire un co
 
 ## Étape 4 : lundi 4 janvier 2027, la veille du lancement (30 min)
 
-- [ ] **[toi]** Vérifier que la fiche du Store montre bien la 3.0.1, les nouvelles captures
+- [ ] **[toi]** Vérifier que la fiche du Store montre bien la 3.0.2, les nouvelles captures
       et les nouvelles descriptions.
 - [ ] **[toi]** Ouvrir la démo (https://kiyomasanaki.github.io/airlock/demo.html) en
       anglais et en français.
@@ -103,7 +106,7 @@ Pour chaque publication : le texte et les images sont prêts dans ce dossier, et
 
 ## Si le Store valide très vite et que tu veux lancer avant Noël
 
-Possible seulement si la 3.0.1 est en ligne au plus tard le **vendredi 18 décembre** :
+Possible seulement si la 3.0.2 est en ligne au plus tard le **vendredi 18 décembre** :
 mêmes étapes 4 et 5, resserrées sur le lundi 21 (Show HN, r/chrome_extensions, X et
 Bluesky) et le mardi 22 décembre (Product Hunt, LinkedIn), le reste en janvier. Moins de
 monde en ligne, donc moins d'impact : janvier reste le meilleur choix.

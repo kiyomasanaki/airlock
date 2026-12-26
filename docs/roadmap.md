@@ -120,6 +120,8 @@ throughout Phase 1 with no blocking bug encountered.
 
 - [x] Create a Chrome Web Store developer account (one-off 5 USD)
 - [x] Submit the extension (Google review takes a few days)
+- [ ] `3.0.2`: also on Microsoft Edge Add-ons, Firefox Add-ons and Opera add-ons (same
+  code; a Firefox build with its own manifest, default shortcut Alt+Shift+E)
 - [ ] Publish as **Unlisted** first: direct URL, not visible in search
 - [ ] Share the URL with a small circle: friends, colleagues, tech community
 - [ ] Collect the first feedback over a meaningful period
@@ -325,8 +327,8 @@ justifying heavier work.
 - [ ] **Optional cloud sync** (strict opt-in) via a self-hosted backend or
   Supabase / PocketBase / other. Architecture: end-to-end encryption, to preserve the
   original privacy argument.
-- [ ] **Multi-device**: mobile extension (installable PWA or native app), Firefox version,
-  Safari version
+- [ ] **Multi-device**: mobile extension (installable PWA or native app), Safari version
+  (the Firefox version is in Phase 3, `3.0.2`)
 - [ ] **Integrations**: Notion, Obsidian, Todoist (item import/export)
 - [ ] **Team mode**: a shared queue for a pair working on the same project
 - [ ] **Public API** to plug in other tools (n8n, Zapier-like)

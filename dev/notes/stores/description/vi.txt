@@ -1,0 +1,99 @@
+Bạn đang làm việc. Một ý tưởng xuất hiện. Bạn lao vào nó ngay. Hai giờ sau bạn nhận ra mình đã bỏ lỡ một việc cấp bách hơn.
+
+Airlock tạo ra một vùng đệm giữa ý tưởng và hành động. Nó được thiết kế trước hết cho những người mắc ADHD: một ý tưởng xuất hiện, nó cảm giác cấp bách, và đến khi bạn tỉnh lại, việc bạn đang làm đã biến mất.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+CÁCH HOẠT ĐỘNG
+
+Ctrl+Shift+E (Cmd+Shift+E trên Mac, Alt+Shift+E trong Firefox) từ bất kỳ tab nào. Nhập ý tưởng.
+
+• Nếu bạn chưa có tiêu điểm nào, nhấn Enter là ý tưởng đó trở thành tiêu điểm của bạn.
+• Nếu bạn đã có một tiêu điểm, ngay khi bạn bắt đầu gõ, Airlock chỉ hỏi một câu quan trọng duy nhất: việc này có nên làm trước không?
+
+Ba câu trả lời có thể:
+→ chuyển: ý tưởng mới trở thành tiêu điểm ngay lập tức, ý tưởng cũ chờ ở đầu hàng đợi
+→ xếp hàng: nó chờ đến lượt, tiêu điểm hiện tại của bạn vẫn được giữ nguyên
+→ bỏ qua: bị gạt bỏ, và điều đó hoàn toàn bình thường
+
+Nhấp vào một câu trả lời là ý tưởng được ghi lại và sắp xếp cùng một lúc. Hoặc nhấn Enter, rồi 1, 2 hay 3, mà không cần chạm vào chuột. Không trả lời sau 20 giây, hoặc đóng popup? Ý tưởng chuyển vào hàng đợi: không gì đã ghi lại từng bị mất.
+
+Khi bạn hoàn thành một tiêu điểm, một cú nhấp vào ✓ sẽ lưu nó vào lịch sử, và mục đầu tiên trong hàng đợi sẽ tự động thay vào vị trí đó. Nhấp nhầm? Mọi thao tác xoá đều có thể hoàn tác trong vài giây.
+
+Hàng đợi của bạn, theo thứ tự của bạn: kéo một ý tưởng bằng các chấm của nó và những ý tưởng khác tự nhường chỗ; các phím mũi tên trên các chấm cũng dùng được. Popup hiển thị mười ý tưởng đầu tiên trong hàng đợi. Sau đó, một cú nhấp sẽ mở chế độ xem rộng: toàn bộ Airlock, toàn màn hình trong một tab, mọi ý tưởng đều hiện ra, luôn đồng bộ với popup. Mọi ý tưởng, kể cả tiêu điểm, cũng có thể chỉnh sửa ngay tại chỗ: một nút bút chì, Enter để lưu, Esc để hủy. Bất kỳ #từ nào trong nội dung một ý tưởng sẽ trở thành thẻ, ví dụ "#admin": nhấp vào đó chỉ hiện các ý tưởng có thẻ đó, và "xem tất cả" sẽ đưa mọi thứ trở lại.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+MẮC KẸT Ở "BẮT ĐẦU TỪ ĐÂU?"
+
+Chia tiêu điểm của bạn thành các bước nhỏ, cụ thể, bước đầu tiên làm được trong dưới mười phút, và đánh dấu hoàn thành từng bước khi bạn tiến tới. Bước tiếp theo hiện ra trong chú giải của biểu tượng, để bạn biết mình cần tiếp tục từ đâu. Không cần AI; một cầu nối Claude Code cục bộ không bắt buộc có thể soạn sẵn các bước đó cho bạn, bằng ngôn ngữ giao diện của bạn.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+BỐN GIAO DIỆN, MỖI MÀU MỘT Ý NGHĨA
+
+Hai giao diện sáng (Bình minh, Hổ phách), hai giao diện tối (Chạng vạng, Mận), hoặc theo hệ thống của bạn. Các bề mặt mềm, nổi lên, và phông chữ đi kèm sẵn trong tiện ích: không một lệnh gọi mạng nào. Mỗi màu chỉ mang một ý nghĩa: xanh lá để chuyển, xanh dương để xếp hàng, xám trung tính để bỏ qua. Việc buông một ý tưởng không bao giờ bị trình bày như một thất bại.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+VÌ SAO ĐIỀU NÀY KHÁC BIỆT
+
+Sự vướng víu chính là thứ giết chết các công cụ năng suất. Nếu việc ghi lại một suy nghĩ đồng nghĩa với mở một ứng dụng, chọn một dự án và điền ba trường thông tin, bạn sẽ không làm điều đó. Bạn sẽ lao thẳng vào ý tưởng thay vì vậy.
+
+Airlock sống bên trong trình duyệt của bạn, mở ra bằng bàn phím, và chỉ hỏi đúng một thứ: nội dung của ý tưởng. Không cần chọn dự án, không hạn chót, không gán mức ưu tiên, không cần tạo tài khoản.
+
+Đây không phải một công cụ quản lý việc cần làm. Đây là một vùng đệm.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+DỮ LIỆU CỦA BẠN LUÔN Ở TẠI CHỖ
+
+• Lưu trữ 100% cục bộ, trong vùng lưu trữ dành cho tiện ích của chính trình duyệt
+• Không máy chủ, không tài khoản, không đồng bộ
+• Không số liệu theo dõi, không phân tích, không theo dõi, ngay cả khi "ẩn danh"
+• Quyền tối thiểu khi cài đặt; quyền truy cập các trang khác chỉ được hỏi nếu bạn bật nhắc nhở ở mọi nơi
+• Một ngoại lệ duy nhất, và chỉ khi bạn tự bật nó: "Tạo với Claude" gửi nội dung của một ý tưởng duy nhất đến Claude Code, được cài trên máy của bạn dưới tài khoản của chính bạn. Không bao giờ gửi hàng đợi, không bao giờ gửi lịch sử.
+
+Trang Tuỳ chọn cho phép bạn xuất dữ liệu ra JSON vào bất cứ lúc nào, và nhập lại. Bản sao lưu luôn nằm trong tay bạn.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+NHẮC NHỞ THỤ ĐỘNG: TRÊN CLAUDE.AI, HOẶC Ở MỌI NƠI
+
+Khuất mắt thì quên lòng. Một thẻ nhỏ, kín đáo, có thể kéo đi được, nhắc bạn về tiêu điểm hiện tại. Trên claude.ai, nó hiện ra theo mặc định khi bạn mở một cuộc trò chuyện mới, đúng vào thời điểm việc chuyển đổi ngữ cảnh xảy ra. Bật "nhắc nhở trên mọi trang" trong trang Tuỳ chọn và nó sẽ theo bạn đến email, mạng xã hội, các trang video: bất cứ nơi nào sự tập trung thực sự bị cuốn đi.
+
+Có thể đóng bằng một cú nhấp. Nội dung trang không bao giờ bị đọc.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+NHỮNG GÌ AIRLOCK KHÔNG LÀM
+
+• Không có thông báo làm gián đoạn bạn
+• Không game hoá, không chuỗi ngày liên tiếp, không điểm số
+• Không theo dõi thời gian
+• Không có báo cáo năng suất
+• Không có AI sắp xếp lại các ưu tiên thay bạn
+
+Các quyết định vẫn thuộc về bạn. Airlock chỉ buộc bạn phải đưa ra một quyết định.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+NGÔN NGỮ
+
+20 ngôn ngữ: tiếng Anh, tiếng Trung giản thể, tiếng Hindi, tiếng Tây Ban Nha, tiếng Pháp, tiếng Ả Rập, tiếng Bengal, tiếng Bồ Đào Nha (Brazil), tiếng Nga, tiếng Urdu, tiếng Indonesia, tiếng Đức, tiếng Nhật, tiếng Swahili, tiếng Marathi, tiếng Telugu, tiếng Thổ Nhĩ Kỳ, tiếng Tamil, tiếng Việt và tiếng Hàn, với bố cục từ phải sang trái cho tiếng Ả Rập và tiếng Urdu. Airlock theo ngôn ngữ trình duyệt của bạn theo mặc định; chọn một ngôn ngữ khác bằng nút cờ trong popup hoặc trong trang Tuỳ chọn, và nó sẽ chuyển ở mọi nơi ngay lập tức, không cần tải lại.
+
+Các bản dịch được tạo tự động. Nếu một câu nghe không đúng trong ngôn ngữ của bạn, bạn có thể chỉnh sửa nó từng dòng trên trang web của dự án: https://kiyomasanaki.github.io/airlock/translate.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+PHÍM TẮT
+
+Theo mặc định là Ctrl+Shift+E (Cmd+Shift+E trên Mac; Alt+Shift+E trong Firefox, nơi Ctrl+Shift+E mở công cụ dành cho nhà phát triển), có thể thay đổi trong phần cài đặt phím tắt tiện ích của trình duyệt. Nếu tổ hợp này đã bị chiếm trên máy của bạn, trình duyệt sẽ không gán nó: Airlock sẽ báo cho bạn biết (trang Tuỳ chọn khi cài đặt, biểu tượng "!" trên icon) và đưa bạn đến đúng phần cài đặt cần thiết. Trong lúc đó, một cú nhấp vào biểu tượng cũng làm được điều tương tự.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Dùng thử trước khi cài đặt: popup thật chạy ngay trên trang web, không phải cài gì, không gửi đi gì cả: https://kiyomasanaki.github.io/airlock/demo.html
+
+Mã nguồn mở, giấy phép MIT: https://github.com/kiyomasanaki/airlock
+
+Cần hỗ trợ hoặc muốn liên hệ? https://kiyomasanaki.github.io/airlock/support.html
